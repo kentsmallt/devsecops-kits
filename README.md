@@ -1,0 +1,25 @@
+# DevSecOps & AI Agent Engineering Kits
+
+Official storefront hub: **https://kentsmallt.github.io/devsecops-kits/**
+
+Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Evaluation, and Quantitative Markets.
+
+## Live Paid Toolkits (Gumroad)
+| Toolkit | Category | Pricing | Store | MIT Lite Repo |
+|---|---|---|---|---|
+| **AgentCost Guard Kit** | LLM Cost & Eval | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/agentcost-guard-kit) | [agentcost-guard-lite](https://github.com/kentsmallt/agentcost-guard-lite) |
+| **MCP Guard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mcp-guard-kit) | [mcp-guard-lite](https://github.com/kentsmallt/mcp-guard-lite) |
+| **RulesGuard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/rulesguard-kit) | [rulesguard-lite](https://github.com/kentsmallt/rulesguard-lite) |
+| **MTF Regime MACD+ADX Quant Suite** | Quant Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite) | [adaptive-macd-adx-mtf](https://github.com/kentsmallt/adaptive-macd-adx-mtf) |
+| **Polymarket Edge Kit** | Prediction Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/polymarket-edge-kit) | [polymarket-edge-scanner-lite](https://github.com/kentsmallt/polymarket-edge-scanner-lite) |
+
+## New MIT Open-Source Kits
+- [promptshield-lite](https://github.com/kentsmallt/promptshield-lite) — AI Agent tool-call firewall & OWASP LLM fuzzer
+- [evalbench-lite](https://github.com/kentsmallt/evalbench-lite) — Zero-dependency LLM prompt regression & cassette CI harness
+
+## Live Interactive Web Demos
+- [TraceLens](https://kentsmallt.github.io/tracelens-nebius/) — Multimodal incident debugger on Nebius Token Factory + NVIDIA Nemotron 3.5 Super VL
+- [Fearless Desk](https://kentsmallt.github.io/fearless-desk/) — DeFi & cross-chain analytics workstation
+- [Orbit Pay](https://kentsmallt.github.io/orbit-pay/) — Agentic payments sandbox
+- [PerpPulse](https://kentsmallt.github.io/perppulse/) — Perps funding & basis telemetry
+- [PolyRadar](https://kentsmallt.github.io/polyradar/) — Prediction market signal radar
