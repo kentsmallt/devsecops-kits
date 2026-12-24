@@ -143,7 +143,18 @@
     summary { font-weight: 700; cursor: pointer; }
     details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 40px; color: var(--muted); font-size: 0.88rem; }
-</style>
+    /* result-moment CTA */
+    .result-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 14px 0 22px; padding: 14px 18px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg-card, transparent));
+    }
+    .result-cta .rc-kicker { display: block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .result-cta p { margin: 0; font-size: 0.95rem; max-width: 680px; }
+    .result-cta .btn-row { margin: 0; }
+  </style>
 </head>
 <body>
   
@@ -158,7 +169,7 @@
         <a href="rulesguard-scanner.html" style="color:var(--accent)">RulesGuard Scanner</a>
         <a href="token-cost-calculator.html">Token Cost Calc</a>
         <a href="mcp-config-auditor.html">MCP Auditor</a>
-        <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a>
+        <a href="https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=rulesguard-scanner" target="_blank" rel="noopener">RulesGuard Kit ($29)</a>
         <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </nav>
     </div>
@@ -206,6 +217,17 @@
       <h2 style="margin-top:0;font-size:1.15rem;">Scan Findings</h2>
       <div id="findingsList"><p style="color:var(--muted);margin:0;">Click <strong>Scan Now</strong> or load a sample preset to inspect security findings.</p></div>
     </section>
+    <aside class="result-cta" id="rcScan" data-result-cta aria-live="polite">
+      <div>
+        <span class="rc-kicker">Next step after this scan</span>
+        <p id="rcScanText">Turn a one-off scan into a gate: RulesGuard Kit runs this check in CI, pre-commit and VS Code, with SARIF output for GitHub Code Scanning.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=rulesguard-scanner" target="_blank" rel="noopener">Get RulesGuard Kit ($29) &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/rulesguard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
+      </div>
+    </aside>
+
 
     <section class="cta-box">
       <div>
@@ -213,7 +235,7 @@
         <p>Need SARIF output for GitHub Code Scanning, recursive <code>@import</code> graph auditing, auto-remediation, and team baseline policies? Grab the full <strong>RulesGuard Kit ($29)</strong> or install our free MIT CLI &amp; VS Code extension.</p>
       </div>
       <div class="btn-row" style="margin-top:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/rulesguard-kit" target="_blank" rel="noopener">Get RulesGuard Kit ($29)</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=rulesguard-scanner" target="_blank" rel="noopener">Get RulesGuard Kit ($29)</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/rulesguard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/rulesguard-vscode" target="_blank" rel="noopener">VS Code Extension</a>
       </div>
@@ -233,7 +255,7 @@
   </main>
   <footer>
     <div class="container">
-      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a>
+      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot; <a href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=rulesguard-scanner" target="_blank" rel="noopener">Gumroad Storefront</a>
     </div>
   </footer>
   <script>
@@ -364,6 +386,21 @@
 
       input.value = PRESETS.bidi;
       render();
+    })();
+  </script>
+
+  <script>
+    /* result-moment CTA updater: mirrors the computed result into the CTA copy */
+    (function () {
+      var out = document.getElementById("rcScanText");
+      if (!out) return;
+      var ids = ["mVerdict","mFindings","mHidden"];
+      function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
+      function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+      function update() { try { var t = (function (v, n) { var verdict = v("mVerdict"), f = n(v("mFindings")), hid = n(v("mHidden")); if (verdict === "READY") return "Scan a rules file above. When findings appear, RulesGuard Kit ($29) turns this check into a CI, pre-commit and VS Code gate with SARIF output."; if (f === 0) return "No findings in this scan. Keep every future <code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>.cursorrules</code> change clean automatically with RulesGuard Kit ($29) in CI and pre-commit."; return "<strong>" + f + " finding" + (f === 1 ? "" : "s") + (hid ? " (" + hid + " hidden/bidi char" + (hid === 1 ? "" : "s") + ")" : "") + "</strong> in this scan &mdash; verdict " + verdict + ". Block the next one before merge: RulesGuard Kit ($29) runs this check in CI, pre-commit and VS Code with SARIF output."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      var mo = new MutationObserver(update);
+      ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
+      update();
     })();
   </script>
 </body>

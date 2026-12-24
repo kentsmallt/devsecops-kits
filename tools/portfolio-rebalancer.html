@@ -115,6 +115,17 @@
     summary { font-weight: 700; cursor: pointer; }
     details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 36px; color: var(--muted); font-size: 0.88rem; }
+      /* result-moment CTA */
+    .result-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 14px 0 22px; padding: 14px 18px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg-card, transparent));
+    }
+    .result-cta .rc-kicker { display: block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .result-cta p { margin: 0; font-size: 0.95rem; max-width: 680px; }
+    .result-cta .btn-row { margin: 0; }
   </style>
 </head>
 <body>
@@ -128,7 +139,7 @@
         <a href="../index.html#tools">All Free Tools</a>
         <a href="polymarket-vig-calculator.html">Polymarket Vig Calc</a>
         <a href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT)</a>
-        <a href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite" target="_blank" rel="noopener">MACD+ADX Suite ($29)</a>
+        <a href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Pro Kits on Gumroad</a>
         <button id="themeToggle" class="theme-btn" type="button">Theme</button>
       </nav>
     </div>
@@ -239,15 +250,27 @@
         <svg id="mcSvg" viewBox="0 0 800 240" style="width:100%;height:auto;display:block;"></svg>
       </div>
     </section>
+    <aside class="result-cta" id="rcRebal" data-result-cta aria-live="polite">
+      <div>
+        <span class="rc-kicker">Next step after this rebalance</span>
+        <p id="rcRebalText">Automate this rebalance from the command line with the free MIT AlphaBalance Lite CLI and offline dashboard. AlphaBalance Pro is not listed yet &mdash; browse all Pro kits on Gumroad.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT) &rarr;</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+      </div>
+    </aside>
+
 
     <section class="cta-box">
       <div>
-        <h2>Need Python CLI Automation, Tax-Lot Simulation &amp; Multi-Timeframe Regime Signals?</h2>
-        <p>Clone the free MIT open-source <strong>AlphaBalance Lite</strong> (Python stdlib CLI + offline HTML5 dashboard), or pair your portfolio with our live <strong>MTF Regime MACD+ADX Quant Suite</strong> across 7 timeframes.</p>
+        <h2>Need Python CLI Automation &amp; Tax-Lot Simulation?</h2>
+        <p>Clone the free MIT open-source <strong>AlphaBalance Lite</strong> (Python stdlib CLI + offline HTML5 dashboard). <strong>AlphaBalance Pro</strong> (5-tab Excel workbook with tax lots and DCA scenarios) is not listed yet &mdash; browse all Pro kits on Gumroad to see what is live on nutty230.gumroad.com today.</p>
       </div>
       <div class="btn-row" style="margin:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite" target="_blank" rel="noopener">MACD+ADX Quant Suite ($29) &rarr;</a>
-        <a class="btn btn-secondary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT GitHub)</a>
+        <a class="btn btn-primary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT GitHub) &rarr;</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Related: MTF MACD+ADX Quant Suite ($29)</a>
       </div>
     </section>
 
@@ -505,6 +528,21 @@
 
       computeRebalance();
       runMonteCarlo();
+    })();
+  </script>
+
+  <script>
+    /* result-moment CTA updater: mirrors the computed result into the CTA copy */
+    (function () {
+      var out = document.getElementById("rcRebalText");
+      if (!out) return;
+      var ids = ["mTotalBuy","mTotalSell","mMaxDrift","mcDd"];
+      function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
+      function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+      function update() { try { var t = (function (v) { return "This plan: buys <strong>" + v("mTotalBuy") + "</strong>, sells <strong>" + v("mTotalSell") + "</strong>, max drift <strong>" + v("mMaxDrift") + "</strong>; simulated median/P95 max drawdown <strong>" + v("mcDd") + "</strong>. Repeat it across portfolios with the free MIT AlphaBalance Lite CLI. AlphaBalance Pro is not listed yet &mdash; browse all Pro kits on Gumroad."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      var mo = new MutationObserver(update);
+      ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
+      update();
     })();
   </script>
 </body>

@@ -125,7 +125,18 @@
     summary { font-weight: 700; cursor: pointer; }
     details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 40px; color: var(--muted); font-size: 0.88rem; }
-</style>
+    /* result-moment CTA */
+    .result-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 14px 0 22px; padding: 14px 18px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg-card, transparent));
+    }
+    .result-cta .rc-kicker { display: block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .result-cta p { margin: 0; font-size: 0.95rem; max-width: 680px; }
+    .result-cta .btn-row { margin: 0; }
+  </style>
 </head>
 <body>
   
@@ -140,7 +151,7 @@
         <a href="rulesguard-scanner.html">RulesGuard Scanner</a>
         <a href="token-cost-calculator.html">Token Cost Calc</a>
         <a href="mcp-config-auditor.html" style="color:var(--accent)">MCP Auditor</a>
-        <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a>
+        <a href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">MCP Guard Kit ($29)</a>
         <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </nav>
     </div>
@@ -186,6 +197,17 @@
       <h2 style="margin-top:0;font-size:1.15rem;">Audit Findings</h2>
       <div id="mcpFindings"></div>
     </section>
+    <aside class="result-cta" id="rcMcp" data-result-cta aria-live="polite">
+      <div>
+        <span class="rc-kicker">Next step after this audit</span>
+        <p id="rcMcpText">Audit every MCP config and live tool manifest in CI: MCP Guard Kit detects tool-description poisoning, pins versions, and exports SARIF for GitHub Security.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($29) &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/mcp-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
+      </div>
+    </aside>
+
 
     <section class="cta-box">
       <div>
@@ -193,14 +215,14 @@
         <p>Inspect live tool descriptions for shadow-prompt poisoning, pin SHA/semver versions, generate SARIF reports for GitHub Security, and enforce allowlists across teams with <strong>MCP Guard Kit ($29)</strong>.</p>
       </div>
       <div class="btn-row" style="margin-top:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit" target="_blank" rel="noopener">Get MCP Guard Kit ($29)</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($29)</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/mcp-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
       </div>
     </section>
   </main>
   <footer>
     <div class="container">
-      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a>
+      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot; <a href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Gumroad Storefront</a>
     </div>
   </footer>
   <script>
@@ -317,6 +339,21 @@
       document.getElementById("loadSafe").addEventListener("click", function () { input.value = SAFE; audit(); });
       input.value = RISKY;
       audit();
+    })();
+  </script>
+
+  <script>
+    /* result-moment CTA updater: mirrors the computed result into the CTA copy */
+    (function () {
+      var out = document.getElementById("rcMcpText");
+      if (!out) return;
+      var ids = ["mScore","mServers","mTotal","mCrit"];
+      function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
+      function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+      function update() { try { var t = (function (v, n) { var s = n(v("mServers")), t = n(v("mTotal")), c = n(v("mCrit")); if (!s) return "Paste an <code>mcp.json</code> and click Audit Config. MCP Guard Kit ($29) then scales this audit to every config and live tool manifest in CI, with SARIF output."; if (!t) return "Score " + v("mScore") + " across " + s + " server" + (s === 1 ? "" : "s") + " with no findings. Keep new MCP servers this clean: MCP Guard Kit ($29) gates configs and live tool manifests in CI."; return "<strong>Score " + v("mScore") + "</strong> &mdash; " + t + " finding" + (t === 1 ? "" : "s") + (c ? ", " + c + " critical/high" : "") + " across " + s + " server" + (s === 1 ? "" : "s") + ". Fix them once, then enforce the policy everywhere with MCP Guard Kit ($29): CI gate, tool-poisoning checks and SARIF."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      var mo = new MutationObserver(update);
+      ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
+      update();
     })();
   </script>
 </body>

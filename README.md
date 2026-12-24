@@ -7,11 +7,11 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 ## Live Paid Toolkits (Gumroad)
 | Toolkit | Category | Pricing | Store | MIT Lite Repo |
 |---|---|---|---|---|
-| **AgentCost Guard Kit** | LLM Cost & Eval | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/agentcost-guard-kit) | [agentcost-guard-lite](https://github.com/kentsmallt/agentcost-guard-lite) |
-| **MCP Guard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mcp-guard-kit) | [mcp-guard-lite](https://github.com/kentsmallt/mcp-guard-lite) |
-| **RulesGuard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/rulesguard-kit) | [rulesguard-lite](https://github.com/kentsmallt/rulesguard-lite) |
-| **MTF Regime MACD+ADX Quant Suite** | Quant Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite) | [adaptive-macd-adx-mtf](https://github.com/kentsmallt/adaptive-macd-adx-mtf) |
-| **Polymarket Edge Kit** | Prediction Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/polymarket-edge-kit) | [polymarket-edge-scanner-lite](https://github.com/kentsmallt/polymarket-edge-scanner-lite) |
+| **AgentCost Guard Kit** | LLM Cost & Eval | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [agentcost-guard-lite](https://github.com/kentsmallt/agentcost-guard-lite) |
+| **MCP Guard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [mcp-guard-lite](https://github.com/kentsmallt/mcp-guard-lite) |
+| **RulesGuard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [rulesguard-lite](https://github.com/kentsmallt/rulesguard-lite) |
+| **MTF Regime MACD+ADX Quant Suite** | Quant Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [adaptive-macd-adx-mtf](https://github.com/kentsmallt/adaptive-macd-adx-mtf) |
+| **Polymarket Edge Kit** | Prediction Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/polymarket-edge-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [polymarket-edge-scanner-lite](https://github.com/kentsmallt/polymarket-edge-scanner-lite) |
 
 ## New MIT Open-Source Kits
 - [promptshield-lite](https://github.com/kentsmallt/promptshield-lite) — AI Agent tool-call firewall & OWASP LLM fuzzer

@@ -114,6 +114,17 @@
     summary { font-weight: 700; cursor: pointer; }
     details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
     footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 36px; color: var(--muted); font-size: 0.88rem; }
+      /* result-moment CTA */
+    .result-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 14px 0 22px; padding: 14px 18px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg-card, transparent));
+    }
+    .result-cta .rc-kicker { display: block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .result-cta p { margin: 0; font-size: 0.95rem; max-width: 680px; }
+    .result-cta .btn-row { margin: 0; }
   </style>
 </head>
 <body>
@@ -127,7 +138,7 @@
         <a href="../index.html#tools">All Free Tools</a>
         <a href="portfolio-rebalancer.html">Portfolio Rebalancer</a>
         <a href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite (MIT)</a>
-        <a href="https://nutty230.gumroad.com/l/polymarket-edge-kit" target="_blank" rel="noopener">Edge Kit ($29)</a>
+        <a href="https://nutty230.gumroad.com/l/polymarket-edge-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=polymarket-vig-calculator" target="_blank" rel="noopener">Edge Kit ($29)</a>
         <button id="themeToggle" class="theme-btn" type="button">Theme</button>
       </nav>
     </div>
@@ -248,6 +259,17 @@
         </div>
       </div>
     </section>
+    <aside class="result-cta" id="rcPoly" data-result-cta aria-live="polite">
+      <div>
+        <span class="rc-kicker">Next step after this calculation</span>
+        <p id="rcPolyText">Scan live Polymarket books for these edges automatically: Polymarket Edge Kit adds Python CLI spread/NegRisk scanners and historical edge analysis.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/polymarket-edge-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=polymarket-vig-calculator" target="_blank" rel="noopener">Polymarket Edge Kit ($29) &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite (MIT)</a>
+      </div>
+    </aside>
+
 
     <section class="cta-box">
       <div>
@@ -255,7 +277,7 @@
         <p>Install the free MIT open-source <strong>PolyEdge Lite</strong> Chrome Extension for live on-page overlays, or grab the <strong>Polymarket Edge Kit</strong> for automated CLI NegRisk scanners and historical edge backtests.</p>
       </div>
       <div class="btn-row" style="margin:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/polymarket-edge-kit" target="_blank" rel="noopener">Polymarket Edge Kit ($29) &rarr;</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/polymarket-edge-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=polymarket-vig-calculator" target="_blank" rel="noopener">Polymarket Edge Kit ($29) &rarr;</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite (MIT GitHub)</a>
       </div>
     </section>
@@ -454,6 +476,21 @@
       computeBinary();
       computeKelly();
       renderNegRisk();
+    })();
+  </script>
+
+  <script>
+    /* result-moment CTA updater: mirrors the computed result into the CTA copy */
+    (function () {
+      var out = document.getElementById("rcPolyText");
+      if (!out) return;
+      var ids = ["outVig","outHalfKelly","nrBadge"];
+      function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
+      function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+      function update() { try { var t = (function (v) { return "This market: vig / overround <strong>" + v("outVig") + "</strong>, half-Kelly <strong>" + v("outHalfKelly") + "</strong>, NegRisk bundle <strong>" + v("nrBadge") + "</strong>. Stop checking markets one by one: Polymarket Edge Kit ($29) scans live books for spread and NegRisk edges with Python CLI scanners."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      var mo = new MutationObserver(update);
+      ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
+      update();
     })();
   </script>
 </body>
