@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free B2B Cold Email ROI Calculator: Outreach Funnel, Reply Rate &amp; Booked Meetings Simulator</title>
+<meta name="description" content="Free interactive B2B cold outreach calculator: turn monthly prospects, deliverability, reply and positive-reply rates into booked meetings, pipeline, closed revenue and ROI, with automatic funnel bottleneck diagnosis. Unlock the B2B Outreach Pipeline Kit.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/b2b-outreach-pipeline-kit/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free B2B Cold Outreach Funnel ROI &amp; Monthly Booked Meetings Simulator">
+<meta property="og:description" content="Free interactive B2B cold outreach calculator: turn monthly prospects, deliverability, reply and positive-reply rates into booked meetings, pipeline, closed revenue and ROI, with automatic funnel bottleneck diagnosis. Unlock the B2B Outreach Pipeline Kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/b2b-outreach-pipeline-kit/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b101b;--card:#161f31;--input:#0f1626;--border:#25324a;--text:#f3f6fc;--muted:#93a4be;--accent:#f59e0b;--accent2:#10b981;--good:#10b981;--bad:#ef4444;--glow:rgba(245,158,11,.20);--glow2:rgba(16,185,129,.14);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "B2B Cold Outreach ROI & Booked Meetings Calculator (Free Preview of B2B Cold Outreach, Deliverability & Pipeline Command Kit)",
+  "description": "Free interactive B2B cold outreach calculator: turn monthly prospects, deliverability, reply and positive-reply rates into booked meetings, pipeline, closed revenue and ROI, with automatic funnel bottleneck diagnosis. Unlock the B2B Outreach Pipeline Kit.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/b2b-outreach-pipeline-kit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "24",
+    "priceCurrency": "USD",
+    "sku": "b2b-outreach-pipeline-kit",
+    "url": "https://nutty230.gumroad.com/",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free B2B Sales Calculator · No signup · Private, in-browser math</span>
+<h1>How many <em>booked meetings</em> will your cold outreach really produce?</h1>
+<p class="lead">Sending more emails is not a strategy if deliverability, copy or show-rate leaks eat the funnel. Enter your monthly volume and conversion rates to see booked meetings, pipeline value, closed revenue and ROI — plus the one stage holding you back.</p>
+<div class="badges"><span class="badge">B2B sales · SDRs · Agencies · Consultants</span><span class="badge">Bottleneck diagnosis</span><span class="badge">Cost per booked meeting</span><span class="badge">Lead-list cleaning CLI</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>B2B Cold Outreach Funnel ROI &amp; Monthly Booked Meetings</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Prospects emailed / month<input id="monthlyProspects" type="number" step="50" min="0" value="2000"></label>
+<label class="f">Deliverability / inbox placement (%)<input id="deliverabilityPct" type="number" step="1" min="0" max="100" value="95"></label>
+<label class="f">Open rate (%)<input id="openPct" type="number" step="1" min="0" max="100" value="50"></label>
+<label class="f">Reply rate (% of delivered)<input id="replyPct" type="number" step="0.1" min="0" max="100" value="5"></label>
+<label class="f">Positive replies (% of replies)<input id="positiveReplyPct" type="number" step="1" min="0" max="100" value="35"></label>
+<label class="f">Meeting show rate (%)<input id="meetingShowPct" type="number" step="1" min="0" max="100" value="80"></label>
+<label class="f">Close rate (% of held meetings)<input id="closePct" type="number" step="1" min="0" max="100" value="25"></label>
+<label class="f">Average contract value ($)<input id="acvUsd" type="number" step="100" min="0" value="4000"></label>
+<label class="f">Monthly outreach tool + data cost ($)<input id="monthlyToolCostUsd" type="number" step="10" min="0" value="250"></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">Booked meetings / month</div><div class="v" id="o_booked">—</div></div>
+<div class="kpi"><div class="k">Closed revenue / month</div><div class="v" id="o_revenue">—</div></div>
+<div class="kpi"><div class="k">Net ROI on outreach spend</div><div class="v" id="o_roi">—</div></div>
+<div class="kpi"><div class="k">Pipeline from held meetings</div><div class="v" id="o_pipeline">—</div></div>
+<div class="kpi"><div class="k">Cost per booked meeting</div><div class="v" id="o_cpbm">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>Delivered emails</span><span id="o_delivered">—</span></div>
+<div class="row"><span>Total replies / positive replies</span><span id="o_replies">—</span></div>
+<div class="row"><span>Held meetings / closed deals</span><span id="o_held">—</span></div>
+<div class="row"><span>Net profit after tool cost</span><span id="o_net">—</span></div>
+<div class="row"><span>Closed revenue per 1,000 emails sent</span><span id="o_per1k">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Same verified funnel engine as the paid kit. Positive replies are treated as booked meetings (1:1 baseline for qualified interest).</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline dashboard: cold outreach funnel ROI, reply &amp; meeting simulator with bottleneck diagnosis</li>
+<li>Multi-domain warmup &amp; sending capacity planner with DNS authentication checklist</li>
+<li>ICP lead scorecard + spam-trigger phrase risk scanner</li>
+<li>Python CLI for list dedupe, free-mailbox/format cleaning, CSV mail-merge &amp; spam keyword scan</li>
+<li>25 no-AI-speak B2B cold email, follow-up &amp; objection-handling templates + 3 CSV templates</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Solo license</div><div class="p">$24</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Sales Team license</div><div class="p">$39</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="b2b-outreach-pipeline-kit" href="https://nutty230.gumroad.com/" rel="noopener">Unlock the Full Kit — from $24 →</a>
+<a class="btn btn-ghost" data-product="b2b-outreach-pipeline-kit" href="https://nutty230.gumroad.com/" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../ecommerce-profit-cro/"><b>E-Commerce Profit &amp; ROAS Calculator</b><small>E-Commerce Profit &amp; CRO Command Kit · from $19</small></a>
+<a class="m" href="../solopreneur-ai-vault/"><b>AI API Cost &amp; Routing Savings Calculator</b><small>Solopreneur AI Automation Vault · from $24</small></a>
+<a class="m" href="../creator-monetization-os/"><b>Creator RPM &amp; Sponsorship Rate Calculator</b><small>Creator &amp; Faceless Channel Monetization OS · from $19</small></a>
+<a class="m" href="../agency-pricing-engine/"><b>Hourly vs. Retainer Pricing Calculator</b><small>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · from $24</small></a>
+<a class="m" href="../saas-launch-churn-kit/"><b>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</b><small>Indie SaaS Launch, Pricing &amp; Churn Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+// B2B Cold Outreach, Deliverability & Pipeline Command Kit v1.0
+// Pure ES Module calculation engine — zero dependencies, 100% offline.
+
+const OUTREACH_PRESETS = {
+  boutique_agency: {
+    id: "boutique_agency",
+    label: "Boutique Agency ($4k ACV)",
+    description: "Lean founder-led outbound targeting 10–50 seat SMBs with tight personalization.",
+    funnel: {
+      monthlyProspects: 1500,
+      deliverabilityPct: 96,
+      openPct: 54,
+      replyPct: 6.5,
+      positiveReplyPct: 38,
+      meetingShowPct: 82,
+      closePct: 28,
+      acvUsd: 4000,
+      monthlyToolCostUsd: 260,
+    },
+    warmup: {
+      targetDailyVolume: 90,
+      safeSendsPerInbox: 25,
+      inboxesPerDomain: 2,
+      warmupReservePct: 30,
+      domainCostAnnualUsd: 12,
+      inboxCostMonthlyUsd: 7,
+    },
+  },
+  saas_midmarket: {
+    id: "saas_midmarket",
+    label: "B2B SaaS Mid-Market ($12k ACV)",
+    description: "Multi-domain SDR outbound targeting VP/Director buyers at 50–500 employee companies.",
+    funnel: {
+      monthlyProspects: 3600,
+      deliverabilityPct: 95,
+      openPct: 48,
+      replyPct: 4.5,
+      positiveReplyPct: 32,
+      meetingShowPct: 78,
+      closePct: 22,
+      acvUsd: 12000,
+      monthlyToolCostUsd: 540,
+    },
+    warmup: {
+      targetDailyVolume: 180,
+      safeSendsPerInbox: 30,
+      inboxesPerDomain: 3,
+      warmupReservePct: 25,
+      domainCostAnnualUsd: 12,
+      inboxCostMonthlyUsd: 7,
+    },
+  },
+  highticket_consulting: {
+    id: "highticket_consulting",
+    label: "High-Ticket Consulting ($8k ACV)",
+    description: "Sniper account-based outbound to C-suite and founders with high reply & close rates.",
+    funnel: {
+      monthlyProspects: 900,
+      deliverabilityPct: 97.5,
+      openPct: 62,
+      replyPct: 9.0,
+      positiveReplyPct: 42,
+      meetingShowPct: 86,
+      closePct: 30,
+      acvUsd: 8000,
+      monthlyToolCostUsd: 185,
+    },
+    warmup: {
+      targetDailyVolume: 60,
+      safeSendsPerInbox: 20,
+      inboxesPerDomain: 2,
+      warmupReservePct: 35,
+      domainCostAnnualUsd: 12,
+      inboxCostMonthlyUsd: 7,
+    },
+  },
+};
+
+const DNS_AUTH_CHECKLIST = [
+  { id: "spf_valid", label: "SPF record published (~all or -all, <= 10 DNS lookups)", weight: 20, critical: true },
+  { id: "dkim_2048", label: "DKIM 2048-bit key signed & verified per sending domain", weight: 20, critical: true },
+  { id: "dmarc_policy", label: "DMARC record active (p=quarantine or p=reject + rua report)", weight: 20, critical: true },
+  { id: "custom_tracking", label: "Custom tracking domain (or open-tracking disabled for cold)", weight: 15, critical: false },
+  { id: "secondary_domains", label: "Outbound sent strictly from lookalike secondary domains (never primary)", weight: 15, critical: true },
+  { id: "domain_redirect", label: "Secondary domains 301-redirect to primary site + matching MX records", weight: 10, critical: false },
+];
+
+const ICP_WEIGHTS = {
+  companySize: { label: "Company Size & Revenue Fit", weight: 20 },
+  titleAuthority: { label: "Decision-Maker Title Authority", weight: 25 },
+  buyingSignal: { label: "Active Buying Signal / Trigger Event", weight: 25 },
+  techBudgetFit: { label: "Tech Stack & Budget Alignment", weight: 15 },
+  verifiedEmail: { label: "SMTP-Verified Work Email (Non-Role)", weight: 15 },
+};
+
+const SPAM_TRIGGER_PHRASES = [
+  "guaranteed",
+  "100% free",
+  "act now",
+  "limited time",
+  "risk-free",
+  "risk free",
+  "no obligation",
+  "double your",
+  "increase sales",
+  "click here",
+  "buy now",
+  "urgent",
+  "winner",
+  "cash bonus",
+  "million dollars",
+  "free trial",
+  "special promotion",
+  "unsubscribe here",
+  "make money",
+  "exclusive deal",
+  "don't delete",
+  "dear friend",
+  "i hope this email finds you well",
+  "game-changer",
+  "delve into",
+  "synergy",
+];
+
+function clamp(value, min, max) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+function round2(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+/**
+ * Tab 1: Cold Outreach Funnel ROI, Reply & Meeting Simulator
+ */
+function simulateOutreachFunnel(input = {}) {
+  const monthlyProspects = Math.max(0, Math.round(Number(input.monthlyProspects ?? 0) || 0));
+  const deliverabilityPct = clamp(input.deliverabilityPct ?? 95, 0, 100);
+  const openPct = clamp(input.openPct ?? 50, 0, 100);
+  const replyPct = clamp(input.replyPct ?? 5, 0, 100);
+  const positiveReplyPct = clamp(input.positiveReplyPct ?? 35, 0, 100);
+  const meetingShowPct = clamp(input.meetingShowPct ?? 80, 0, 100);
+  const closePct = clamp(input.closePct ?? 25, 0, 100);
+  const acvUsd = Math.max(0, Number(input.acvUsd ?? 0) || 0);
+  const monthlyToolCostUsd = Math.max(0, Number(input.monthlyToolCostUsd ?? 0) || 0);
+
+  const deliveredEmails = round2(monthlyProspects * (deliverabilityPct / 100));
+  const bouncedOrSpam = round2(monthlyProspects - deliveredEmails);
+  const openedEmails = round2(deliveredEmails * (openPct / 100));
+  const totalReplies = round2(deliveredEmails * (replyPct / 100));
+  const positiveReplies = round2(totalReplies * (positiveReplyPct / 100));
+  // Assume positive replies convert to booked meetings (1:1 baseline for qualified interest)
+  const bookedMeetings = positiveReplies;
+  const heldMeetings = round2(bookedMeetings * (meetingShowPct / 100));
+  const closedDeals = round2(heldMeetings * (closePct / 100));
+
+  const monthlyPipelineUsd = round2(heldMeetings * acvUsd);
+  const closedRevenueUsd = round2(closedDeals * acvUsd);
+  const netProfitUsd = round2(closedRevenueUsd - monthlyToolCostUsd);
+  const netRoiPct = monthlyToolCostUsd > 0
+    ? round2(((closedRevenueUsd - monthlyToolCostUsd) / monthlyToolCostUsd) * 100)
+    : (closedRevenueUsd > 0 ? 9999 : 0);
+
+  const costPerBookedMeetingUsd = bookedMeetings > 0
+    ? round2(monthlyToolCostUsd / bookedMeetings)
+    : null;
+  const costPerClosedDealUsd = closedDeals > 0
+    ? round2(monthlyToolCostUsd / closedDeals)
+    : null;
+  const revenuePer1kSentUsd = monthlyProspects > 0
+    ? round2((closedRevenueUsd / monthlyProspects) * 1000)
+    : 0;
+
+  // Automatic Bottleneck Diagnosis
+  let bottleneck = {
+    stage: "Healthy Funnel",
+    severity: "low",
+    headline: "Balanced B2B outbound economics — ready to scale domain capacity.",
+    action: "Add 1–2 warmed secondary domains and A/B test a second ICP vertical while protecting deliverability >= 95%.",
+  };
+
+  if (monthlyProspects === 0) {
+    bottleneck = {
+      stage: "Volume",
+      severity: "high",
+      headline: "No outbound volume entered.",
+      action: "Set a realistic monthly prospect target (e.g., 1,000–3,000 verified ICP leads) to model pipeline.",
+    };
+  } else if (deliverabilityPct < 92) {
+    bottleneck = {
+      stage: "Deliverability",
+      severity: "critical",
+      headline: `Deliverability bottleneck (${deliverabilityPct}%): too many emails are bouncing or landing in spam.`,
+      action: "Pause high-volume sends, verify every email via SMTP, enforce SPF/DKIM/DMARC, and cap cold sends to <= 25/inbox/day.",
+    };
+  } else if (openPct < 40) {
+    bottleneck = {
+      stage: "Deliverability / Subject Line",
+      severity: "high",
+      headline: `Inbox placement or subject-line friction (${openPct}% opens).`,
+      action: "Disable open-tracking pixels on cold campaigns, check domain spam-trap placement, and switch to 2–4 word lowercase internal-style subjects.",
+    };
+  } else if (replyPct < 3.0) {
+    bottleneck = {
+      stage: "Copy & Targeting",
+      severity: "high",
+      headline: `Low reply rate (${replyPct}%): prospect list or opening relevance is weak.`,
+      action: "Tighten ICP trigger signals, trim email body under 80 words, remove pitch jargon, and use a soft interest-based CTA.",
+    };
+  } else if (positiveReplyPct < 25) {
+    bottleneck = {
+      stage: "Offer",
+      severity: "high",
+      headline: `Offer-market mismatch (${positiveReplyPct}% positive replies): people reply, but mostly with objections.`,
+      action: "Sharpen the concrete value proposition, lead with a specific quantified outcome, and offer a low-friction asset or 10-minute teardown instead of a generic demo.",
+    };
+  } else if (meetingShowPct < 70) {
+    bottleneck = {
+      stage: "Show-Rate",
+      severity: "medium",
+      headline: `Meeting show-rate leak (${meetingShowPct}%): booked prospects are ghosting.`,
+      action: "Send a 3-bullet calendar agenda immediately upon booking, book within 48–72 hours of reply, and send a 2-hour plain-text reminder.",
+    };
+  } else if (closePct < 15) {
+    bottleneck = {
+      stage: "Sales Conversion",
+      severity: "medium",
+      headline: `Low close rate (${closePct}%) on held meetings.`,
+      action: "Qualify budget/authority before booking, tighten discovery around cost-of-inaction, and anchor pricing to measurable ROI.",
+    };
+  }
+
+  return {
+    inputs: {
+      monthlyProspects,
+      deliverabilityPct,
+      openPct,
+      replyPct,
+      positiveReplyPct,
+      meetingShowPct,
+      closePct,
+      acvUsd,
+      monthlyToolCostUsd,
+    },
+    metrics: {
+      deliveredEmails,
+      bouncedOrSpam,
+      openedEmails,
+      totalReplies,
+      positiveReplies,
+      bookedMeetings,
+      heldMeetings,
+      closedDeals,
+      monthlyPipelineUsd,
+      closedRevenueUsd,
+      netProfitUsd,
+      netRoiPct,
+      costPerBookedMeetingUsd,
+      costPerClosedDealUsd,
+      revenuePer1kSentUsd,
+    },
+    bottleneck,
+  };
+}
+
+/**
+ * Tab 2: Multi-Domain Warmup & Sending Capacity Planner
+ */
+function planDomainWarmup(input = {}, checkedDnsIds = []) {
+  const targetDailyVolume = Math.max(0, Math.round(Number(input.targetDailyVolume ?? 0) || 0));
+  const safeSendsPerInbox = clamp(Math.round(Number(input.safeSendsPerInbox ?? 25) || 25), 5, 60);
+  const inboxesPerDomain = clamp(Math.round(Number(input.inboxesPerDomain ?? 3) || 3), 1, 5);
+  const warmupReservePct = clamp(Number(input.warmupReservePct ?? 25), 0, 60);
+  const domainCostAnnualUsd = Math.max(0, Number(input.domainCostAnnualUsd ?? 12) || 0);
+  const inboxCostMonthlyUsd = Math.max(0, Number(input.inboxCostMonthlyUsd ?? 7) || 0);
+
+  const effectiveColdPerInbox = Math.max(1, Math.floor(safeSendsPerInbox * (1 - warmupReservePct / 100)));
+  const warmupPerInbox = Math.max(0, safeSendsPerInbox - effectiveColdPerInbox);
+
+  const totalInboxes = targetDailyVolume === 0 ? 0 : Math.ceil(targetDailyVolume / effectiveColdPerInbox);
+  const requiredDomains = totalInboxes === 0 ? 0 : Math.ceil(totalInboxes / inboxesPerDomain);
+  const actualDailyCapacity = totalInboxes * effectiveColdPerInbox;
+  const monthlyWorkingDays = 22;
+  const monthlyCapacity = actualDailyCapacity * monthlyWorkingDays;
+
+  const monthlyInfraCostUsd = round2(
+    (requiredDomains * domainCostAnnualUsd) / 12 + totalInboxes * inboxCostMonthlyUsd
+  );
+
+  // 4-Week Warmup Ramp Schedule
+  const rampMultipliers = [
+    { week: 1, label: "Week 1 — DNS & Pure Warmup", coldRatio: 0.0, warmupRatio: 0.4, guidance: "Zero cold sends. Automated warmup replies only; verify SPF/DKIM/DMARC pass 100%." },
+    { week: 2, label: "Week 2 — Soft Ramp", coldRatio: 0.3, warmupRatio: 0.7, guidance: "Introduce small verified-only cold batches; monitor bounce rate strictly < 2%." },
+    { week: 3, label: "Week 3 — Controlled Scale", coldRatio: 0.65, warmupRatio: 1.0, guidance: "Expand to multi-step sequences; prune any non-engaging segments." },
+    { week: 4, label: "Week 4 — Full Production Cap", coldRatio: 1.0, warmupRatio: 1.0, guidance: "Full safe daily cold cap active while maintaining permanent warmup reserve." },
+  ];
+
+  const rampSchedule = rampMultipliers.map((stage) => {
+    const coldPerInbox = Math.round(effectiveColdPerInbox * stage.coldRatio);
+    const warmupDailyPerInbox = Math.max(stage.week === 1 && totalInboxes > 0 ? 5 : 0, Math.round(Math.max(warmupPerInbox, 10) * stage.warmupRatio));
+    const totalColdPerDay = coldPerInbox * totalInboxes;
+    const totalWarmupPerDay = warmupDailyPerInbox * totalInboxes;
+    return {
+      week: stage.week,
+      label: stage.label,
+      coldPerInbox,
+      warmupPerInbox: warmupDailyPerInbox,
+      totalColdPerDay,
+      totalWarmupPerDay,
+      guidance: stage.guidance,
+    };
+  });
+
+  // DNS Readiness Score
+  const checkedSet = new Set(Array.isArray(checkedDnsIds) ? checkedDnsIds : []);
+  let dnsScore = 0;
+  const missingCritical = [];
+  for (const item of DNS_AUTH_CHECKLIST) {
+    if (checkedSet.has(item.id)) {
+      dnsScore += item.weight;
+    } else if (item.critical) {
+      missingCritical.push(item.label);
+    }
+  }
+
+  let dnsGrade = "Not Ready";
+  if (dnsScore >= 90 && missingCritical.length === 0) dnsGrade = "Production Ready";
+  else if (dnsScore >= 70 && missingCritical.length === 0) dnsGrade = "Safe to Warmup";
+  else if (dnsScore >= 50) dnsGrade = "At Risk — Fix Critical DNS";
+
+  return {
+    inputs: {
+      targetDailyVolume,
+      safeSendsPerInbox,
+      inboxesPerDomain,
+      warmupReservePct,
+      domainCostAnnualUsd,
+      inboxCostMonthlyUsd,
+    },
+    capacity: {
+      effectiveColdPerInbox,
+      warmupPerInbox,
+      totalInboxes,
+      requiredDomains,
+      actualDailyCapacity,
+      monthlyCapacity,
+      monthlyInfraCostUsd,
+    },
+    rampSchedule,
+    dns: {
+      score: dnsScore,
+      grade: dnsGrade,
+      missingCritical,
+    },
+  };
+}
+
+/**
+ * Tab 3: ICP Lead Scoring & Spam-Risk Pre-Flight Scorecard
+ */
+function evaluateIcpAndSpamRisk(icpScores = {}, emailCopy = {}) {
+  // ICP weighted 0-100 score (each dimension scored 0..5)
+  let icpTotal = 0;
+  const icpBreakdown = {};
+  for (const [key, meta] of Object.entries(ICP_WEIGHTS)) {
+    const raw = clamp(icpScores[key] ?? 3, 0, 5);
+    const weighted = round2((raw / 5) * meta.weight);
+    icpBreakdown[key] = { score: raw, weight: meta.weight, weighted };
+    icpTotal += weighted;
+  }
+  icpTotal = round2(icpTotal);
+
+  let icpTier = "Tier C — Deprioritize";
+  if (icpTotal >= 80) icpTier = "Tier A — High-Priority Sniper";
+  else if (icpTotal >= 60) icpTier = "Tier B — Core Sequence";
+
+  // Copy Spam-Risk Analysis
+  const subject = String(emailCopy.subject ?? "").trim();
+  const body = String(emailCopy.body ?? "").trim();
+  const combined = `${subject}\n${body}`;
+  const lower = combined.toLowerCase();
+
+  const words = body ? body.split(/\s+/).filter(Boolean) : [];
+  const wordCount = words.length;
+  const subjectWords = subject ? subject.split(/\s+/).filter(Boolean).length : 0;
+
+  // Trigger phrase matches
+  const matchedTriggers = [];
+  for (const phrase of SPAM_TRIGGER_PHRASES) {
+    if (lower.includes(phrase)) {
+      matchedTriggers.push(phrase);
+    }
+  }
+
+  // Links (http/https/www)
+  const linkMatches = combined.match(/(https?:\/\/\S+|www\.\S+)/gi) || [];
+  const linkCount = linkMatches.length;
+
+  // ALL-CAPS words (3+ alpha letters, excluding common B2B acronyms)
+  const allowedAcronyms = new Set(["B2B", "ROI", "KPI", "SaaS", "SAAS", "CRM", "API", "CEO", "CFO", "CTO", "CRO", "CMO", "SDR", "ARR", "MRR", "ACV", "ICP", "SEO", "DNS", "SPF", "DKIM", "DMARC", "Q1", "Q2", "Q3", "Q4", "USD", "AI", "VP", "HR", "IT", "SOP", "CSV", "PDF"]);
+  const allCapsWords = (combined.match(/\b[A-Z]{3,}\b/g) || []).filter((w) => !allowedAcronyms.has(w));
+  const exclamationCount = (combined.match(/!/g) || []).length;
+
+  // Compute Deliverability Safety Score (100 = cleanest, 0 = spam trap)
+  let copySafetyScore = 100;
+  const warnings = [];
+
+  if (matchedTriggers.length > 0) {
+    const penalty = Math.min(45, matchedTriggers.length * 10);
+    copySafetyScore -= penalty;
+    warnings.push(`Found ${matchedTriggers.length} spam/cliché trigger(s): ${matchedTriggers.slice(0, 5).join(", ")}.`);
+  }
+  if (linkCount > 1) {
+    copySafetyScore -= Math.min(25, (linkCount - 1) * 12);
+    warnings.push(`${linkCount} links detected — keep cold Email #1 to 0 links (max 1) to protect inbox placement.`);
+  } else if (linkCount === 1) {
+    copySafetyScore -= 5;
+    warnings.push("1 link detected — removing links from the first touch often lifts inbox placement 5–10%.");
+  }
+  if (allCapsWords.length > 0) {
+    copySafetyScore -= Math.min(20, allCapsWords.length * 6);
+    warnings.push(`ALL-CAPS shouting words detected: ${allCapsWords.slice(0, 5).join(", ")}.`);
+  }
+  if (exclamationCount >= 3) {
+    copySafetyScore -= Math.min(15, exclamationCount * 3);
+    warnings.push(`${exclamationCount} exclamation marks — reduce to 0–1 for peer-to-peer B2B tone.`);
+  }
+  if (wordCount > 130) {
+    copySafetyScore -= 15;
+    warnings.push(`Body is ${wordCount} words — trim under 95 words for mobile-first executive reading.`);
+  } else if (wordCount > 100) {
+    copySafetyScore -= 6;
+    warnings.push(`Body is ${wordCount} words — ideal cold B2B first touch is 50–85 words.`);
+  } else if (wordCount === 0) {
+    copySafetyScore -= 25;
+    warnings.push("Email body is empty — paste your draft to run a pre-flight spam check.");
+  }
+  if (subjectWords > 7) {
+    copySafetyScore -= 8;
+    warnings.push(`Subject has ${subjectWords} words — shorten to 2–5 lowercase words.`);
+  } else if (subjectWords === 0) {
+    copySafetyScore -= 10;
+    warnings.push("Subject line is missing.");
+  }
+
+  copySafetyScore = clamp(Math.round(copySafetyScore), 0, 100);
+  const spamRiskScore = 100 - copySafetyScore;
+
+  // Combined 0-100 Pre-Flight Readiness Score (50% ICP + 50% Deliverability Safety)
+  const combinedReadinessScore = round2(icpTotal * 0.5 + copySafetyScore * 0.5);
+
+  let launchVerdict = "HOLD — Rewrite & Re-score";
+  if (combinedReadinessScore >= 82 && copySafetyScore >= 80) launchVerdict = "GREEN LIGHT — Ready to Send";
+  else if (combinedReadinessScore >= 65 && copySafetyScore >= 65) launchVerdict = "YELLOW — Tighten Copy Before Scaling";
+
+  return {
+    icp: {
+      score: icpTotal,
+      tier: icpTier,
+      breakdown: icpBreakdown,
+    },
+    copy: {
+      wordCount,
+      subjectWords,
+      linkCount,
+      allCapsWords,
+      exclamationCount,
+      matchedTriggers,
+      copySafetyScore,
+      spamRiskScore,
+      warnings,
+    },
+    combinedReadinessScore,
+    launchVerdict,
+  };
+}
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){ return simulateOutreachFunnel(i); }
+function readInputs(){return {monthlyProspects:gv("monthlyProspects"),deliverabilityPct:gv("deliverabilityPct"),openPct:gv("openPct"),replyPct:gv("replyPct"),positiveReplyPct:gv("positiveReplyPct"),meetingShowPct:gv("meetingShowPct"),closePct:gv("closePct"),acvUsd:gv("acvUsd"),monthlyToolCostUsd:gv("monthlyToolCostUsd")};}
+function fmtN(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:1});}
+function render(){
+  var r=computeFunnel(readInputs()), m=r.metrics;
+  set("o_booked",fmtN(m.bookedMeetings));
+  set("o_revenue",money(m.closedRevenueUsd,0));
+  set("o_roi",m.netRoiPct>=9999?"n/a (no spend)":pct(m.netRoiPct,0)); sign("o_roi",m.netProfitUsd);
+  set("o_pipeline",money(m.monthlyPipelineUsd,0));
+  set("o_cpbm",m.costPerBookedMeetingUsd===null?"n/a":money(m.costPerBookedMeetingUsd));
+  set("o_delivered",fmtN(m.deliveredEmails));
+  set("o_replies",fmtN(m.totalReplies)+" / "+fmtN(m.positiveReplies));
+  set("o_held",fmtN(m.heldMeetings)+" / "+fmtN(m.closedDeals));
+  set("o_net",money(m.netProfitUsd,0)); sign("o_net",m.netProfitUsd);
+  set("o_per1k",money(m.revenuePer1kSentUsd,0));
+  set("o_status",r.bottleneck.stage.toUpperCase()+" ("+r.bottleneck.severity+") — "+r.bottleneck.headline+" "+r.bottleneck.action);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>

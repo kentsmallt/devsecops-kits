@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Freelance Rate Calculator: Hourly vs Monthly Retainer Profit Comparison for Agencies</title>
+<meta name="description" content="Free interactive calculator comparing hourly billing vs. monthly retainers: minimum viable hourly rate, recommended retainer price, effective hourly rate and 12-month after-tax profit delta. Unlock the Agency Pricing Engine.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/agency-pricing-engine/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free Hourly vs. Monthly Retainer Profit Delta Calculator">
+<meta property="og:description" content="Free interactive calculator comparing hourly billing vs. monthly retainers: minimum viable hourly rate, recommended retainer price, effective hourly rate and 12-month after-tax profit delta. Unlock the Agency Pricing Engine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/agency-pricing-engine/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b14;--card:#111b2e;--input:#0b1220;--border:#233352;--text:#f1f5f9;--muted:#93a6c8;--accent:#3b82f6;--accent2:#eab308;--good:#22c55e;--bad:#ef4444;--glow:rgba(59,130,246,.24);--glow2:rgba(234,179,8,.12);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hourly vs. Retainer Pricing Calculator (Free Preview of Agency & Freelancer Pricing, Proposal & Retainer Engine)",
+  "description": "Free interactive calculator comparing hourly billing vs. monthly retainers: minimum viable hourly rate, recommended retainer price, effective hourly rate and 12-month after-tax profit delta. Unlock the Agency Pricing Engine.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/agency-pricing-engine/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "24",
+    "priceCurrency": "USD",
+    "sku": "agency-pricing-engine",
+    "url": "https://nutty230.gumroad.com/",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free Pricing Calculator · No signup · Your numbers never leave the browser</span>
+<h1>Hourly vs. <em>monthly retainer</em>: see the real profit difference</h1>
+<p class="lead">Hourly billing caps your income at the hours you can sell. Enter your income goal, taxes and capacity to get your minimum viable hourly rate, a recommended retainer price, and the 12-month after-tax profit gap between the two models.</p>
+<div class="badges"><span class="badge">Freelancers · Consultants · Agencies</span><span class="badge">3-tier proposal &amp; SOW generator</span><span class="badge">Scope-creep protection</span><span class="badge">Invoice &amp; AR audit CLI</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>Hourly vs. Monthly Retainer Profit Delta &amp; Effective Rate</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Target annual take-home ($)<input id="targetAnnualNetIncome" type="number" step="1000" min="0" value="180000"></label>
+<label class="f">Effective tax rate (%)<input id="effectiveTaxRatePct" type="number" step="1" min="0" max="75" value="28"></label>
+<label class="f">Working weeks / year<input id="workingWeeksPerYear" type="number" step="1" min="1" max="52" value="48"></label>
+<label class="f">Hours / week<input id="hoursPerWeek" type="number" step="1" min="1" max="100" value="40"></label>
+<label class="f">Billable utilization (%)<input id="billableUtilizationPct" type="number" step="1" min="5" max="100" value="58"></label>
+<label class="f">Monthly overhead ($)<input id="monthlyOverhead" type="number" step="50" min="0" value="1450"></label>
+<label class="f">Retainer hours / month / client<input id="retainerMonthlyHours" type="number" step="1" min="0" value="20"></label>
+<label class="f">Retainer subcontractors / month ($)<input id="retainerSubcontractorMonthly" type="number" step="10" min="0" value="350"></label>
+<label class="f">Retainer target margin (%)<input id="retainerTargetMarginPct" type="number" step="1" min="10" max="90" value="64"></label>
+<label class="f">Number of retainer clients<input id="retainerClientsCount" type="number" step="1" min="0" max="50" value="4"></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">12-month after-tax profit delta (retainer − hourly)</div><div class="v" id="o_delta">—</div></div>
+<div class="kpi"><div class="k">Recommended hourly rate</div><div class="v" id="o_hourly">—</div></div>
+<div class="kpi"><div class="k">Recommended monthly retainer</div><div class="v" id="o_retainer">—</div></div>
+<div class="kpi"><div class="k">Retainer effective hourly rate</div><div class="v" id="o_retEff">—</div></div>
+<div class="kpi"><div class="k">Minimum viable hourly rate</div><div class="v" id="o_mvhr">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>Hourly model: after-tax profit / year</span><span id="o_hourlyNet">—</span></div>
+<div class="row"><span>Retainer model: after-tax profit / year</span><span id="o_retNet">—</span></div>
+<div class="row"><span>Billable hours available / year</span><span id="o_billable">—</span></div>
+<div class="row"><span>Retainer capacity used</span><span id="o_capacity">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Same verified margin engine as the paid kit. The full kit also compares fixed-scope value projects.</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline pricing dashboard: hourly vs. fixed project vs. monthly retainer simulation</li>
+<li>3-tier value proposal &amp; SOW contract clause generator (Markdown export)</li>
+<li>Scope-creep / change-order calculator and change-order pack</li>
+<li>Python proposal &amp; overdue invoice (AR) audit CLI + 3 CSV trackers + closing SOP</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Freelancer license</div><div class="p">$24</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Agency license</div><div class="p">$39</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="agency-pricing-engine" href="https://nutty230.gumroad.com/" rel="noopener">Unlock the Full Kit — from $24 →</a>
+<a class="btn btn-ghost" data-product="agency-pricing-engine" href="https://nutty230.gumroad.com/" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../ecommerce-profit-cro/"><b>E-Commerce Profit &amp; ROAS Calculator</b><small>E-Commerce Profit &amp; CRO Command Kit · from $19</small></a>
+<a class="m" href="../solopreneur-ai-vault/"><b>AI API Cost &amp; Routing Savings Calculator</b><small>Solopreneur AI Automation Vault · from $24</small></a>
+<a class="m" href="../creator-monetization-os/"><b>Creator RPM &amp; Sponsorship Rate Calculator</b><small>Creator &amp; Faceless Channel Monetization OS · from $19</small></a>
+<a class="m" href="../saas-launch-churn-kit/"><b>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</b><small>Indie SaaS Launch, Pricing &amp; Churn Command Kit · from $24</small></a>
+<a class="m" href="../b2b-outreach-pipeline-kit/"><b>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</b><small>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+/**
+ * Agency & Freelancer Pricing, Proposal & Retainer Engine v1.0
+ * Zero-dependency ES module for margin simulation, 3-tier value proposals,
+ * and scope-creep / change-order protection.
+ */
+
+const PRESETS = {
+  ai_consultant: {
+    id: "ai_consultant",
+    label: "AI Automation Consultant",
+    agencyName: "Apex Automation Advisory",
+    clientName: "Northstar Logistics",
+    projectName: "AI Lead Qualification & CRM Workflow Overhaul",
+    margin: {
+      targetAnnualNetIncome: 180000,
+      effectiveTaxRatePct: 28,
+      workingWeeksPerYear: 48,
+      hoursPerWeek: 40,
+      billableUtilizationPct: 58,
+      monthlyOverhead: 1450,
+      projectDeliveryHours: 32,
+      projectSubcontractorCost: 600,
+      projectRiskBufferPct: 20,
+      projectValueMultiplier: 1.35,
+      retainerMonthlyHours: 20,
+      retainerSubcontractorMonthly: 350,
+      retainerTargetMarginPct: 64,
+      retainerClientsCount: 4,
+      projectsPerYear: 14
+    },
+    proposal: {
+      clientAnnualValue: 120000,
+      anchorCapturePct: 8,
+      baseDeliveryCost: 3400,
+      paymentSchedule: "50_50",
+      revisionRounds: 2,
+      killFeePct: 25,
+      lateFeePct: 1.5,
+      ipTransferOnFinalPayment: true,
+      validityDays: 14,
+      startDate: "2027-01-11",
+      deliverablesEssential: [
+        "Workflow audit & bottleneck ROI scorecard",
+        "1 core AI lead-intake automation (CRM + Slack)",
+        "SOP Loom walkthrough & 14-day bug warranty"
+      ],
+      deliverablesGrowth: [
+        "Full funnel AI automation architecture (3 core workflows)",
+        "CRM enrichment, auto-qualification & follow-up sequences",
+        "Cost-guardrail dashboard + error alerting",
+        "Team enablement workshop + 30-day optimization support"
+      ],
+      deliverablesPartner: [
+        "Everything in Growth + multi-department AI agent rollout",
+        "Custom internal prompt & evaluation library",
+        "Dedicated weekly executive strategy call (90 days)",
+        "Priority SLA (<4 business hours) & quarterly ROI review"
+      ]
+    },
+    scope: {
+      originalContractPrice: 9600,
+      budgetedHours: 32,
+      hoursAlreadySpent: 26,
+      remainingOriginalHours: 6,
+      extraRequestedHours: 10,
+      rushMultiplier: 1.25,
+      extraOutOfPocketCost: 150,
+      deliveryExtensionDays: 5,
+      requestSummary: "Add bi-directional HubSpot deal-stage sync, custom Slack approval buttons, and legacy CSV migration."
+    }
+  },
+  design_studio: {
+    id: "design_studio",
+    label: "Boutique Design Studio",
+    agencyName: "Meridian Brand & Product Studio",
+    clientName: "Kova Health",
+    projectName: "Conversion-First Web Redesign & Design System",
+    margin: {
+      targetAnnualNetIncome: 240000,
+      effectiveTaxRatePct: 30,
+      workingWeeksPerYear: 48,
+      hoursPerWeek: 40,
+      billableUtilizationPct: 60,
+      monthlyOverhead: 3800,
+      projectDeliveryHours: 55,
+      projectSubcontractorCost: 2200,
+      projectRiskBufferPct: 18,
+      projectValueMultiplier: 1.4,
+      retainerMonthlyHours: 32,
+      retainerSubcontractorMonthly: 1100,
+      retainerTargetMarginPct: 62,
+      retainerClientsCount: 3,
+      projectsPerYear: 10
+    },
+    proposal: {
+      clientAnnualValue: 180000,
+      anchorCapturePct: 9,
+      baseDeliveryCost: 6800,
+      paymentSchedule: "40_40_20",
+      revisionRounds: 2,
+      killFeePct: 30,
+      lateFeePct: 1.5,
+      ipTransferOnFinalPayment: true,
+      validityDays: 14,
+      startDate: "2027-01-18",
+      deliverablesEssential: [
+        "Homepage + 2 core landing page wireframes & high-fi UI",
+        "Responsive mobile layouts & Figma handoff kit",
+        "2 structured revision rounds"
+      ],
+      deliverablesGrowth: [
+        "Complete 8-page conversion-engineered site redesign",
+        "Reusable Figma component & token design system",
+        "Copywriting hierarchy & CRO checkout/lead-form optimization",
+        "Developer QA pass + 30-day post-launch polish"
+      ],
+      deliverablesPartner: [
+        "Everything in Growth + interactive prototype & user testing",
+        "Full brand refresh (typography, visual system, pitch deck)",
+        "Webflow/Next.js production build & analytics instrumentation",
+        "90-day conversion A/B test design retainer"
+      ]
+    },
+    scope: {
+      originalContractPrice: 16200,
+      budgetedHours: 55,
+      hoursAlreadySpent: 48,
+      remainingOriginalHours: 10,
+      extraRequestedHours: 14,
+      rushMultiplier: 1.25,
+      extraOutOfPocketCost: 400,
+      deliveryExtensionDays: 7,
+      requestSummary: "Design 4 additional investor-relations pages, animated hero micro-interactions, and dark-mode token set."
+    }
+  },
+  growth_agency: {
+    id: "growth_agency",
+    label: "Fractional Growth Agency",
+    agencyName: "Velocity Revenue Partners",
+    clientName: "FinPulse SaaS",
+    projectName: "B2B Demand Engine & Paid Acquisition Turnaround",
+    margin: {
+      targetAnnualNetIncome: 300000,
+      effectiveTaxRatePct: 30,
+      workingWeeksPerYear: 48,
+      hoursPerWeek: 40,
+      billableUtilizationPct: 65,
+      monthlyOverhead: 6200,
+      projectDeliveryHours: 40,
+      projectSubcontractorCost: 3000,
+      projectRiskBufferPct: 15,
+      projectValueMultiplier: 1.35,
+      retainerMonthlyHours: 30,
+      retainerSubcontractorMonthly: 1800,
+      retainerTargetMarginPct: 60,
+      retainerClientsCount: 4,
+      projectsPerYear: 12
+    },
+    proposal: {
+      clientAnnualValue: 260000,
+      anchorCapturePct: 7.5,
+      baseDeliveryCost: 7500,
+      paymentSchedule: "monthly_upfront",
+      revisionRounds: 2,
+      killFeePct: 25,
+      lateFeePct: 2.0,
+      ipTransferOnFinalPayment: true,
+      validityDays: 10,
+      startDate: "2027-01-11",
+      deliverablesEssential: [
+        "Paid acquisition & attribution audit (Meta, LinkedIn, Google)",
+        "90-day CAC reduction roadmap & landing page tear-down",
+        "Tracking pixel & conversion API verification"
+      ],
+      deliverablesGrowth: [
+        "Full paid acquisition rebuild + 12 ad creative variations",
+        "2 high-converting lead-magnet landing pages",
+        "Bi-weekly pipeline & ROAS executive reporting",
+        "CRM lifecycle email nurture sequence (6 emails)"
+      ],
+      deliverablesPartner: [
+        "Everything in Growth + fractional Head of Growth leadership",
+        "Outbound ABM sequence & sales-enablement playbook",
+        "Weekly executive sprint & creative refresh pipeline",
+        "Dedicated Slack channel + board-ready revenue deck"
+      ]
+    },
+    scope: {
+      originalContractPrice: 19500,
+      budgetedHours: 40,
+      hoursAlreadySpent: 34,
+      remainingOriginalHours: 8,
+      extraRequestedHours: 12,
+      rushMultiplier: 1.5,
+      extraOutOfPocketCost: 250,
+      deliveryExtensionDays: 6,
+      requestSummary: "Rush-launch webinar funnel, 8 additional LinkedIn video scripts, and custom Looker Studio board dashboard."
+    }
+  }
+};
+
+function clampNum(val, min = 0, max = Number.POSITIVE_INFINITY, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function roundTo(val, step = 1) {
+  if (!Number.isFinite(val)) return 0;
+  if (step <= 0) return Math.round(val);
+  return Math.round(val / step) * step;
+}
+
+function round2(val) {
+  if (!Number.isFinite(val)) return 0;
+  return Math.round(val * 100) / 100;
+}
+
+function formatCurrency(val) {
+  const n = Number.isFinite(val) ? val : 0;
+  const sign = n < 0 ? "-" : "";
+  return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+}
+
+function formatCurrencyExact(val) {
+  const n = Number.isFinite(val) ? val : 0;
+  const sign = n < 0 ? "-" : "";
+  return sign + "$" + Math.abs(n).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+/**
+ * Tab 1: Hourly vs. Fixed-Project vs. Monthly Retainer Margin Simulator
+ */
+function simulateMargins(raw = {}) {
+  const targetAnnualNetIncome = clampNum(raw.targetAnnualNetIncome, 0, 50_000_000, 180000);
+  const effectiveTaxRatePct = clampNum(raw.effectiveTaxRatePct, 0, 75, 28);
+  const workingWeeksPerYear = clampNum(raw.workingWeeksPerYear, 1, 52, 48);
+  const hoursPerWeek = clampNum(raw.hoursPerWeek, 1, 100, 40);
+  const billableUtilizationPct = clampNum(raw.billableUtilizationPct, 5, 100, 58);
+  const monthlyOverhead = clampNum(raw.monthlyOverhead, 0, 5_000_000, 1450);
+
+  const projectDeliveryHours = clampNum(raw.projectDeliveryHours, 0, 2000, 32);
+  const projectSubcontractorCost = clampNum(raw.projectSubcontractorCost, 0, 1_000_000, 600);
+  const projectRiskBufferPct = clampNum(raw.projectRiskBufferPct, 0, 150, 20);
+  const projectValueMultiplier = clampNum(raw.projectValueMultiplier, 1, 5, 1.35);
+  const projectsPerYear = clampNum(raw.projectsPerYear, 0, 200, 14);
+
+  const retainerMonthlyHours = clampNum(raw.retainerMonthlyHours, 0, 400, 20);
+  const retainerSubcontractorMonthly = clampNum(raw.retainerSubcontractorMonthly, 0, 500_000, 350);
+  const retainerTargetMarginPct = clampNum(raw.retainerTargetMarginPct, 10, 90, 64);
+  const retainerClientsCount = clampNum(raw.retainerClientsCount, 0, 50, 4);
+
+  const taxRate = effectiveTaxRatePct / 100;
+  const annualOverhead = round2(monthlyOverhead * 12);
+  const preTaxIncomeNeeded = targetAnnualNetIncome / (1 - taxRate);
+  const annualGrossTarget = round2(preTaxIncomeNeeded + annualOverhead);
+
+  const totalAnnualHours = round2(workingWeeksPerYear * hoursPerWeek);
+  const billableHoursPerYear = round2(totalAnnualHours * (billableUtilizationPct / 100));
+  const hourlyOverheadCost = billableHoursPerYear > 0 ? round2(annualOverhead / billableHoursPerYear) : 0;
+
+  const minimumViableHourlyRate = billableHoursPerYear > 0
+    ? round2(annualGrossTarget / billableHoursPerYear)
+    : 0;
+  const recommendedHourlyRate = roundTo(minimumViableHourlyRate * 1.15, 5);
+
+  // Model 1: Pure Hourly Billing
+  const hourlyAnnualRevenue = round2(recommendedHourlyRate * billableHoursPerYear);
+  const hourlyDirectCost = 0;
+  const hourlyGrossProfit = round2(hourlyAnnualRevenue - hourlyDirectCost);
+  const hourlyGrossMarginPct = hourlyAnnualRevenue > 0 ? round2((hourlyGrossProfit / hourlyAnnualRevenue) * 100) : 0;
+  const hourlyPreTax = round2(hourlyGrossProfit - annualOverhead);
+  const hourlyAfterTax = round2(hourlyPreTax > 0 ? hourlyPreTax * (1 - taxRate) : hourlyPreTax);
+  const hourlyNetMarginPct = hourlyAnnualRevenue > 0 ? round2((hourlyAfterTax / hourlyAnnualRevenue) * 100) : 0;
+
+  // Model 2: Fixed-Scope Value Project
+  const bufferedProjectHours = round2(projectDeliveryHours * (1 + projectRiskBufferPct / 100));
+  const projectBaseCost = round2(bufferedProjectHours * minimumViableHourlyRate + projectSubcontractorCost);
+  const recommendedProjectPrice = projectDeliveryHours > 0 || projectSubcontractorCost > 0
+    ? roundTo(projectBaseCost * projectValueMultiplier, 50)
+    : 0;
+  const projectAnnualRevenue = round2(recommendedProjectPrice * projectsPerYear);
+  const projectAnnualDirectCost = round2(projectSubcontractorCost * projectsPerYear);
+  const projectGrossProfit = round2(projectAnnualRevenue - projectAnnualDirectCost);
+  const projectGrossMarginPct = projectAnnualRevenue > 0 ? round2((projectGrossProfit / projectAnnualRevenue) * 100) : 0;
+  const projectPreTax = round2(projectGrossProfit - annualOverhead);
+  const projectAfterTax = round2(projectPreTax > 0 ? projectPreTax * (1 - taxRate) : projectPreTax);
+  const projectNetMarginPct = projectAnnualRevenue > 0 ? round2((projectAfterTax / projectAnnualRevenue) * 100) : 0;
+  const projectAnnualHours = round2(projectDeliveryHours * projectsPerYear);
+  const projectEffectiveHourly = projectAnnualHours > 0 ? round2(projectGrossProfit / projectAnnualHours) : 0;
+  const projectCapacityPct = billableHoursPerYear > 0 ? round2((projectAnnualHours / billableHoursPerYear) * 100) : 0;
+
+  // Model 3: Monthly Retainer
+  // Direct delivery cost includes internal delivery opportunity cost (MVHR * 0.55) + subcontractors,
+  // or priced to achieve retainerTargetMarginPct over direct cash + allocated delivery cost.
+  const retainerMonthlyDeliveryCost = round2(retainerMonthlyHours * (minimumViableHourlyRate * 0.55) + retainerSubcontractorMonthly);
+  const marginDivisor = Math.max(0.1, 1 - retainerTargetMarginPct / 100);
+  const retainerPriceByMargin = retainerMonthlyDeliveryCost / marginDivisor;
+  const retainerPriceFloor = retainerMonthlyHours * recommendedHourlyRate * 0.95 + retainerSubcontractorMonthly * 1.25;
+  const recommendedMonthlyRetainer = retainerMonthlyHours > 0 || retainerSubcontractorMonthly > 0
+    ? roundTo(Math.max(retainerPriceByMargin, retainerPriceFloor), 50)
+    : 0;
+  const retainerAnnualRevenuePerClient = round2(recommendedMonthlyRetainer * 12);
+  const retainerAnnualRevenue = round2(retainerAnnualRevenuePerClient * retainerClientsCount);
+  const retainerAnnualDirectCost = round2(retainerSubcontractorMonthly * 12 * retainerClientsCount);
+  const retainerGrossProfit = round2(retainerAnnualRevenue - retainerAnnualDirectCost);
+  const retainerGrossMarginPct = retainerAnnualRevenue > 0 ? round2((retainerGrossProfit / retainerAnnualRevenue) * 100) : 0;
+  const retainerPreTax = round2(retainerGrossProfit - annualOverhead);
+  const retainerAfterTax = round2(retainerPreTax > 0 ? retainerPreTax * (1 - taxRate) : retainerPreTax);
+  const retainerNetMarginPct = retainerAnnualRevenue > 0 ? round2((retainerAfterTax / retainerAnnualRevenue) * 100) : 0;
+  const retainerAnnualHours = round2(retainerMonthlyHours * 12 * retainerClientsCount);
+  const retainerEffectiveHourly = retainerAnnualHours > 0 ? round2(retainerGrossProfit / retainerAnnualHours) : 0;
+  const retainerCapacityPct = billableHoursPerYear > 0 ? round2((retainerAnnualHours / billableHoursPerYear) * 100) : 0;
+
+  const hourlyModel = {
+    key: "hourly",
+    label: "Hourly Billing",
+    unitPrice: recommendedHourlyRate,
+    unitLabel: "/ hr",
+    annualRevenue: hourlyAnnualRevenue,
+    annualDirectCost: hourlyDirectCost,
+    annualOverhead,
+    grossProfit: hourlyGrossProfit,
+    grossMarginPct: hourlyGrossMarginPct,
+    netProfitBeforeTax: hourlyPreTax,
+    netProfitAfterTax: hourlyAfterTax,
+    netMarginPct: hourlyNetMarginPct,
+    effectiveHourlyRate: recommendedHourlyRate,
+    hoursRequiredPerYear: billableHoursPerYear,
+    capacityUtilizationPct: 100
+  };
+
+  const fixedProjectModel = {
+    key: "project",
+    label: "Fixed-Scope Project",
+    unitPrice: recommendedProjectPrice,
+    unitLabel: "/ project",
+    bufferedHours: bufferedProjectHours,
+    projectBaseCost,
+    annualRevenue: projectAnnualRevenue,
+    annualDirectCost: projectAnnualDirectCost,
+    annualOverhead,
+    grossProfit: projectGrossProfit,
+    grossMarginPct: projectGrossMarginPct,
+    netProfitBeforeTax: projectPreTax,
+    netProfitAfterTax: projectAfterTax,
+    netMarginPct: projectNetMarginPct,
+    effectiveHourlyRate: projectEffectiveHourly,
+    hoursRequiredPerYear: projectAnnualHours,
+    capacityUtilizationPct: projectCapacityPct
+  };
+
+  const retainerModel = {
+    key: "retainer",
+    label: "Monthly Retainer",
+    unitPrice: recommendedMonthlyRetainer,
+    unitLabel: "/ month",
+    annualRevenuePerClient: retainerAnnualRevenuePerClient,
+    monthlyDirectCost: retainerMonthlyDeliveryCost,
+    annualRevenue: retainerAnnualRevenue,
+    annualDirectCost: retainerAnnualDirectCost,
+    annualOverhead,
+    grossProfit: retainerGrossProfit,
+    grossMarginPct: retainerGrossMarginPct,
+    netProfitBeforeTax: retainerPreTax,
+    netProfitAfterTax: retainerAfterTax,
+    netMarginPct: retainerNetMarginPct,
+    effectiveHourlyRate: retainerEffectiveHourly,
+    hoursRequiredPerYear: retainerAnnualHours,
+    capacityUtilizationPct: retainerCapacityPct
+  };
+
+  const comparison12Month = [hourlyModel, fixedProjectModel, retainerModel].map((m) => ({
+    ...m,
+    deltaVsHourlyAfterTax: round2(m.netProfitAfterTax - hourlyModel.netProfitAfterTax),
+    meetsIncomeTarget: m.netProfitAfterTax >= targetAnnualNetIncome
+  }));
+
+  const bestModel = [...comparison12Month].sort((a, b) => {
+    if (b.netProfitAfterTax !== a.netProfitAfterTax) return b.netProfitAfterTax - a.netProfitAfterTax;
+    return b.effectiveHourlyRate - a.effectiveHourlyRate;
+  })[0];
+
+  return {
+    inputs: {
+      targetAnnualNetIncome,
+      effectiveTaxRatePct,
+      workingWeeksPerYear,
+      hoursPerWeek,
+      billableUtilizationPct,
+      monthlyOverhead,
+      projectDeliveryHours,
+      projectSubcontractorCost,
+      projectRiskBufferPct,
+      projectValueMultiplier,
+      projectsPerYear,
+      retainerMonthlyHours,
+      retainerSubcontractorMonthly,
+      retainerTargetMarginPct,
+      retainerClientsCount
+    },
+    annualOverhead,
+    annualGrossTarget,
+    totalAnnualHours,
+    billableHoursPerYear,
+    hourlyOverheadCost,
+    minimumViableHourlyRate,
+    recommendedHourlyRate,
+    hourlyModel,
+    fixedProjectModel,
+    retainerModel,
+    comparison12Month,
+    bestModelKey: bestModel.key,
+    bestModelLabel: bestModel.label
+  };
+}
+
+function normalizeDeliverables(list, fallback) {
+  if (Array.isArray(list)) {
+    const cleaned = list.map((s) => String(s).trim()).filter(Boolean);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  if (typeof list === "string") {
+    const cleaned = list.split(/\r?\n/).map((s) => s.replace(/^[-*•]\s*/, "").trim()).filter(Boolean);
+    return cleaned.length > 0 ? cleaned : fallback;
+  }
+  return fallback;
+}
+
+function describePaymentSchedule(schedule, price) {
+  if (schedule === "40_40_20") {
+    return `40% deposit (${formatCurrency(price * 0.4)}) on signing, 40% (${formatCurrency(price * 0.4)}) at milestone approval, 20% (${formatCurrency(price * 0.2)}) prior to final handoff.`;
+  }
+  if (schedule === "monthly_upfront") {
+    return `100% due upfront (${formatCurrency(price)}) prior to each 30-day cycle via ACH/Stripe auto-pay.`;
+  }
+  return `50% deposit (${formatCurrency(price * 0.5)}) to reserve kickoff slot; 50% (${formatCurrency(price * 0.5)}) due upon final delivery prior to production handoff.`;
+}
+
+/**
+ * Tab 2: 3-Tier Value Proposal & SOW Clause Generator
+ */
+function generateThreeTierProposal(raw = {}) {
+  const clientName = String(raw.clientName || "Client Partner").trim();
+  const agencyName = String(raw.agencyName || "Your Studio").trim();
+  const projectName = String(raw.projectName || "Strategic Growth Engagement").trim();
+  const clientAnnualValue = clampNum(raw.clientAnnualValue, 0, 100_000_000, 120000);
+  const anchorCapturePct = clampNum(raw.anchorCapturePct, 1, 50, 8);
+  const baseDeliveryCost = clampNum(raw.baseDeliveryCost, 0, 10_000_000, 3400);
+  const paymentSchedule = ["50_50", "40_40_20", "monthly_upfront"].includes(raw.paymentSchedule)
+    ? raw.paymentSchedule
+    : "50_50";
+  const revisionRounds = clampNum(raw.revisionRounds, 0, 10, 2);
+  const killFeePct = clampNum(raw.killFeePct, 0, 100, 25);
+  const lateFeePct = clampNum(raw.lateFeePct, 0, 10, 1.5);
+  const ipTransferOnFinalPayment = raw.ipTransferOnFinalPayment !== false;
+  const validityDays = clampNum(raw.validityDays, 1, 90, 14);
+  const startDate = String(raw.startDate || "2027-01-11").trim();
+
+  const anchoredGrowth = clientAnnualValue * (anchorCapturePct / 100);
+  const growthFloor = baseDeliveryCost * 2.4;
+  const growthPrice = Math.max(500, roundTo(Math.max(anchoredGrowth, growthFloor), 50));
+
+  const essentialFloor = baseDeliveryCost * 1.45;
+  const essentialRaw = Math.min(growthPrice * 0.62, Math.max(growthPrice * 0.55, essentialFloor));
+  const essentialPrice = Math.max(300, roundTo(essentialRaw, 50));
+
+  const partnerPrice = roundTo(growthPrice * 1.75, 50);
+
+  const essentialCost = round2(baseDeliveryCost * 0.65);
+  const growthCost = round2(baseDeliveryCost);
+  const partnerCost = round2(baseDeliveryCost * 1.45);
+
+  const dEssential = normalizeDeliverables(raw.deliverablesEssential, PRESETS.ai_consultant.proposal.deliverablesEssential);
+  const dGrowth = normalizeDeliverables(raw.deliverablesGrowth, PRESETS.ai_consultant.proposal.deliverablesGrowth);
+  const dPartner = normalizeDeliverables(raw.deliverablesPartner, PRESETS.ai_consultant.proposal.deliverablesPartner);
+
+  const makeTier = (id, name, badge, price, cost, timelineWeeks, deliverables) => {
+    const grossProfit = round2(price - cost);
+    const grossMarginPct = price > 0 ? round2((grossProfit / price) * 100) : 0;
+    const roiMultiple = price > 0 && clientAnnualValue > 0 ? round2(clientAnnualValue / price) : 0;
+    return {
+      id,
+      name,
+      badge,
+      price,
+      estimatedCost: cost,
+      grossProfit,
+      grossMarginPct,
+      estimatedClientRoiMultiple: roiMultiple,
+      timelineWeeks,
+      paymentTerms: describePaymentSchedule(paymentSchedule, price),
+      deliverables
+    };
+  };
+
+  const tiers = [
+    makeTier("essential", "Essential", "Focused Sprint", essentialPrice, essentialCost, 2, dEssential),
+    makeTier("growth", "Growth", "Recommended", growthPrice, growthCost, 4, dGrowth),
+    makeTier("partner", "Partner", "Executive Turnkey", partnerPrice, partnerCost, 8, dPartner)
+  ];
+
+  const meta = {
+    clientName,
+    agencyName,
+    projectName,
+    clientAnnualValue,
+    anchorCapturePct,
+    baseDeliveryCost,
+    paymentSchedule,
+    revisionRounds,
+    killFeePct,
+    lateFeePct,
+    ipTransferOnFinalPayment,
+    validityDays,
+    startDate
+  };
+
+  const markdown = buildProposalAndSowMarkdown(meta, tiers);
+
+  return {
+    meta,
+    tiers,
+    recommendedTier: tiers[1],
+    markdown
+  };
+}
+
+function buildProposalAndSowMarkdown(meta, tiers) {
+  const rec = tiers[1];
+  const tierTable = tiers
+    .map((t) => `| **${t.name}** (${t.badge}) | **${formatCurrency(t.price)}** | ${t.timelineWeeks} weeks | ${t.estimatedClientRoiMultiple}x est. ROI |`)
+    .join("\n");
+
+  const tierDetails = tiers
+    .map((t) => {
+      const bullets = t.deliverables.map((d) => `- ${d}`).join("\n");
+      return `### Option ${t.id === "essential" ? "1" : t.id === "growth" ? "2" : "3"}: ${t.name} — ${formatCurrency(t.price)} (${t.badge})
+**Timeline:** ${t.timelineWeeks} weeks | **Payment:** ${t.paymentTerms}
+
+${bullets}`;
+    })
+    .join("\n\n");
+
+  const ipClause = meta.ipTransferOnFinalPayment
+    ? "All custom deliverables, source files, and work product transfer exclusively to Client **upon receipt of final payment in full**. Provider retains rights to pre-existing frameworks, templates, and generic tooling."
+    : "Provider grants Client a non-exclusive, perpetual commercial license to all custom deliverables upon receipt of scheduled milestone payments.";
+
+  return `# Value Proposal & Statement of Work (SOW)
+
+**Prepared For:** ${meta.clientName}
+**Prepared By:** ${meta.agencyName}
+**Engagement:** ${meta.projectName}
+**Target Kickoff:** ${meta.startDate}
+**Proposal Valid For:** ${meta.validityDays} calendar days
+
+---
+
+## 1. Executive Summary & Value Anchor
+
+Based on our discovery review, solving the target bottlenecks in **${meta.projectName}** represents an estimated **${formatCurrency(meta.clientAnnualValue)}/year** in recoverable revenue, conversion upside, or labor savings for ${meta.clientName}.
+
+Our **Recommended (${rec.name})** option is structured at **${formatCurrency(rec.price)}** (${meta.anchorCapturePct}% of projected Year-1 value — an estimated **${rec.estimatedClientRoiMultiple}x return**).
+
+---
+
+## 2. Investment Options
+
+| Option | Investment | Timeline | Value Benchmark |
+| --- | --- | --- | --- |
+${tierTable}
+
+${tierDetails}
+
+---
+
+## 3. Commercial Terms & Scope Protection (SOW Clauses)
+
+1. **Payment Schedule:** ${rec.paymentTerms} Work commences only after the kickoff invoice clears.
+2. **Revision Cap:** Includes up to **${meta.revisionRounds} consolidated revision round(s)** per milestone. Feedback must be submitted within 3 business days to preserve the delivery timeline.
+3. **Scope Boundary & Change Orders:** Any feature, page, integration, or deliverable not explicitly listed in the selected Option above is out of scope and will be quoted via a written Change-Order Addendum prior to execution.
+4. **Intellectual Property Transfer:** ${ipClause}
+5. **Cancellation / Kill-Fee:** If Client cancels or pauses the engagement for more than 14 days after kickoff, all completed milestone payments are non-refundable and a **${meta.killFeePct}% kill-fee** applies to the remaining contract balance to cover reserved studio capacity.
+6. **Late Payment & Pause Rights:** Invoices overdue by more than 7 calendar days incur a **${meta.lateFeePct}% monthly finance charge** (or maximum permitted by law) and automatically pause active delivery until brought current.
+
+---
+
+## 4. Acceptance & Authorization
+
+By signing below (or replying "APPROVED — Option [1/2/3]" via email), ${meta.clientName} authorizes ${meta.agencyName} to initiate the selected option under the terms above.
+
+- **Selected Option:** [ ] Essential (${formatCurrency(tiers[0].price)})  [ ] Growth (${formatCurrency(tiers[1].price)})  [ ] Partner (${formatCurrency(tiers[2].price)})
+- **Client Authorized Signature:** ___________________________  **Date:** ______________
+- **Provider Signature (${meta.agencyName}):** ___________________________  **Date:** ______________
+`;
+}
+
+/**
+ * Tab 3: Scope-Creep Shield & Change-Order Calculator
+ */
+function calculateScopeCreep(raw = {}) {
+  const clientName = String(raw.clientName || "Client Partner").trim();
+  const agencyName = String(raw.agencyName || "Your Studio").trim();
+  const projectName = String(raw.projectName || "Active Engagement").trim();
+  const originalContractPrice = clampNum(raw.originalContractPrice, 0, 10_000_000, 9600);
+  const budgetedHours = clampNum(raw.budgetedHours, 0, 5000, 32);
+  const hoursAlreadySpent = clampNum(raw.hoursAlreadySpent, 0, 5000, 26);
+  const remainingOriginalHours = clampNum(raw.remainingOriginalHours, 0, 5000, 6);
+  const extraRequestedHours = clampNum(raw.extraRequestedHours, 0, 5000, 10);
+  const rushMultiplier = clampNum(raw.rushMultiplier, 1, 3, 1.25);
+  const extraOutOfPocketCost = clampNum(raw.extraOutOfPocketCost, 0, 1_000_000, 0);
+  const deliveryExtensionDays = clampNum(raw.deliveryExtensionDays, 0, 180, 5);
+  const requestSummary = String(
+    raw.requestSummary || "Additional out-of-scope deliverables requested mid-project."
+  ).trim();
+
+  const quotedHourlyRate = budgetedHours > 0 ? round2(originalContractPrice / budgetedHours) : 0;
+  const baselineProjectedHours = round2(hoursAlreadySpent + remainingOriginalHours);
+  const projectedTotalHoursIfAbsorbed = round2(baselineProjectedHours + extraRequestedHours);
+  const overrunHours = round2(Math.max(0, projectedTotalHoursIfAbsorbed - budgetedHours));
+
+  const effectiveRateIfAbsorbed = projectedTotalHoursIfAbsorbed > 0
+    ? round2(originalContractPrice / projectedTotalHoursIfAbsorbed)
+    : 0;
+  const rateErosionDollar = round2(Math.max(0, quotedHourlyRate - effectiveRateIfAbsorbed));
+  const rateErosionPct = quotedHourlyRate > 0
+    ? round2((rateErosionDollar / quotedHourlyRate) * 100)
+    : 0;
+
+  const unbilledValueLeak = round2(extraRequestedHours * quotedHourlyRate);
+  const changeOrderPrice = extraRequestedHours > 0 || extraOutOfPocketCost > 0
+    ? roundTo(extraRequestedHours * quotedHourlyRate * rushMultiplier + extraOutOfPocketCost, 25)
+    : 0;
+
+  const newContractTotal = round2(originalContractPrice + changeOrderPrice);
+  const effectiveRateWithChangeOrder = projectedTotalHoursIfAbsorbed > 0
+    ? round2(newContractTotal / projectedTotalHoursIfAbsorbed)
+    : 0;
+
+  let severity = "LOW";
+  if (rateErosionPct >= 30 || (budgetedHours > 0 && overrunHours >= budgetedHours * 0.4)) {
+    severity = "CRITICAL";
+  } else if (rateErosionPct >= 20 || (budgetedHours > 0 && overrunHours >= budgetedHours * 0.25)) {
+    severity = "HIGH";
+  } else if (rateErosionPct >= 10 || extraRequestedHours > 0) {
+    severity = "MODERATE";
+  }
+
+  const rushLabel = rushMultiplier >= 1.75
+    ? "Emergency / Weekend (1.75x)"
+    : rushMultiplier >= 1.5
+      ? "Urgent Rush (1.50x)"
+      : rushMultiplier >= 1.25
+        ? "Priority Turnaround (1.25x)"
+        : "Standard Queue (1.00x)";
+
+  const result = {
+    inputs: {
+      clientName,
+      agencyName,
+      projectName,
+      originalContractPrice,
+      budgetedHours,
+      hoursAlreadySpent,
+      remainingOriginalHours,
+      extraRequestedHours,
+      rushMultiplier,
+      rushLabel,
+      extraOutOfPocketCost,
+      deliveryExtensionDays,
+      requestSummary
+    },
+    quotedHourlyRate,
+    baselineProjectedHours,
+    projectedTotalHoursIfAbsorbed,
+    overrunHours,
+    effectiveRateIfAbsorbed,
+    rateErosionDollar,
+    rateErosionPct,
+    unbilledValueLeak,
+    changeOrderPrice,
+    newContractTotal,
+    effectiveRateWithChangeOrder,
+    severity
+  };
+
+  const pack = buildChangeOrderPack(result);
+  return { ...result, ...pack };
+}
+
+function buildChangeOrderPack(r) {
+  const { inputs } = r;
+  const clientEmail = `Subject: Change Order for Additional Scope — ${inputs.projectName}
+
+Hi ${inputs.clientName} team,
+
+Love the direction on this — adding "${inputs.requestSummary}" will definitely strengthen the final rollout.
+
+Because this sits outside our original Statement of Work (${inputs.budgetedHours} budgeted hours), I scoped the incremental effort so we can keep our core launch on track without cutting corners:
+
+- **Additional Scope:** ${inputs.requestSummary}
+- **Estimated Effort:** ${inputs.extraRequestedHours} hours (${inputs.rushLabel})
+- **Change-Order Investment:** ${formatCurrency(r.changeOrderPrice)}${inputs.extraOutOfPocketCost > 0 ? ` (includes ${formatCurrency(inputs.extraOutOfPocketCost)} direct tool/vendor pass-through)` : ""}
+- **Timeline Impact:** +${inputs.deliveryExtensionDays} business day(s) added to final handoff
+
+We have two easy paths:
+1. **Approve Change Order:** Reply "Approved" and I will issue the ${formatCurrency(r.changeOrderPrice)} addendum invoice and fold this straight into our current sprint.
+2. **Phase 2 Parking Lot:** Keep our current launch date and original ${formatCurrency(inputs.originalContractPrice)} budget untouched, and schedule this as a clean Phase 2 sprint right after go-live.
+
+Let me know which option works best for you!
+
+Best,
+${inputs.agencyName}`;
+
+  const addendumMarkdown = `# Change-Order Addendum #01
+
+**Client:** ${inputs.clientName}
+**Provider:** ${inputs.agencyName}
+**Project:** ${inputs.projectName}
+**Severity Rating (Internal Audit):** ${r.severity}
+
+## 1. Requested Additional Scope
+${inputs.requestSummary}
+
+## 2. Commercial & Schedule Adjustment
+| Line Item | Amount / Detail |
+| --- | --- |
+| Original Contract Price | ${formatCurrency(inputs.originalContractPrice)} (${inputs.budgetedHours} hrs @ ${formatCurrencyExact(r.quotedHourlyRate)}/hr) |
+| Incremental Scope Effort | ${inputs.extraRequestedHours} hrs (${inputs.rushLabel}) |
+| Pass-Through Expenses | ${formatCurrency(inputs.extraOutOfPocketCost)} |
+| **Change-Order Fee** | **${formatCurrency(r.changeOrderPrice)}** |
+| **Revised Contract Total** | **${formatCurrency(r.newContractTotal)}** |
+| Schedule Extension | +${inputs.deliveryExtensionDays} business day(s) |
+
+## 3. Payment & Authorization
+Change-Order fee (${formatCurrency(r.changeOrderPrice)}) is due 100% upon approval prior to commencing out-of-scope work. All other terms of the Master Agreement / SOW remain unchanged.
+
+- **Client Approval:** ___________________________  **Date:** ______________
+`;
+
+  const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const csvHeader = "client,project,original_price,budgeted_hours,extra_hours,rush_multiplier,rate_erosion_pct,change_order_price,new_contract_total,severity";
+  const csvRow = [
+    esc(inputs.clientName),
+    esc(inputs.projectName),
+    inputs.originalContractPrice,
+    inputs.budgetedHours,
+    inputs.extraRequestedHours,
+    inputs.rushMultiplier,
+    r.rateErosionPct,
+    r.changeOrderPrice,
+    r.newContractTotal,
+    r.severity
+  ].join(",");
+
+  return {
+    clientEmail,
+    addendumMarkdown,
+    csvExport: csvHeader + "\n" + csvRow + "\n"
+  };
+}
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){ return simulateMargins(i); }
+function readInputs(){return {targetAnnualNetIncome:gv("targetAnnualNetIncome"),effectiveTaxRatePct:gv("effectiveTaxRatePct"),workingWeeksPerYear:gv("workingWeeksPerYear"),hoursPerWeek:gv("hoursPerWeek"),billableUtilizationPct:gv("billableUtilizationPct"),monthlyOverhead:gv("monthlyOverhead"),retainerMonthlyHours:gv("retainerMonthlyHours"),retainerSubcontractorMonthly:gv("retainerSubcontractorMonthly"),retainerTargetMarginPct:gv("retainerTargetMarginPct"),retainerClientsCount:gv("retainerClientsCount")};}
+function render(){
+  var r=computeFunnel(readInputs());
+  var ret=r.comparison12Month.filter(function(m){return m.key==="retainer";})[0];
+  var hr=r.comparison12Month.filter(function(m){return m.key==="hourly";})[0];
+  set("o_delta",(ret.deltaVsHourlyAfterTax>0?"+":"")+money(ret.deltaVsHourlyAfterTax,0)); sign("o_delta",ret.deltaVsHourlyAfterTax);
+  set("o_hourly",money(r.recommendedHourlyRate,0)+" / hr");
+  set("o_retainer",money(r.retainerModel.unitPrice,0)+" / mo");
+  set("o_retEff",money(r.retainerModel.effectiveHourlyRate,0)+" / hr");
+  set("o_mvhr",money(r.minimumViableHourlyRate,0)+" / hr");
+  set("o_hourlyNet",money(hr.netProfitAfterTax,0));
+  set("o_retNet",money(ret.netProfitAfterTax,0));
+  set("o_billable",Math.round(r.billableHoursPerYear).toLocaleString("en-US")+" h");
+  set("o_capacity",pct(r.retainerModel.capacityUtilizationPct,0));
+  var msg;
+  if(ret.deltaVsHourlyAfterTax>0) msg="RETAINER ADVANTAGE — "+r.inputs.retainerClientsCount+" retainer client(s) beat pure hourly billing by "+money(ret.deltaVsHourlyAfterTax,0)+" after tax over 12 months.";
+  else msg="HOURLY AHEAD — at this client count and hours, hourly billing nets more. Add retainer clients or raise the retainer margin.";
+  msg += ret.meetsIncomeTarget ? " Retainer plan meets your income target." : " Retainer plan is below your income target.";
+  if(r.retainerModel.capacityUtilizationPct>100) msg += " Warning: retainers exceed your billable capacity.";
+  set("o_status",msg);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>

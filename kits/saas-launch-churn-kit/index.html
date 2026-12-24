@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator | Startup Growth Simulator</title>
+<meta name="description" content="Free interactive SaaS calculator: project MRR over 12 months, find your churn ceiling (the MRR where growth stalls), and check LTV:CAC, CAC payback and net revenue retention. Unlock the Indie SaaS Launch &amp; Churn Kit.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/saas-launch-churn-kit/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free SaaS MRR, Churn Ceiling &amp; LTV:CAC Quick Simulator">
+<meta property="og:description" content="Free interactive SaaS calculator: project MRR over 12 months, find your churn ceiling (the MRR where growth stalls), and check LTV:CAC, CAC payback and net revenue retention. Unlock the Indie SaaS Launch &amp; Churn Kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/saas-launch-churn-kit/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b12;--card:#111b2c;--input:#0a111d;--border:#1e2d45;--text:#e8f1fb;--muted:#8ea4c2;--accent:#06b6d4;--accent2:#22d3ee;--good:#10b981;--bad:#f43f5e;--glow:rgba(6,182,212,.22);--glow2:rgba(129,140,248,.14);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SaaS MRR, Churn Ceiling & LTV:CAC Calculator (Free Preview of Indie SaaS Launch, Pricing & Churn Command Kit)",
+  "description": "Free interactive SaaS calculator: project MRR over 12 months, find your churn ceiling (the MRR where growth stalls), and check LTV:CAC, CAC payback and net revenue retention. Unlock the Indie SaaS Launch & Churn Kit.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/saas-launch-churn-kit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "24",
+    "priceCurrency": "USD",
+    "sku": "saas-launch-churn-kit",
+    "url": "https://nutty230.gumroad.com/",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free SaaS Calculator · No signup · Private, in-browser math</span>
+<h1>Find the <em>MRR ceiling</em> your churn rate puts on your SaaS</h1>
+<p class="lead">Growth stalls when monthly churn eats every new signup. Enter your MRR, signups, churn and acquisition cost to see where MRR tops out, what it looks like in 12 months, and whether your LTV:CAC pays back.</p>
+<div class="badges"><span class="badge">Indie hackers · Micro-SaaS · B2B SaaS</span><span class="badge">Churn ceiling math</span><span class="badge">LTV:CAC &amp; payback</span><span class="badge">Bulk Python retention audit</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>MRR, Churn Ceiling &amp; LTV:CAC Quick Simulator</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Starting MRR ($)<input id="startingMrr" type="number" step="100" min="0" value="5000"></label>
+<label class="f">Trial signups / month<input id="monthlySignups" type="number" step="10" min="0" value="300"></label>
+<label class="f">Trial-to-paid (%)<input id="trialToPaidPct" type="number" step="0.5" min="0" max="100" value="10"></label>
+<label class="f">ARPA ($ / account / month)<input id="arpa" type="number" step="1" min="0" value="49"></label>
+<label class="f">Monthly logo/revenue churn (%)<input id="monthlyChurnPct" type="number" step="0.1" min="0" max="100" value="5"></label>
+<label class="f">Expansion MRR (% / month)<input id="expansionMrrPct" type="number" step="0.1" min="0" max="100" value="2"></label>
+<label class="f">Gross margin (%)<input id="grossMarginPct" type="number" step="1" min="0" max="100" value="85"></label>
+<label class="f">CAC ($ / new customer)<input id="cac" type="number" step="5" min="0" value="150"></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">Churn ceiling MRR (where growth stalls)</div><div class="v" id="o_ceiling">—</div></div>
+<div class="kpi"><div class="k">Projected MRR in 12 months</div><div class="v" id="o_mrr12">—</div></div>
+<div class="kpi"><div class="k">LTV : CAC ratio</div><div class="v" id="o_ltvcac">—</div></div>
+<div class="kpi"><div class="k">Customer LTV (gross margin)</div><div class="v" id="o_ltv">—</div></div>
+<div class="kpi"><div class="k">CAC payback (months)</div><div class="v" id="o_payback">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>New paying customers / month</span><span id="o_newCust">—</span></div>
+<div class="row"><span>New MRR / month</span><span id="o_newMrr">—</span></div>
+<div class="row"><span>Net churn rate (churn − expansion)</span><span id="o_netChurn">—</span></div>
+<div class="row"><span>Annualized net revenue retention</span><span id="o_ndr">—</span></div>
+<div class="row"><span>MRR in 12 months if churn drops 1 pt</span><span id="o_churnMinus1">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Same verified MRR &amp; churn engine as the paid kit (12-month horizon). Zero-churn LTV uses a 60-month horizon cap.</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>Indie SaaS Launch, Pricing &amp; Churn Command Kit</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline dashboard: 12–60 month MRR/churn/LTV:CAC trajectory, churn-reduction impact &amp; net revenue retention</li>
+<li>3-tier SaaS pricing designer with ARPA and revenue mix modelling</li>
+<li>60-day launch &amp; anti-churn scorecard with CSV/JSON export</li>
+<li>Python subscription retention audit CLI + 3 CSV templates + launch &amp; retention SOP</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Solo license</div><div class="p">$24</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Team license</div><div class="p">$39</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="saas-launch-churn-kit" href="https://nutty230.gumroad.com/" rel="noopener">Unlock the Full Kit — from $24 →</a>
+<a class="btn btn-ghost" data-product="saas-launch-churn-kit" href="https://nutty230.gumroad.com/" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../ecommerce-profit-cro/"><b>E-Commerce Profit &amp; ROAS Calculator</b><small>E-Commerce Profit &amp; CRO Command Kit · from $19</small></a>
+<a class="m" href="../solopreneur-ai-vault/"><b>AI API Cost &amp; Routing Savings Calculator</b><small>Solopreneur AI Automation Vault · from $24</small></a>
+<a class="m" href="../creator-monetization-os/"><b>Creator RPM &amp; Sponsorship Rate Calculator</b><small>Creator &amp; Faceless Channel Monetization OS · from $19</small></a>
+<a class="m" href="../agency-pricing-engine/"><b>Hourly vs. Retainer Pricing Calculator</b><small>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · from $24</small></a>
+<a class="m" href="../b2b-outreach-pipeline-kit/"><b>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</b><small>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>Indie SaaS Launch, Pricing &amp; Churn Command Kit</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+/**
+ * Indie SaaS Launch, Pricing & Churn Command Kit v1.0
+ * Core Calculation Engine (100% Zero-Dependency ES Module)
+ */
+
+const PRESETS = {
+  b2b_micro: {
+    id: "b2b_micro",
+    label: "B2B Micro-SaaS ($49/mo)",
+    productName: "MetricPulse B2B",
+    simulator: {
+      startingMrr: 6800,
+      monthlySignups: 320,
+      trialToPaidPct: 11,
+      arpa: 49,
+      monthlyChurnPct: 4.2,
+      expansionMrrPct: 2.8,
+      grossMarginPct: 86,
+      cac: 165,
+    },
+    pricing: {
+      annualDiscountPct: 16.7,
+      annualUptakePct: 28,
+      activeCustomers: 139,
+      tiers: [
+        {
+          name: "Starter",
+          monthlyPrice: 29,
+          mixPct: 35,
+          recommended: false,
+          tagline: "For solo operators shipping their first workflow",
+          features: ["Up to 3 workspaces", "5,000 tracked events/mo", "Email support (48h)", "CSV export"],
+        },
+        {
+          name: "Pro",
+          monthlyPrice: 49,
+          mixPct: 50,
+          recommended: true,
+          tagline: "For growing teams automating daily revenue ops",
+          features: ["Unlimited workspaces", "50,000 tracked events/mo", "Slack + Webhook alerts", "Priority support (12h)"],
+        },
+        {
+          name: "Team",
+          monthlyPrice: 129,
+          mixPct: 15,
+          recommended: false,
+          tagline: "For multi-seat orgs needing governance & SLA",
+          features: ["10 team seats included", "250,000 tracked events/mo", "SSO & Audit logs", "Dedicated onboarding call"],
+        },
+      ],
+    },
+  },
+  ai_wrapper: {
+    id: "ai_wrapper",
+    label: "AI Wrapper SaaS ($19/mo)",
+    productName: "PromptForge Studio",
+    simulator: {
+      startingMrr: 3200,
+      monthlySignups: 1150,
+      trialToPaidPct: 7.5,
+      arpa: 19,
+      monthlyChurnPct: 8.5,
+      expansionMrrPct: 1.5,
+      grossMarginPct: 68,
+      cac: 48,
+    },
+    pricing: {
+      annualDiscountPct: 20,
+      annualUptakePct: 22,
+      activeCustomers: 168,
+      tiers: [
+        {
+          name: "Starter",
+          monthlyPrice: 12,
+          mixPct: 45,
+          recommended: false,
+          tagline: "Essential AI generations for individual creators",
+          features: ["250 AI credits/mo", "Standard model routing", "5 saved templates", "Community support"],
+        },
+        {
+          name: "Pro",
+          monthlyPrice: 19,
+          mixPct: 45,
+          recommended: true,
+          tagline: "High-speed workflows with frontier model access",
+          features: ["1,500 AI credits/mo", "Frontier models + batch mode", "Unlimited templates", "API key export"],
+        },
+        {
+          name: "Team",
+          monthlyPrice: 49,
+          mixPct: 10,
+          recommended: false,
+          tagline: "Shared prompt library & higher rate limits",
+          features: ["5,000 pooled credits/mo", "5 seats + role permissions", "Custom brand voice profiles", "Priority queue"],
+        },
+      ],
+    },
+  },
+  prosumer_tool: {
+    id: "prosumer_tool",
+    label: "Prosumer / Team Tool ($99/mo)",
+    productName: "StackFlow Ops",
+    simulator: {
+      startingMrr: 14500,
+      monthlySignups: 240,
+      trialToPaidPct: 14,
+      arpa: 99,
+      monthlyChurnPct: 3.0,
+      expansionMrrPct: 4.2,
+      grossMarginPct: 88,
+      cac: 340,
+    },
+    pricing: {
+      annualDiscountPct: 16.7,
+      annualUptakePct: 38,
+      activeCustomers: 146,
+      tiers: [
+        {
+          name: "Starter",
+          monthlyPrice: 49,
+          mixPct: 25,
+          recommended: false,
+          tagline: "Core automation suite for independent pros",
+          features: ["10 active pipelines", "Daily sync schedules", "Standard integrations", "Email support"],
+        },
+        {
+          name: "Pro",
+          monthlyPrice: 99,
+          mixPct: 55,
+          recommended: true,
+          tagline: "Full command center for scaling product teams",
+          features: ["Unlimited pipelines", "Real-time 1-min sync", "Custom webhooks & API", "Live chat support"],
+        },
+        {
+          name: "Team",
+          monthlyPrice: 249,
+          mixPct: 20,
+          recommended: false,
+          tagline: "Enterprise-grade controls without enterprise bloat",
+          features: ["15 seats + SAML SSO", "Dedicated staging env", "99.9% uptime SLA", "Quarterly strategy review"],
+        },
+      ],
+    },
+  },
+};
+
+const SCORECARD_ITEMS = [
+  // Pillar 1: Pre-Launch Validation (6 items, weight = 20)
+  { id: "val_1", pillar: "Pre-Launch Validation", title: "10+ paid pre-orders or LOIs before writing v1.0", weight: 4, impactTag: "PMF Proof", mrrRiskPct: 4.0, actionTip: "Sell 5-10 founding annual passes at 40% off before full build." },
+  { id: "val_2", pillar: "Pre-Launch Validation", title: "Single sharp ICP & painful workflow quantified in $/hr", weight: 4, impactTag: "Positioning", mrrRiskPct: 3.5, actionTip: "Rewrite hero headline to state exact role, painful task, and measurable ROI." },
+  { id: "val_3", pillar: "Pre-Launch Validation", title: "Landing page converts >= 8% of cold visitors to waitlist/trial", weight: 3, impactTag: "Acquisition", mrrRiskPct: 2.5, actionTip: "Add a 60-second interactive product GIF above the fold and remove nav links." },
+  { id: "val_4", pillar: "Pre-Launch Validation", title: "Competitor switching guide published for top 2 alternatives", weight: 3, impactTag: "SEO / Demand", mrrRiskPct: 2.0, actionTip: "Create honest [Competitor] vs Us comparison pages targeting high-intent buyers." },
+  { id: "val_5", pillar: "Pre-Launch Validation", title: "Core analytics instrumented (activation, retention, funnel)", weight: 3, impactTag: "Telemetry", mrrRiskPct: 2.5, actionTip: "Track signup -> aha moment -> paid conversion -> week-4 retention from Day 1." },
+  { id: "val_6", pillar: "Pre-Launch Validation", title: "Launch distribution calendar booked across 5+ channels", weight: 3, impactTag: "Distribution", mrrRiskPct: 2.0, actionTip: "Line up Product Hunt, Indie Hackers, X thread, niche Slack/Discord, and cold outreach." },
+
+  // Pillar 2: Onboarding & Time-to-Value (6 items, weight = 22)
+  { id: "onb_1", pillar: "Onboarding & Time-to-Value", title: "Time-to-First-Value (TTFV) under 5 minutes without setup call", weight: 5, impactTag: "Activation", mrrRiskPct: 5.0, actionTip: "Pre-load sample workspace data so users see real output on their first click." },
+  { id: "onb_2", pillar: "Onboarding & Time-to-Value", title: "Interactive 3-step checklist guiding user to the Aha event", weight: 4, impactTag: "Activation", mrrRiskPct: 3.5, actionTip: "Replace empty states with a 3-step progress bar that celebrates completion." },
+  { id: "onb_3", pillar: "Onboarding & Time-to-Value", title: "Day 0 / Day 2 / Day 5 behavior-triggered onboarding emails", weight: 4, impactTag: "Trial Conv", mrrRiskPct: 3.5, actionTip: "Trigger tailored tips only when a user stalls before completing key setup." },
+  { id: "onb_4", pillar: "Onboarding & Time-to-Value", title: "Founder plain-text welcome email asking What brought you here?", weight: 3, impactTag: "Customer Intel", mrrRiskPct: 2.0, actionTip: "Send a 3-line personal email 15 minutes post-signup; reply rate hits 25%+." },
+  { id: "onb_5", pillar: "Onboarding & Time-to-Value", title: "In-app 2-minute walkthrough on core screen", weight: 3, impactTag: "Self-Serve", mrrRiskPct: 2.0, actionTip: "Embed a concise 90-second walkthrough right next to the primary workflow." },
+  { id: "onb_6", pillar: "Onboarding & Time-to-Value", title: "Day-10 trial-ending nudge with personalized usage recap", weight: 3, impactTag: "Trial Conv", mrrRiskPct: 2.5, actionTip: "Email trial users a summary of value created so far 72 hours before expiry." },
+
+  // Pillar 3: Pricing & Paywall (6 items, weight = 20)
+  { id: "prc_1", pillar: "Pricing & Paywall", title: "3-tier Good / Better (Recommended) / Best packaging live", weight: 4, impactTag: "ARPA Lift", mrrRiskPct: 4.0, actionTip: "Highlight the middle Pro tier as Recommended and anchor with a 2.5x Team tier." },
+  { id: "prc_2", pillar: "Pricing & Paywall", title: "Annual plan toggle defaults to Annual (2 months free)", weight: 4, impactTag: "Cash & Churn", mrrRiskPct: 4.5, actionTip: "Default pricing table to Annual with Save 17% (2 Months Free) badge." },
+  { id: "prc_3", pillar: "Pricing & Paywall", title: "Value metric scales naturally with customer success", weight: 4, impactTag: "Expansion", mrrRiskPct: 3.5, actionTip: "Tie tier limits to outcomes (seats, tracked items, volume) rather than random toggles." },
+  { id: "prc_4", pillar: "Pricing & Paywall", title: "In-app upgrade prompts shown at moment of value limit", weight: 3, impactTag: "Self-Serve", mrrRiskPct: 2.5, actionTip: "Show a contextual 1-click upgrade modal when users hit 80% or 100% of plan quota." },
+  { id: "prc_5", pillar: "Pricing & Paywall", title: "No forever-free tier bleeding support without viral loop", weight: 3, impactTag: "Margin", mrrRiskPct: 2.5, actionTip: "Use a 14-day reverse trial or credit-capped trial instead of an uncapped free plan." },
+  { id: "prc_6", pillar: "Pricing & Paywall", title: "Annual upgrade offer sent to monthly users at Month 3", weight: 2, impactTag: "Runway", mrrRiskPct: 2.0, actionTip: "Automate a Month-3 email offering 2 months free to switch from monthly to annual." },
+
+  // Pillar 4: Dunning & Involuntary Churn (6 items, weight = 20)
+  { id: "dun_1", pillar: "Dunning & Involuntary Churn", title: "Smart payment retry schedule enabled (Stripe Smart Retries)", weight: 4, impactTag: "Recovery", mrrRiskPct: 4.5, actionTip: "Turn on Smart Retries + card account updater to recover 35-50% of failed charges." },
+  { id: "dun_2", pillar: "Dunning & Involuntary Churn", title: "4-step dunning email sequence with 1-click card update link", weight: 4, impactTag: "Recovery", mrrRiskPct: 4.0, actionTip: "Send Day 0, Day 3, Day 7, Day 12 dunning emails requiring zero login to update card." },
+  { id: "dun_3", pillar: "Dunning & Involuntary Churn", title: "In-app payment-failed banner shown to account admins", weight: 3, impactTag: "Recovery", mrrRiskPct: 3.0, actionTip: "Display a non-blocking red top banner with direct Billing Portal link when past_due." },
+  { id: "dun_4", pillar: "Dunning & Involuntary Churn", title: "Pre-expiration card reminder sent 14 days before expiry", weight: 3, impactTag: "Prevention", mrrRiskPct: 2.0, actionTip: "Notify customers proactively when their saved card expires next month." },
+  { id: "dun_5", pillar: "Dunning & Involuntary Churn", title: "Structured cancel flow with pause option + 1-click salvage offer", weight: 4, impactTag: "Churn Cut", mrrRiskPct: 4.5, actionTip: "Offer a 30-day pause or 30% 2-month retention coupon based on exit reason." },
+  { id: "dun_6", pillar: "Dunning & Involuntary Churn", title: "Mandatory 1-click exit survey logged to founder Slack/CSV", weight: 2, impactTag: "Retention Intel", mrrRiskPct: 1.5, actionTip: "Capture structured cancel reasons (missing feature, too expensive, no usage, switched)." },
+
+  // Pillar 5: Expansion Loops (6 items, weight = 18)
+  { id: "exp_1", pillar: "Expansion Loops", title: "Weekly usage & ROI digest email sent to every active workspace", weight: 4, impactTag: "Stickiness", mrrRiskPct: 3.5, actionTip: "Email a Monday morning recap showing time/money saved to reinforce renewal value." },
+  { id: "exp_2", pillar: "Expansion Loops", title: "At-risk usage drop alert triggers founder outreach within 48h", weight: 4, impactTag: "Churn Cut", mrrRiskPct: 3.5, actionTip: "Flag paying accounts whose weekly active usage drops >50% for proactive check-in." },
+  { id: "exp_3", pillar: "Expansion Loops", title: "Built-in team invite / shareable output link drives seat expansion", weight: 3, impactTag: "NDR Boost", mrrRiskPct: 2.5, actionTip: "Add Share report or Invite teammate buttons on high-value deliverables." },
+  { id: "exp_4", pillar: "Expansion Loops", title: "Power-user NPS >= 9 automatically invited to case study & review", weight: 2, impactTag: "Social Proof", mrrRiskPct: 1.5, actionTip: "Trigger a 2-question testimonial ask right after a user hits a major milestone." },
+  { id: "exp_5", pillar: "Expansion Loops", title: "Clear add-on or higher-tier path for top 15% power accounts", weight: 3, impactTag: "Expansion", mrrRiskPct: 2.5, actionTip: "Introduce usage packs, extra seats, or priority SLA add-ons for heavy users." },
+  { id: "exp_6", pillar: "Expansion Loops", title: "90-day win-back email campaign for churned accounts on big releases", weight: 2, impactTag: "Reactivation", mrrRiskPct: 1.5, actionTip: "Reach out to churned users whenever you ship the exact feature they requested." },
+];
+
+function num(v, fallback = 0) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v));
+}
+
+function round(v, decimals = 2) {
+  const factor = Math.pow(10, decimals);
+  return Math.round((v + Number.EPSILON) * factor) / factor;
+}
+
+function runTrajectory(startingMrr, newMrrPerMonth, churnPct, expansionPct, months) {
+  const churnRate = clamp(churnPct, 0, 100) / 100;
+  const expansionRate = Math.max(0, expansionPct) / 100;
+  let currentMrr = Math.max(0, startingMrr);
+  let cumulativeRevenue = 0;
+  const trajectory = [];
+
+  for (let m = 1; m <= months; m++) {
+    const start = currentMrr;
+    const churnedMrr = start * churnRate;
+    const expansionMrr = churnRate >= 1 ? 0 : start * expansionRate;
+    const endingMrr = Math.max(0, start - churnedMrr + expansionMrr + newMrrPerMonth);
+    cumulativeRevenue += endingMrr;
+    trajectory.push({
+      month: m,
+      startingMrr: round(start, 2),
+      newMrr: round(newMrrPerMonth, 2),
+      expansionMrr: round(expansionMrr, 2),
+      churnedMrr: round(churnedMrr, 2),
+      endingMrr: round(endingMrr, 2),
+      endingArr: round(endingMrr * 12, 2),
+      cumulativeRevenue: round(cumulativeRevenue, 2),
+    });
+    currentMrr = endingMrr;
+  }
+
+  return { trajectory, monthEndMrr: currentMrr, totalRevenue: cumulativeRevenue };
+}
+
+function simulateMrrAndChurn(rawInput = {}) {
+  const startingMrr = Math.max(0, num(rawInput.startingMrr, 5000));
+  const monthlySignups = Math.max(0, num(rawInput.monthlySignups, 300));
+  const trialToPaidPct = clamp(num(rawInput.trialToPaidPct, 10), 0, 100);
+  const arpa = Math.max(0, num(rawInput.arpa, 49));
+  const monthlyChurnPct = clamp(num(rawInput.monthlyChurnPct, 5), 0, 100);
+  const expansionMrrPct = clamp(num(rawInput.expansionMrrPct, 2), 0, 100);
+  const grossMarginPct = clamp(num(rawInput.grossMarginPct, 85), 0, 100);
+  const cac = Math.max(0, num(rawInput.cac, 150));
+  const months = Math.max(1, Math.min(60, Math.round(num(rawInput.months, 12))));
+
+  const newCustomersPerMonth = monthlySignups * (trialToPaidPct / 100);
+  const newMrrPerMonth = newCustomersPerMonth * arpa;
+  const effectiveExpansionPct = monthlyChurnPct >= 100 ? 0 : expansionMrrPct;
+  const netChurnRatePct = monthlyChurnPct - effectiveExpansionPct;
+  const monthlyNdrPct = 100 - monthlyChurnPct + effectiveExpansionPct;
+  const annualizedNdrPct = Math.pow(Math.max(0, monthlyNdrPct / 100), 12) * 100;
+
+  const grossMarginArpa = arpa * (grossMarginPct / 100);
+  const isZeroChurn = monthlyChurnPct === 0;
+  const ltvHorizonMonths = isZeroChurn ? 60 : 1 / (monthlyChurnPct / 100);
+  const ltv = grossMarginArpa * ltvHorizonMonths;
+
+  const ltvCacRatio = cac > 0 ? ltv / cac : null;
+  const cacPaybackMonths = cac === 0 ? 0 : (grossMarginArpa > 0 ? cac / grossMarginArpa : null);
+
+  const hasChurnCeiling = netChurnRatePct > 0;
+  const churnCeilingMrr = hasChurnCeiling ? newMrrPerMonth / (netChurnRatePct / 100) : null;
+
+  const { trajectory, monthEndMrr, totalRevenue } = runTrajectory(
+    startingMrr,
+    newMrrPerMonth,
+    monthlyChurnPct,
+    effectiveExpansionPct,
+    months
+  );
+
+  const deltas = [0, -1, -2];
+  const churnReductionImpact = deltas.map((delta) => {
+    const scenarioChurn = clamp(monthlyChurnPct + delta, 0, 100);
+    const scenarioExp = scenarioChurn >= 100 ? 0 : expansionMrrPct;
+    const scenarioNetChurn = scenarioChurn - scenarioExp;
+    const sim = runTrajectory(startingMrr, newMrrPerMonth, scenarioChurn, scenarioExp, months);
+    const scenarioLtv = scenarioChurn === 0 ? grossMarginArpa * 60 : grossMarginArpa / (scenarioChurn / 100);
+    const scenarioLtvCac = cac > 0 ? scenarioLtv / cac : null;
+    const scenarioCeiling = scenarioNetChurn > 0 ? newMrrPerMonth / (scenarioNetChurn / 100) : null;
+    const mrrGain = sim.monthEndMrr - monthEndMrr;
+    return {
+      label: delta === 0 ? "Baseline" : delta + "% Monthly Churn",
+      churnDeltaPct: delta,
+      churnPct: round(scenarioChurn, 2),
+      monthEndMrr: round(sim.monthEndMrr, 2),
+      mrrGainAtEnd: round(mrrGain, 2),
+      annualizedArrGain: round(mrrGain * 12, 2),
+      totalPeriodRevenueGain: round(sim.totalRevenue - totalRevenue, 2),
+      ltv: round(scenarioLtv, 2),
+      ltvCacRatio: scenarioLtvCac === null ? null : round(scenarioLtvCac, 2),
+      churnCeilingMrr: scenarioCeiling === null ? null : round(scenarioCeiling, 2),
+    };
+  });
+
+  let healthGrade = "WATCH";
+  if ((ltvCacRatio === null || ltvCacRatio >= 4) && annualizedNdrPct >= 100 && (cacPaybackMonths === null ? false : cacPaybackMonths <= 12)) {
+    healthGrade = "ELITE";
+  } else if ((ltvCacRatio === null || ltvCacRatio >= 3) && monthlyChurnPct <= 5 && (cacPaybackMonths === null ? false : cacPaybackMonths <= 15)) {
+    healthGrade = "HEALTHY";
+  } else if (monthlyChurnPct >= 8 || (ltvCacRatio !== null && ltvCacRatio < 1.5)) {
+    healthGrade = "CRITICAL";
+  }
+
+  return {
+    inputs: {
+      startingMrr,
+      monthlySignups,
+      trialToPaidPct,
+      arpa,
+      monthlyChurnPct,
+      expansionMrrPct,
+      grossMarginPct,
+      cac,
+      months,
+    },
+    newCustomersPerMonth: round(newCustomersPerMonth, 2),
+    newMrrPerMonth: round(newMrrPerMonth, 2),
+    netChurnRatePct: round(netChurnRatePct, 2),
+    monthlyNdrPct: round(monthlyNdrPct, 2),
+    annualizedNdrPct: round(annualizedNdrPct, 2),
+    grossMarginArpa: round(grossMarginArpa, 2),
+    isZeroChurn,
+    ltvHorizonMonths: round(ltvHorizonMonths, 2),
+    ltv: round(ltv, 2),
+    ltvCacRatio: ltvCacRatio === null ? null : round(ltvCacRatio, 2),
+    cacPaybackMonths: cacPaybackMonths === null ? null : round(cacPaybackMonths, 2),
+    hasChurnCeiling,
+    churnCeilingMrr: churnCeilingMrr === null ? null : round(churnCeilingMrr, 2),
+    monthEndMrr: round(monthEndMrr, 2),
+    monthEndArr: round(monthEndMrr * 12, 2),
+    totalPeriodRevenue: round(totalRevenue, 2),
+    healthGrade,
+    trajectory,
+    churnReductionImpact,
+  };
+}
+
+function designThreeTierPricing(rawInput = {}) {
+  const productName = String(rawInput.productName || "Your SaaS Product").trim() || "Your SaaS Product";
+  const annualDiscountPct = clamp(num(rawInput.annualDiscountPct, 16.7), 0, 60);
+  const annualUptakePct = clamp(num(rawInput.annualUptakePct, 30), 0, 100);
+  const newCustomersPerMonth = Math.max(0, num(rawInput.newCustomersPerMonth, 30));
+  const activeCustomers = Math.max(0, num(rawInput.activeCustomers, 120));
+
+  const defaultTiers = PRESETS.b2b_micro.pricing.tiers;
+  const rawTiers = Array.isArray(rawInput.tiers) && rawInput.tiers.length === 3 ? rawInput.tiers : defaultTiers;
+
+  const rawMixSum = rawTiers.reduce((acc, t) => acc + Math.max(0, num(t.mixPct, 0)), 0);
+  const mixWarning = Math.abs(rawMixSum - 100) > 0.5;
+  const normalizer = rawMixSum > 0 ? rawMixSum : 100;
+  const monthsFreeEquivalent = round((annualDiscountPct / 100) * 12, 1);
+
+  const tiers = rawTiers.map((t, idx) => {
+    const monthlyPrice = Math.max(0, num(t.monthlyPrice, defaultTiers[idx].monthlyPrice));
+    const mixPctRaw = Math.max(0, num(t.mixPct, defaultTiers[idx].mixPct));
+    const normalizedMixPct = rawMixSum > 0 ? (mixPctRaw / normalizer) * 100 : (idx === 1 ? 50 : 25);
+    const annualMonthlyEq = monthlyPrice * (1 - annualDiscountPct / 100);
+    const annualBilledTotal = annualMonthlyEq * 12;
+    const annualSavingsDollars = monthlyPrice * 12 - annualBilledTotal;
+    const effectiveArpa = monthlyPrice * (1 - annualUptakePct / 100) + annualMonthlyEq * (annualUptakePct / 100);
+    const features = Array.isArray(t.features)
+      ? t.features.map((f) => String(f).trim()).filter(Boolean)
+      : String(t.features || "").split(/\r?\n|,/).map((f) => f.trim()).filter(Boolean);
+
+    return {
+      name: String(t.name || defaultTiers[idx].name).trim(),
+      tagline: String(t.tagline || "").trim(),
+      recommended: Boolean(t.recommended),
+      monthlyPrice: round(monthlyPrice, 2),
+      annualMonthlyEq: round(annualMonthlyEq, 2),
+      annualBilledTotal: round(annualBilledTotal, 2),
+      annualSavingsDollars: round(annualSavingsDollars, 2),
+      mixPctRaw: round(mixPctRaw, 1),
+      normalizedMixPct: round(normalizedMixPct, 2),
+      effectiveArpa: round(effectiveArpa, 2),
+      features,
+    };
+  });
+
+  const blendedMonthlyListArpa = tiers.reduce((acc, t) => acc + t.monthlyPrice * (t.normalizedMixPct / 100), 0);
+  const blendedEffectiveArpa = tiers.reduce((acc, t) => acc + t.effectiveArpa * (t.normalizedMixPct / 100), 0);
+  const blendedAnnualBilled = tiers.reduce((acc, t) => acc + t.annualBilledTotal * (t.normalizedMixPct / 100), 0);
+
+  const annualRatio = annualUptakePct / 100;
+  const monthlyOnlyCohortCash = newCustomersPerMonth * blendedMonthlyListArpa;
+  const blendedCohortCashMonth1 =
+    newCustomersPerMonth * (1 - annualRatio) * blendedMonthlyListArpa +
+    newCustomersPerMonth * annualRatio * blendedAnnualBilled;
+  const monthlyCashUpfrontBoost = blendedCohortCashMonth1 - monthlyOnlyCohortCash;
+  const annualNewCohortRunwayBoost = monthlyCashUpfrontBoost * 12;
+
+  const existingConvertCount = activeCustomers * (annualRatio * 0.5);
+  const existingConversionCashBoost = existingConvertCount * (blendedAnnualBilled - blendedMonthlyListArpa);
+
+  const maxFeatures = Math.max(...tiers.map((t) => t.features.length), 1);
+  const headerCells = tiers.map((t) => (t.recommended ? t.name + " (Recommended)" : t.name));
+  const mdLines = [
+    "# " + productName + " — Pricing Plans",
+    "",
+    "> Save **" + round(annualDiscountPct, 1) + "%** (" + monthsFreeEquivalent + " months free) with annual billing.",
+    "",
+    "| Feature / Plan | " + headerCells.join(" | ") + " |",
+    "| --- | " + tiers.map(() => "---").join(" | ") + " |",
+    "| **Monthly Price** | " + tiers.map((t) => "$" + t.monthlyPrice + "/mo").join(" | ") + " |",
+    "| **Annual Price (billed yearly)** | " + tiers.map((t) => "$" + t.annualMonthlyEq + "/mo ($" + t.annualBilledTotal + "/yr)").join(" | ") + " |",
+    "| **Annual Savings** | " + tiers.map((t) => "Save $" + t.annualSavingsDollars + "/yr").join(" | ") + " |",
+    "| **Best For** | " + tiers.map((t) => t.tagline || "—").join(" | ") + " |",
+  ];
+  for (let i = 0; i < maxFeatures; i++) {
+    mdLines.push("| **Highlight " + (i + 1) + "** | " + tiers.map((t) => t.features[i] || "—").join(" | ") + " |");
+  }
+
+  const pricingMarkdown = mdLines.join("\n");
+  const pricingJson = JSON.stringify(
+    {
+      productName,
+      annualDiscountPct: round(annualDiscountPct, 2),
+      monthsFreeEquivalent,
+      annualUptakePct: round(annualUptakePct, 2),
+      blendedMonthlyListArpa: round(blendedMonthlyListArpa, 2),
+      blendedEffectiveArpa: round(blendedEffectiveArpa, 2),
+      monthlyCashUpfrontBoost: round(monthlyCashUpfrontBoost, 2),
+      annualNewCohortRunwayBoost: round(annualNewCohortRunwayBoost, 2),
+      tiers,
+    },
+    null,
+    2
+  );
+
+  return {
+    productName,
+    annualDiscountPct: round(annualDiscountPct, 2),
+    monthsFreeEquivalent,
+    annualUptakePct: round(annualUptakePct, 2),
+    rawMixSum: round(rawMixSum, 1),
+    mixWarning,
+    tiers,
+    blendedMonthlyListArpa: round(blendedMonthlyListArpa, 2),
+    blendedEffectiveArpa: round(blendedEffectiveArpa, 2),
+    blendedAnnualBilled: round(blendedAnnualBilled, 2),
+    monthlyOnlyCohortCash: round(monthlyOnlyCohortCash, 2),
+    blendedCohortCashMonth1: round(blendedCohortCashMonth1, 2),
+    monthlyCashUpfrontBoost: round(monthlyCashUpfrontBoost, 2),
+    annualNewCohortRunwayBoost: round(annualNewCohortRunwayBoost, 2),
+    existingConversionCashBoost: round(existingConversionCashBoost, 2),
+    pricingMarkdown,
+    pricingJson,
+  };
+}
+
+function evaluateLaunchScorecard(checkedIds = [], currentMrr = 5000) {
+  const checkedSet = new Set(Array.isArray(checkedIds) ? checkedIds : Array.from(checkedIds || []));
+  const mrr = Math.max(0, num(currentMrr, 0));
+
+  const pillarMap = new Map();
+  let totalWeight = 0;
+  let earnedWeight = 0;
+  let completedCount = 0;
+  let rawRiskPct = 0;
+  const unchecked = [];
+
+  for (const item of SCORECARD_ITEMS) {
+    totalWeight += item.weight;
+    if (!pillarMap.has(item.pillar)) {
+      pillarMap.set(item.pillar, { pillar: item.pillar, earned: 0, maxWeight: 0, completed: 0, total: 0 });
+    }
+    const p = pillarMap.get(item.pillar);
+    p.maxWeight += item.weight;
+    p.total += 1;
+
+    if (checkedSet.has(item.id)) {
+      earnedWeight += item.weight;
+      completedCount += 1;
+      p.earned += item.weight;
+      p.completed += 1;
+    } else {
+      rawRiskPct += item.mrrRiskPct;
+      unchecked.push(item);
+    }
+  }
+
+  const score = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+  const cappedRiskPct = Math.min(45, rawRiskPct * 0.55);
+  const estimatedMrrAtRisk = round(mrr * (cappedRiskPct / 100), 2);
+  const estimatedAnnualUpside = round(estimatedMrrAtRisk * 12, 2);
+
+  let readinessTier = "HIGH CHURN RISK";
+  if (score >= 85) readinessTier = "SCALE-READY";
+  else if (score >= 65) readinessTier = "LAUNCH-READY";
+  else if (score >= 40) readinessTier = "NEEDS HARDENING";
+
+  const pillarBreakdown = Array.from(pillarMap.values()).map((p) => ({
+    ...p,
+    pct: p.maxWeight > 0 ? Math.round((p.earned / p.maxWeight) * 100) : 0,
+  }));
+
+  const topPriorityActions = unchecked
+    .slice()
+    .sort((a, b) => b.weight - a.weight || b.mrrRiskPct - a.mrrRiskPct)
+    .slice(0, 5)
+    .map((item, index) => ({
+      rank: index + 1,
+      id: item.id,
+      pillar: item.pillar,
+      title: item.title,
+      weight: item.weight,
+      impactTag: item.impactTag,
+      actionTip: item.actionTip,
+    }));
+
+  return {
+    score,
+    earnedWeight,
+    totalWeight,
+    completedCount,
+    totalCount: SCORECARD_ITEMS.length,
+    readinessTier,
+    currentMrr: round(mrr, 2),
+    cappedRiskPct: round(cappedRiskPct, 1),
+    estimatedMrrAtRisk,
+    estimatedAnnualUpside,
+    pillarBreakdown,
+    topPriorityActions,
+  };
+}
+
+function csvEscape(val) {
+  const s = String(val ?? "");
+  if (/[",\n\r]/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function toScorecardCsv(result) {
+  const lines = [
+    "rank,id,pillar,weight,impact_tag,title,action_tip",
+    ...result.topPriorityActions.map((a) =>
+      [a.rank, a.id, a.pillar, a.weight, a.impactTag, a.title, a.actionTip].map(csvEscape).join(",")
+    ),
+  ];
+  return lines.join("\n") + "\n";
+}
+
+function toScorecardJson(result) {
+  return JSON.stringify(result, null, 2);
+}
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){ return simulateMrrAndChurn({startingMrr:i.startingMrr,monthlySignups:i.monthlySignups,trialToPaidPct:i.trialToPaidPct,arpa:i.arpa,monthlyChurnPct:i.monthlyChurnPct,expansionMrrPct:i.expansionMrrPct,grossMarginPct:i.grossMarginPct,cac:i.cac,months:12}); }
+function readInputs(){return {startingMrr:gv("startingMrr"),monthlySignups:gv("monthlySignups"),trialToPaidPct:gv("trialToPaidPct"),arpa:gv("arpa"),monthlyChurnPct:gv("monthlyChurnPct"),expansionMrrPct:gv("expansionMrrPct"),grossMarginPct:gv("grossMarginPct"),cac:gv("cac")};}
+function render(){
+  var r=computeFunnel(readInputs());
+  set("o_ceiling",r.churnCeilingMrr===null?"No ceiling (net retention ≥ 100%)":money(r.churnCeilingMrr,0));
+  set("o_mrr12",money(r.monthEndMrr,0));
+  set("o_ltvcac",r.ltvCacRatio===null?"n/a":r.ltvCacRatio.toFixed(2)+"x");
+  set("o_ltv",money(r.ltv,0));
+  set("o_payback",r.cacPaybackMonths===null?"n/a":r.cacPaybackMonths.toFixed(1));
+  set("o_newCust",r.newCustomersPerMonth.toLocaleString("en-US"));
+  set("o_newMrr",money(r.newMrrPerMonth,0));
+  set("o_netChurn",pct(r.netChurnRatePct));
+  set("o_ndr",pct(r.annualizedNdrPct));
+  var m1=r.churnReductionImpact.filter(function(x){return x.churnDeltaPct===-1;})[0];
+  set("o_churnMinus1",m1?money(m1.monthEndMrr,0)+" (+"+money(m1.mrrGainAtEnd,0)+")":"—");
+  var msg=r.healthGrade+" — ";
+  if(r.churnCeilingMrr!==null && r.monthEndMrr>=r.churnCeilingMrr*0.9) msg+="MRR is within 10% of its churn ceiling. Cutting churn or adding expansion will lift growth more than buying more traffic.";
+  else if(r.churnCeilingMrr!==null) msg+="At this churn, MRR tops out near "+money(r.churnCeilingMrr,0)+". Projected 12-month MRR: "+money(r.monthEndMrr,0)+".";
+  else msg+="Expansion offsets churn, so there is no churn ceiling at these inputs.";
+  if(r.ltvCacRatio!==null && r.ltvCacRatio<3) msg+=" LTV:CAC is below the 3x rule of thumb.";
+  set("o_status",msg);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>

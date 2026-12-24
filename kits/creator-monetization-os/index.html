@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Creator RPM Calculator &amp; Brand Sponsorship Rate Calculator for YouTube, TikTok &amp; Shorts</title>
+<meta name="description" content="Free interactive creator calculator: effective RPM across ads, sponsors, affiliates and digital products, plus a fair brand sponsorship rate with floor, anchor and 3-pack pricing. Unlock the Creator Monetization OS.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/creator-monetization-os/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free Creator Effective RPM &amp; Brand Sponsorship Fair Rate Calculator">
+<meta property="og:description" content="Free interactive creator calculator: effective RPM across ads, sponsors, affiliates and digital products, plus a fair brand sponsorship rate with floor, anchor and 3-pack pricing. Unlock the Creator Monetization OS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/creator-monetization-os/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0d12;--card:#171c28;--input:#0e121a;--border:#262e40;--text:#f3f5f9;--muted:#98a3b8;--accent:#ff5a6e;--accent2:#a78bfa;--good:#10b981;--bad:#ff5a6e;--glow:rgba(255,90,110,.22);--glow2:rgba(167,139,250,.16);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Creator RPM & Sponsorship Rate Calculator (Free Preview of Creator & Faceless Channel Monetization OS)",
+  "description": "Free interactive creator calculator: effective RPM across ads, sponsors, affiliates and digital products, plus a fair brand sponsorship rate with floor, anchor and 3-pack pricing. Unlock the Creator Monetization OS.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/creator-monetization-os/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "19",
+    "priceCurrency": "USD",
+    "sku": "creator-monetization-os",
+    "url": "https://nutty230.gumroad.com/",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free Creator Calculator · No signup · Private, in-browser math</span>
+<h1>Find your <em>effective RPM</em> and what brands should pay you</h1>
+<p class="lead">Ad RPM alone hides what your channel really earns. Combine Shorts, long-form, sponsorships, affiliates and your own digital products into one effective RPM — then price your next brand deal with a floor, fair rate and anchor.</p>
+<div class="badges"><span class="badge">YouTube · TikTok · Reels</span><span class="badge">Faceless channels</span><span class="badge">Sponsorship rate card generator</span><span class="badge">Bulk Python revenue audit</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>Creator Effective RPM &amp; Brand Sponsorship Fair Rate</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Shorts / TikTok views per month<input id="shortsViews" type="number" step="1000" min="0" value="1200000"></label>
+<label class="f">Shorts RPM ($)<input id="shortsRpm" type="number" step="0.01" min="0" value="0.08"></label>
+<label class="f">Long-form views per month<input id="longViews" type="number" step="1000" min="0" value="180000"></label>
+<label class="f">Long-form RPM ($)<input id="longRpm" type="number" step="0.1" min="0" value="4.2"></label>
+<label class="f">Sponsored videos per month<input id="sponsorSlots" type="number" step="1" min="0" value="2"></label>
+<label class="f">Sponsor CPM you charge ($)<input id="sponsorCpm" type="number" step="1" min="0" value="28"></label>
+<label class="f">Affiliate click-through (%)<input id="affiliateCtrPct" type="number" step="0.1" min="0" max="100" value="1.2"></label>
+<label class="f">Affiliate conversion (%)<input id="affiliateConvPct" type="number" step="0.1" min="0" max="100" value="3"></label>
+<label class="f">Commission per sale ($)<input id="affiliateCommission" type="number" step="0.5" min="0" value="18"></label>
+<label class="f">Digital product attach (%)<input id="productAttachPct" type="number" step="0.01" min="0" max="100" value="0.03"></label>
+<label class="f">Digital product price ($)<input id="productPrice" type="number" step="1" min="0" value="19"></label>
+<label class="f">Average views per video (30d)<input id="avgViews30d" type="number" step="1000" min="0" value="85000"></label>
+<label class="f">Engagement rate (%)<input id="engagementRatePct" type="number" step="0.1" min="0" max="100" value="4.5"></label>
+<label class="f">Niche<select id="nicheKey"><option value="finance_b2b">Finance / SaaS / B2B</option><option value="ai_tech" selected>AI / Tech / Productivity</option><option value="health_fitness">Health / Wellness / Fitness</option><option value="lifestyle_vlog">Lifestyle / Education</option><option value="entertainment_gaming">Entertainment / Gaming</option></select></label>
+<label class="f">Deliverable<select id="deliverableKey"><option value="short_reel">Short / TikTok / Reel</option><option value="integration_60s" selected>60s Integration (Long-Form)</option><option value="dedicated_video">Dedicated Video</option></select></label>
+<label class="f">Usage rights<select id="usageRightsKey"><option value="none">Organic only</option><option value="days_30" selected>30-day paid usage</option><option value="days_90">90-day paid usage</option><option value="perpetual">Perpetual paid usage</option></select></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">Effective RPM (all revenue streams)</div><div class="v" id="o_rpm">—</div></div>
+<div class="kpi"><div class="k">Fair sponsorship rate</div><div class="v" id="o_fair">—</div></div>
+<div class="kpi"><div class="k">Monthly channel revenue</div><div class="v" id="o_monthly">—</div></div>
+<div class="kpi"><div class="k">Walk-away floor</div><div class="v" id="o_floor">—</div></div>
+<div class="kpi"><div class="k">Opening anchor</div><div class="v" id="o_anchor">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>Ad revenue (Shorts + long-form)</span><span id="o_ads">—</span></div>
+<div class="row"><span>Sponsorships / affiliates / products</span><span id="o_split">—</span></div>
+<div class="row"><span>3-video bundle rate (12% off)</span><span id="o_bundle">—</span></div>
+<div class="row"><span>Effective sponsorship CPM</span><span id="o_cpm">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Same verified revenue and rate-card engine as the paid OS. Sponsor slots use your average long-form views per video.</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>Creator &amp; Faceless Channel Monetization OS</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline dashboard: multi-stream revenue simulator, 12-month projection &amp; concentration diagnosis</li>
+<li>90-day hook &amp; retention diagnostic matrix with fixes</li>
+<li>Brand sponsorship rate card, pitch email and deal generator</li>
+<li>Bulk Python channel revenue audit CLI + 3 CSV trackers + faceless monetization playbook</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Solo license</div><div class="p">$19</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Studio license</div><div class="p">$29</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="creator-monetization-os" href="https://nutty230.gumroad.com/" rel="noopener">Unlock the Full Kit — from $19 →</a>
+<a class="btn btn-ghost" data-product="creator-monetization-os" href="https://nutty230.gumroad.com/" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../ecommerce-profit-cro/"><b>E-Commerce Profit &amp; ROAS Calculator</b><small>E-Commerce Profit &amp; CRO Command Kit · from $19</small></a>
+<a class="m" href="../solopreneur-ai-vault/"><b>AI API Cost &amp; Routing Savings Calculator</b><small>Solopreneur AI Automation Vault · from $24</small></a>
+<a class="m" href="../agency-pricing-engine/"><b>Hourly vs. Retainer Pricing Calculator</b><small>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · from $24</small></a>
+<a class="m" href="../saas-launch-churn-kit/"><b>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</b><small>Indie SaaS Launch, Pricing &amp; Churn Command Kit · from $24</small></a>
+<a class="m" href="../b2b-outreach-pipeline-kit/"><b>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</b><small>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>Creator &amp; Faceless Channel Monetization OS</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+// Creator & Faceless Channel Monetization OS v1.0 — Core Calculation Engine
+// Zero dependencies. Pure deterministic ES module.
+
+const CHANNEL_PRESETS = {
+  finance_faceless: {
+    id: "finance_faceless",
+    label: "Finance Faceless YT",
+    channelName: "Compound Daily HQ",
+    nicheKey: "finance_b2b",
+    shortsViews: 450000,
+    shortsRpm: 0.18,
+    longViews: 180000,
+    longRpm: 14.5,
+    sponsorSlots: 2,
+    sponsorAvgViews: 45000,
+    sponsorCpm: 38,
+    affiliateCtrPct: 1.4,
+    affiliateConvPct: 3.2,
+    affiliateCommission: 28,
+    productAttachPct: 0.08,
+    productPrice: 27,
+    monthlyGrowthPct: 6,
+    hookScores: {
+      hook_0_3s: 8,
+      curiosity_gap: 9,
+      pacing_cuts: 7,
+      mid_retention: 8,
+      rewatch_loop: 6,
+      monetization_cta: 8
+    },
+    sponsorInput: {
+      avgViews30d: 45000,
+      engagementRatePct: 4.8,
+      nicheKey: "finance_b2b",
+      deliverableKey: "integration_60s",
+      usageRightsKey: "days_30",
+      whitelisting: false,
+      exclusivityDays: 30
+    }
+  },
+  ai_news_shorts: {
+    id: "ai_news_shorts",
+    label: "AI News & Tools Shorts",
+    channelName: "PromptPulse Daily",
+    nicheKey: "ai_tech",
+    shortsViews: 1650000,
+    shortsRpm: 0.14,
+    longViews: 35000,
+    longRpm: 11.2,
+    sponsorSlots: 3,
+    sponsorAvgViews: 85000,
+    sponsorCpm: 24,
+    affiliateCtrPct: 1.8,
+    affiliateConvPct: 2.5,
+    affiliateCommission: 22,
+    productAttachPct: 0.05,
+    productPrice: 19,
+    monthlyGrowthPct: 8,
+    hookScores: {
+      hook_0_3s: 9,
+      curiosity_gap: 8,
+      pacing_cuts: 9,
+      mid_retention: 7,
+      rewatch_loop: 8,
+      monetization_cta: 7
+    },
+    sponsorInput: {
+      avgViews30d: 85000,
+      engagementRatePct: 5.4,
+      nicheKey: "ai_tech",
+      deliverableKey: "short_reel",
+      usageRightsKey: "days_30",
+      whitelisting: true,
+      exclusivityDays: 30
+    }
+  },
+  health_tiktok: {
+    id: "health_tiktok",
+    label: "Health & Lifestyle TikTok",
+    channelName: "CleanFuel Lab",
+    nicheKey: "health_fitness",
+    shortsViews: 1200000,
+    shortsRpm: 0.09,
+    longViews: 0,
+    longRpm: 0,
+    sponsorSlots: 4,
+    sponsorAvgViews: 65000,
+    sponsorCpm: 20,
+    affiliateCtrPct: 1.1,
+    affiliateConvPct: 3.8,
+    affiliateCommission: 14,
+    productAttachPct: 0.07,
+    productPrice: 17,
+    monthlyGrowthPct: 7,
+    hookScores: {
+      hook_0_3s: 8,
+      curiosity_gap: 7,
+      pacing_cuts: 8,
+      mid_retention: 6,
+      rewatch_loop: 9,
+      monetization_cta: 6
+    },
+    sponsorInput: {
+      avgViews30d: 65000,
+      engagementRatePct: 6.8,
+      nicheKey: "health_fitness",
+      deliverableKey: "short_reel",
+      usageRightsKey: "days_90",
+      whitelisting: true,
+      exclusivityDays: 30
+    }
+  }
+};
+
+const HOOK_DIMENSIONS = [
+  {
+    id: "hook_0_3s",
+    label: "0–3s Visual & Audio Pattern Interrupt",
+    weight: 0.25,
+    fix: "Replace slow intros with an immediate visual contrast + 7-word bold text hook in the first 1.5 seconds."
+  },
+  {
+    id: "curiosity_gap",
+    label: "Curiosity Gap & Open Loop Setup",
+    weight: 0.20,
+    fix: "State the surprising outcome or counter-intuitive claim up front, and withhold the 'how' until the final third."
+  },
+  {
+    id: "pacing_cuts",
+    label: "Pacing, B-Roll & Scene Cuts (2–3s)",
+    weight: 0.15,
+    fix: "Eliminate dead air and trigger a visual change (zoom, B-roll, kinetic caption, SFX) every 2–3 seconds."
+  },
+  {
+    id: "mid_retention",
+    label: "Mid-Video Retention Payoff & Re-Hook",
+    weight: 0.18,
+    fix: "Insert a mid-video twist ('Here is the part 90% of people miss...') around the 40% timestamp to stop scroll-offs."
+  },
+  {
+    id: "rewatch_loop",
+    label: "Seamless Ending & Rewatch Loop",
+    weight: 0.10,
+    fix: "Script the last sentence so it flows directly into the first sentence without 'thanks for watching' cues."
+  },
+  {
+    id: "monetization_cta",
+    label: "Native Monetization & Pinned CTA",
+    weight: 0.12,
+    fix: "Tie the affiliate tool or digital product directly into the video's solution and reinforce it in a pinned comment."
+  }
+];
+
+const NICHE_MULTIPLIERS = {
+  finance_b2b: { label: "Finance / SaaS / B2B", multiplier: 1.65 },
+  ai_tech: { label: "AI / Tech / Productivity", multiplier: 1.40 },
+  health_fitness: { label: "Health / Wellness / Fitness", multiplier: 1.15 },
+  lifestyle_vlog: { label: "Lifestyle / Education", multiplier: 1.00 },
+  entertainment_gaming: { label: "Entertainment / Gaming", multiplier: 0.75 }
+};
+
+const DELIVERABLE_TYPES = {
+  short_reel: { label: "Short / TikTok / Reel (30–60s)", baseCpm: 18, multiplier: 0.85 },
+  integration_60s: { label: "60s Integration (Long-Form)", baseCpm: 28, multiplier: 1.0 },
+  dedicated_video: { label: "Dedicated Video (Long-Form)", baseCpm: 42, multiplier: 1.75 }
+};
+
+const USAGE_RIGHTS = {
+  none: { label: "Organic Only (No Paid Usage)", pct: 0 },
+  days_30: { label: "30-Day Paid Usage Rights", pct: 0.25 },
+  days_90: { label: "90-Day Paid Usage Rights", pct: 0.50 },
+  perpetual: { label: "Perpetual Paid Usage Rights", pct: 1.00 }
+};
+
+function toSafeNum(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function clamp(n, min, max) {
+  return Math.min(max, Math.max(min, n));
+}
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function roundRate(n) {
+  if (n <= 0) return 0;
+  if (n < 250) return Math.round(n / 5) * 5;
+  return Math.round(n / 25) * 25;
+}
+
+function simulateMultiStreamRevenue(rawInput = {}) {
+  const shortsViews = Math.max(0, toSafeNum(rawInput.shortsViews, 0));
+  const shortsRpm = Math.max(0, toSafeNum(rawInput.shortsRpm, 0));
+  const longViews = Math.max(0, toSafeNum(rawInput.longViews, 0));
+  const longRpm = Math.max(0, toSafeNum(rawInput.longRpm, 0));
+  const sponsorSlots = Math.max(0, toSafeNum(rawInput.sponsorSlots, 0));
+  const sponsorAvgViews = Math.max(0, toSafeNum(rawInput.sponsorAvgViews, 0));
+  const sponsorCpm = Math.max(0, toSafeNum(rawInput.sponsorCpm, 0));
+  const affiliateCtrPct = clamp(toSafeNum(rawInput.affiliateCtrPct, 0), 0, 100);
+  const affiliateConvPct = clamp(toSafeNum(rawInput.affiliateConvPct, 0), 0, 100);
+  const affiliateCommission = Math.max(0, toSafeNum(rawInput.affiliateCommission, 0));
+  const productAttachPct = clamp(toSafeNum(rawInput.productAttachPct, 0), 0, 100);
+  const productPrice = Math.max(0, toSafeNum(rawInput.productPrice, 0));
+  const monthlyGrowthPct = clamp(toSafeNum(rawInput.monthlyGrowthPct, 5), -25, 50);
+
+  const totalViews = shortsViews + longViews;
+  const adsenseShorts = round2((shortsViews / 1000) * shortsRpm);
+  const adsenseLong = round2((longViews / 1000) * longRpm);
+  const adsenseTotal = round2(adsenseShorts + adsenseLong);
+
+  const sponsorTotal = round2(sponsorSlots * (sponsorAvgViews / 1000) * sponsorCpm);
+
+  const affiliateClicks = Math.round(totalViews * (affiliateCtrPct / 100));
+  const affiliateSales = round2(affiliateClicks * (affiliateConvPct / 100));
+  const affiliateTotal = round2(affiliateSales * affiliateCommission);
+
+  const productSales = round2(totalViews * (productAttachPct / 100));
+  const productTotal = round2(productSales * productPrice);
+
+  const monthlyTotal = round2(adsenseTotal + sponsorTotal + affiliateTotal + productTotal);
+  const annualRunRate = round2(monthlyTotal * 12);
+  const effectiveRpm = totalViews > 0 ? round2(monthlyTotal / (totalViews / 1000)) : 0;
+
+  const monthlySeries = [];
+  let projected12MonthTotal = 0;
+  const g = monthlyGrowthPct / 100;
+  for (let m = 1; m <= 12; m += 1) {
+    const rev = round2(monthlyTotal * Math.pow(1 + g, m - 1));
+    projected12MonthTotal += rev;
+    monthlySeries.push({ month: m, revenue: rev });
+  }
+  projected12MonthTotal = round2(projected12MonthTotal);
+
+  const streamMap = {
+    adsense: adsenseTotal,
+    sponsor: sponsorTotal,
+    affiliate: affiliateTotal,
+    product: productTotal
+  };
+
+  const shares = {
+    adsense: monthlyTotal > 0 ? round2((adsenseTotal / monthlyTotal) * 100) : 0,
+    sponsor: monthlyTotal > 0 ? round2((sponsorTotal / monthlyTotal) * 100) : 0,
+    affiliate: monthlyTotal > 0 ? round2((affiliateTotal / monthlyTotal) * 100) : 0,
+    product: monthlyTotal > 0 ? round2((productTotal / monthlyTotal) * 100) : 0
+  };
+
+  let dominantStream = "none";
+  let dominantSharePct = 0;
+  for (const [key, pct] of Object.entries(shares)) {
+    if (pct > dominantSharePct) {
+      dominantSharePct = pct;
+      dominantStream = key;
+    }
+  }
+
+  let concentrationRisk = "NONE";
+  let concentrationWarning = "Add views or monetization streams to generate a diversification diagnosis.";
+  if (monthlyTotal > 0) {
+    if (dominantSharePct >= 70) {
+      concentrationRisk = "HIGH";
+      concentrationWarning = `High dependency: ${dominantStream.toUpperCase()} accounts for ${dominantSharePct}% of revenue. Add a second pillar (brand deals, affiliates, or a $19–$29 digital product) to insulate against algorithm or RPM drops.`;
+    } else if (dominantSharePct >= 50) {
+      concentrationRisk = "MODERATE";
+      concentrationWarning = `Moderate concentration: ${dominantStream.toUpperCase()} drives ${dominantSharePct}% of income. Growing your runner-up stream will stabilize monthly cash flow.`;
+    } else {
+      concentrationRisk = "BALANCED";
+      concentrationWarning = `Healthy multi-stream mix: no single stream exceeds 50% (top stream: ${dominantStream.toUpperCase()} at ${dominantSharePct}%).`;
+    }
+  }
+
+  return {
+    totalViews,
+    adsenseShorts,
+    adsenseLong,
+    adsenseTotal,
+    sponsorTotal,
+    affiliateClicks,
+    affiliateSales,
+    affiliateTotal,
+    productSales,
+    productTotal,
+    monthlyTotal,
+    annualRunRate,
+    projected12MonthTotal,
+    monthlyGrowthPct,
+    monthlySeries,
+    effectiveRpm,
+    streams: streamMap,
+    shares,
+    dominantStream,
+    dominantSharePct,
+    concentrationRisk,
+    concentrationWarning
+  };
+}
+
+function evaluateHookRetentionMatrix(rawScores = {}, meta = {}) {
+  const details = HOOK_DIMENSIONS.map((dim) => {
+    const score = clamp(toSafeNum(rawScores[dim.id], 5), 0, 10);
+    const weightedPoints = round2(score * dim.weight * 10);
+    const maxPoints = round2(dim.weight * 100);
+    const potentialLiftPts = round2((10 - score) * dim.weight * 10);
+    return {
+      id: dim.id,
+      label: dim.label,
+      weight: dim.weight,
+      score,
+      weightedPoints,
+      maxPoints,
+      potentialLiftPts,
+      fix: dim.fix
+    };
+  });
+
+  const viralReadinessScore = round2(
+    details.reduce((sum, item) => sum + item.weightedPoints, 0)
+  );
+
+  let tier = "HIGH_DROP_OFF";
+  let tierLabel = "High Drop-Off Risk";
+  if (viralReadinessScore >= 85) {
+    tier = "VIRAL_READY";
+    tierLabel = "Viral-Ready System";
+  } else if (viralReadinessScore >= 70) {
+    tier = "STRONG_CONTENDER";
+    tierLabel = "Strong Contender";
+  } else if (viralReadinessScore >= 50) {
+    tier = "MID_PERFORMER";
+    tierLabel = "Mid-Tier / Leaky Funnel";
+  }
+
+  // Smooth multiplier curve: 0 -> 0.35x, 50 -> 1.0x, 80 -> 2.15x, 100 -> 3.6x
+  const estimatedViewMultiplier = round2(
+    clamp(0.35 + Math.pow(viralReadinessScore / 55, 2.05) * 0.85, 0.35, 3.8)
+  );
+
+  const rankedGaps = [...details].sort((a, b) => b.potentialLiftPts - a.potentialLiftPts);
+  const bottleneck = rankedGaps[0];
+  const top3Fixes = rankedGaps.slice(0, 3).map((item, idx) => ({
+    priority: idx + 1,
+    id: item.id,
+    label: item.label,
+    currentScore: item.score,
+    potentialLiftPts: item.potentialLiftPts,
+    action: item.fix
+  }));
+
+  return {
+    channelName: meta.channelName || "Untitled Channel",
+    auditedAt: meta.auditedAt || new Date().toISOString().slice(0, 10),
+    viralReadinessScore,
+    tier,
+    tierLabel,
+    estimatedViewMultiplier,
+    bottleneck: {
+      id: bottleneck.id,
+      label: bottleneck.label,
+      currentScore: bottleneck.score,
+      potentialLiftPts: bottleneck.potentialLiftPts,
+      action: bottleneck.fix
+    },
+    dimensions: details,
+    top3Fixes
+  };
+}
+
+function matrixToCsv(evaluation) {
+  const header = "dimension_id,dimension_label,weight_pct,score_out_of_10,weighted_pts,potential_lift_pts,recommended_fix";
+  const rows = evaluation.dimensions.map((d) => {
+    const safeLabel = `"${String(d.label).replace(/"/g, '""')}"`;
+    const safeFix = `"${String(d.fix).replace(/"/g, '""')}"`;
+    return [
+      d.id,
+      safeLabel,
+      Math.round(d.weight * 100),
+      d.score,
+      d.weightedPoints,
+      d.potentialLiftPts,
+      safeFix
+    ].join(",");
+  });
+  return [header, ...rows].join("\n");
+}
+
+function calculateSponsorRateCard(rawInput = {}) {
+  const avgViews30d = Math.max(0, toSafeNum(rawInput.avgViews30d, 0));
+  const engagementRatePct = clamp(toSafeNum(rawInput.engagementRatePct, 3.0), 0, 100);
+  const niche = NICHE_MULTIPLIERS[rawInput.nicheKey] || NICHE_MULTIPLIERS.lifestyle_vlog;
+  const deliverable = DELIVERABLE_TYPES[rawInput.deliverableKey] || DELIVERABLE_TYPES.integration_60s;
+  const usageRights = USAGE_RIGHTS[rawInput.usageRightsKey] || USAGE_RIGHTS.none;
+  const whitelisting = Boolean(rawInput.whitelisting);
+  const exclusivityDays = Math.max(0, toSafeNum(rawInput.exclusivityDays, 0));
+
+  const engagementFactor = round2(clamp(0.75 + engagementRatePct / 10, 0.75, 1.65));
+
+  let exclusivityPct = 0;
+  if (exclusivityDays >= 90) exclusivityPct = 0.45;
+  else if (exclusivityDays >= 60) exclusivityPct = 0.30;
+  else if (exclusivityDays >= 30) exclusivityPct = 0.15;
+  else if (exclusivityDays > 0) exclusivityPct = 0.08;
+
+  const whitelistingPct = whitelisting ? 0.30 : 0;
+
+  if (avgViews30d === 0) {
+    return {
+      avgViews30d: 0,
+      engagementRatePct,
+      engagementFactor,
+      nicheLabel: niche.label,
+      deliverableLabel: deliverable.label,
+      usageRightsLabel: usageRights.label,
+      whitelisting,
+      exclusivityDays,
+      baseFee: 0,
+      usageRightsFee: 0,
+      whitelistingFee: 0,
+      exclusivityFee: 0,
+      floorRate: 0,
+      fairRate: 0,
+      anchorRate: 0,
+      bundle3PackRate: 0,
+      effectiveCpm: 0
+    };
+  }
+
+  const rawBase =
+    (avgViews30d / 1000) * deliverable.baseCpm * deliverable.multiplier * niche.multiplier * engagementFactor;
+  const baseFee = round2(Math.max(150, rawBase));
+  const usageRightsFee = round2(baseFee * usageRights.pct);
+  const whitelistingFee = round2(baseFee * whitelistingPct);
+  const exclusivityFee = round2(baseFee * exclusivityPct);
+
+  const rawFair = baseFee + usageRightsFee + whitelistingFee + exclusivityFee;
+  const fairRate = roundRate(rawFair);
+  const floorRate = roundRate(fairRate * 0.8);
+  const anchorRate = roundRate(fairRate * 1.25);
+  const bundle3PackRate = roundRate(fairRate * 3 * 0.88);
+  const effectiveCpm = round2(fairRate / (avgViews30d / 1000));
+
+  return {
+    avgViews30d,
+    engagementRatePct,
+    engagementFactor,
+    nicheLabel: niche.label,
+    deliverableLabel: deliverable.label,
+    usageRightsLabel: usageRights.label,
+    whitelisting,
+    exclusivityDays,
+    baseFee,
+    usageRightsFee,
+    whitelistingFee,
+    exclusivityFee,
+    floorRate,
+    fairRate,
+    anchorRate,
+    bundle3PackRate,
+    effectiveCpm
+  };
+}
+
+function generateBrandPitchAndRateCard(rateCard, meta = {}) {
+  const creatorName = meta.creatorName || "Alex";
+  const channelName = meta.channelName || "Your Channel";
+  const brandName = meta.brandName || "Partner Brand";
+  const contactName = meta.contactName || "Partnerships Team";
+  const audienceSummary =
+    meta.audienceSummary || "high-intent US/UK/CA viewers actively searching for practical tools";
+  const email = meta.email || "partnerships@example.com";
+
+  const fmtUsd = (n) => `$${Number(n || 0).toLocaleString("en-US")}`;
+  const fmtInt = (n) => Number(n || 0).toLocaleString("en-US");
+
+  const subject = `Partnership Idea: ${channelName} x ${brandName} (${fmtInt(rateCard.avgViews30d)} avg views/video)`;
+
+  const pitchEmail = [
+    `Subject: ${subject}`,
+    "",
+    `Hi ${contactName},`,
+    "",
+    `I run ${channelName}, where we publish high-retention ${rateCard.nicheLabel} videos reaching ${audienceSummary}. Over the last 30 days, our uploads averaged ${fmtInt(rateCard.avgViews30d)} views with a ${rateCard.engagementRatePct}% engagement rate.`,
+    "",
+    `We already reference workflows where ${brandName} fits naturally, and I have two concrete video concepts that can drive tracked clicks and trials without feeling like a generic ad read.`,
+    "",
+    "Suggested Partnership Options:",
+    `- Option 1 — Single ${rateCard.deliverableLabel}: ${fmtUsd(rateCard.anchorRate)} (includes ${rateCard.usageRightsLabel}${rateCard.whitelisting ? " + Spark/Whitelisting access" : ""}${rateCard.exclusivityDays ? ` + ${rateCard.exclusivityDays}-day category exclusivity` : ""})`,
+    `- Option 2 — 3-Video Performance Bundle (12% off): ${fmtUsd(rateCard.bundle3PackRate)} across 45 days for compounding brand recall and UTM tracking`,
+    "",
+    `Would you be open to a quick 10-minute chat or seeing the two concept outlines this week?`,
+    "",
+    "Best,",
+    creatorName,
+    `${channelName} | ${email}`
+  ].join("\n");
+
+  const rateCardMarkdown = [
+    `# ${channelName} — Brand Sponsorship Rate Card`,
+    "",
+    `- **Niche:** ${rateCard.nicheLabel}`,
+    `- **30-Day Avg Views / Video:** ${fmtInt(rateCard.avgViews30d)}`,
+    `- **Engagement Rate:** ${rateCard.engagementRatePct}%`,
+    `- **Deliverable:** ${rateCard.deliverableLabel}`,
+    `- **Effective CPM:** ${fmtUsd(rateCard.effectiveCpm)}`,
+    "",
+    "## Pricing Tiers",
+    "| Tier | Rate (USD) | Use Case |",
+    "| --- | ---: | --- |",
+    `| Floor (Walk-Away Minimum) | ${fmtUsd(rateCard.floorRate)} | Fast-close / long-term retainer floor |`,
+    `| Fair Market Rate | ${fmtUsd(rateCard.fairRate)} | Standard single-deliverable baseline |`,
+    `| Anchor Quote (Recommended Ask) | ${fmtUsd(rateCard.anchorRate)} | Opening proposal with negotiation buffer |`,
+    `| 3-Pack Campaign Bundle (-12%) | ${fmtUsd(rateCard.bundle3PackRate)} | 3 deliverables + pinned-comment UTM links |`,
+    "",
+    "## Rights & Add-On Breakdown",
+    `- Base Production & Distribution Fee: ${fmtUsd(rateCard.baseFee)}`,
+    `- Usage Rights (${rateCard.usageRightsLabel}): ${fmtUsd(rateCard.usageRightsFee)}`,
+    `- Paid Whitelisting / Spark Ads: ${fmtUsd(rateCard.whitelistingFee)}`,
+    `- Category Exclusivity (${rateCard.exclusivityDays} days): ${fmtUsd(rateCard.exclusivityFee)}`
+  ].join("\n");
+
+  const combinedMarkdown = `${rateCardMarkdown}\n\n---\n\n## Ready-to-Send Brand Pitch Email\n\n\`\`\`text\n${pitchEmail}\n\`\`\`\n`;
+
+  return {
+    subject,
+    pitchEmail,
+    rateCardMarkdown,
+    combinedMarkdown
+  };
+}
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){
+  var rev = simulateMultiStreamRevenue({shortsViews:i.shortsViews,shortsRpm:i.shortsRpm,longViews:i.longViews,longRpm:i.longRpm,sponsorSlots:i.sponsorSlots,sponsorAvgViews:i.avgViews30d,sponsorCpm:i.sponsorCpm,affiliateCtrPct:i.affiliateCtrPct,affiliateConvPct:i.affiliateConvPct,affiliateCommission:i.affiliateCommission,productAttachPct:i.productAttachPct,productPrice:i.productPrice});
+  var rate = calculateSponsorRateCard({avgViews30d:i.avgViews30d,engagementRatePct:i.engagementRatePct,nicheKey:i.nicheKey,deliverableKey:i.deliverableKey,usageRightsKey:i.usageRightsKey});
+  return {revenue:rev, rate:rate};
+}
+function readInputs(){return {shortsViews:gv("shortsViews"),shortsRpm:gv("shortsRpm"),longViews:gv("longViews"),longRpm:gv("longRpm"),sponsorSlots:gv("sponsorSlots"),sponsorCpm:gv("sponsorCpm"),affiliateCtrPct:gv("affiliateCtrPct"),affiliateConvPct:gv("affiliateConvPct"),affiliateCommission:gv("affiliateCommission"),productAttachPct:gv("productAttachPct"),productPrice:gv("productPrice"),avgViews30d:gv("avgViews30d"),engagementRatePct:gv("engagementRatePct"),nicheKey:gv("nicheKey"),deliverableKey:gv("deliverableKey"),usageRightsKey:gv("usageRightsKey")};}
+function render(){
+  var o=computeFunnel(readInputs()), r=o.revenue, s=o.rate;
+  set("o_rpm",money(r.effectiveRpm));
+  set("o_fair",money(s.fairRate,0));
+  set("o_monthly",money(r.monthlyTotal,0));
+  set("o_floor",money(s.floorRate,0));
+  set("o_anchor",money(s.anchorRate,0));
+  set("o_ads",money(r.adsenseTotal));
+  set("o_split",money(r.sponsorTotal,0)+" / "+money(r.affiliateTotal,0)+" / "+money(r.productTotal,0));
+  set("o_bundle",money(s.bundle3PackRate,0));
+  set("o_cpm",money(s.effectiveCpm));
+  set("o_status",r.concentrationRisk+" CONCENTRATION — "+r.concentrationWarning);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>

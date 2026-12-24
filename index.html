@@ -459,6 +459,43 @@
       </div>
     </section>
 
+    <!-- KITS-BANNER:START — Free Business & Creator Calculators (/kits/) entry banner.
+         Non-destructive: insert this block into index.html immediately AFTER the closing </section> of
+         <section id="bundle" class="bundle-banner"> (and, optionally, add the nav link below to <nav class="nav-links">).
+         Uses the homepage's existing classes (bundle-banner, bundle-tag, bundle-list, bundle-price-box, btn) and CSS
+         variables, so it follows the dark/light theme toggle. The small scoped <style> only affects #kits-calculators. -->
+    <section id="kits-calculators" class="bundle-banner" aria-labelledby="kits-calculators-title">
+      <style>
+        #kits-calculators { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 16%, var(--bg-card)), color-mix(in srgb, var(--accent) 14%, var(--bg-card))); border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border)); }
+        #kits-calculators .kits-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+        #kits-calculators .kits-chips a { display: inline-block; padding: 6px 11px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); text-decoration: none; }
+        #kits-calculators .kits-chips a:hover { border-color: var(--accent-2); }
+        #kits-calculators .kits-count { font-size: 2.4rem; font-weight: 900; color: var(--text); line-height: 1; }
+      </style>
+      <div>
+        <span class="bundle-tag">Free · No Signup · Runs in Your Browser</span>
+        <h2 id="kits-calculators-title">Free Business &amp; Creator Calculators (<code>/kits/</code>)</h2>
+        <p>Six interactive profit calculators for e-commerce sellers, solopreneurs, creators, agencies, SaaS founders and B2B sales teams. Type your numbers and see results instantly — nothing is uploaded.</p>
+        <ul class="kits-chips" aria-label="Free calculators">
+          <li><a href="kits/ecommerce-profit-cro/">E-Commerce Net Margin &amp; Break-Even ROAS</a></li>
+          <li><a href="kits/solopreneur-ai-vault/">AI API Cost &amp; Routing Savings</a></li>
+          <li><a href="kits/creator-monetization-os/">Creator RPM &amp; Sponsorship Rate</a></li>
+          <li><a href="kits/agency-pricing-engine/">Hourly vs. Retainer Pricing</a></li>
+          <li><a href="kits/saas-launch-churn-kit/">SaaS MRR, Churn Ceiling &amp; LTV:CAC</a></li>
+          <li><a href="kits/b2b-outreach-pipeline-kit/">B2B Cold Outreach ROI &amp; Meetings</a></li>
+        </ul>
+      </div>
+      <div class="bundle-price-box">
+        <div class="kits-count">6</div>
+        <div class="save-pill">Free interactive calculators</div>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-full" href="kits/">Open Free Calculators &rarr;</a>
+          <a class="btn btn-secondary btn-full" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=kits-banner" target="_blank" rel="noopener">Browse All Kits on Gumroad</a>
+        </div>
+      </div>
+    </section>
+    <!-- KITS-BANNER:END -->
+
     <section id="creator-packs" style="margin: 8px 0 42px;">
       <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div>

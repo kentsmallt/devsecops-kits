@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI API Cost Calculator: Tiered Model Routing Savings &amp; Monthly Budget Guard</title>
+<meta name="description" content="Free interactive AI API cost calculator. Compare frontier vs. tiered model routing, see monthly savings %, and set a monthly budget guard with a circuit breaker. Unlock the Solopreneur AI Automation Vault.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/solopreneur-ai-vault/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free AI API Tiered-Routing Savings &amp; Monthly Cost Guard Calculator">
+<meta property="og:description" content="Free interactive AI API cost calculator. Compare frontier vs. tiered model routing, see monthly savings %, and set a monthly budget guard with a circuit breaker. Unlock the Solopreneur AI Automation Vault.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/solopreneur-ai-vault/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b1a;--card:#131c38;--input:#0c1228;--border:#24315c;--text:#eef2ff;--muted:#94a3c8;--accent:#8b5cf6;--accent2:#22d3ee;--good:#10b981;--bad:#f43f5e;--glow:rgba(139,92,246,.25);--glow2:rgba(34,211,238,.14);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI API Cost & Routing Savings Calculator (Free Preview of Solopreneur AI Automation Vault)",
+  "description": "Free interactive AI API cost calculator. Compare frontier vs. tiered model routing, see monthly savings %, and set a monthly budget guard with a circuit breaker. Unlock the Solopreneur AI Automation Vault.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/solopreneur-ai-vault/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "24",
+    "priceCurrency": "USD",
+    "sku": "solopreneur-ai-automation-vault",
+    "url": "https://nutty230.gumroad.com/",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free AI Cost Calculator · No API key · Runs locally in your browser</span>
+<h1>How much could <em>tiered model routing</em> cut your AI bill?</h1>
+<p class="lead">Sending every classification, extraction and scoring step to a frontier model quietly burns budget. Enter your workload and see the monthly cost of frontier-only vs. a 60/30/10 mini-balanced-frontier routing mix — plus a monthly budget guard.</p>
+<div class="badges"><span class="badge">n8n · Make · Python agents</span><span class="badge">3 import-ready n8n workflows</span><span class="badge">Budget guard CLI</span><span class="badge">Offline ROI calculator</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>AI API Tiered-Routing Savings &amp; Monthly Cost Guard</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Workflow runs per day<input id="dailyRuns" type="number" step="1" min="0" value="150"></label>
+<label class="f">Input tokens per run<input id="inputTokens" type="number" step="50" min="0" value="2200"></label>
+<label class="f">Output tokens per run<input id="outputTokens" type="number" step="50" min="0" value="750"></label>
+<label class="f">Prompt cache hit rate (%)<input id="cacheHitRatePct" type="number" step="1" min="0" max="100" value="55"></label>
+<label class="f">Retry overhead (%)<input id="retryOverheadPct" type="number" step="1" min="0" max="100" value="8"></label>
+<label class="f">Daily soft spend limit ($)<input id="maxDailySpendUsd" type="number" step="0.5" min="1" value="15"></label>
+<label class="f">Circuit breaker (% of daily limit)<input id="circuitBreakerPct" type="number" step="5" min="100" max="500" value="150"></label>
+<label class="f">Compare against<select id="selectedTier"><option value="frontier">Frontier only</option><option value="balanced">Balanced tier</option><option value="mini">Mini tier</option></select></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">Savings with tiered routing vs. frontier-only</div><div class="v" id="o_savePct">—</div></div>
+<div class="kpi"><div class="k">Frontier-only monthly cost</div><div class="v" id="o_frontier">—</div></div>
+<div class="kpi"><div class="k">Tiered routing monthly cost</div><div class="v" id="o_tiered">—</div></div>
+<div class="kpi"><div class="k">Monthly savings ($)</div><div class="v" id="o_saveUsd">—</div></div>
+<div class="kpi"><div class="k">Monthly soft budget guard</div><div class="v" id="o_budget">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>Selected tier monthly cost</span><span id="o_selected">—</span></div>
+<div class="row"><span>Tiered routing annual cost</span><span id="o_tieredYear">—</span></div>
+<div class="row"><span>Hard circuit breaker (per day)</span><span id="o_hard">—</span></div>
+<div class="row"><span>Projected annual savings</span><span id="o_saveYear">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Same verified cost engine as the paid vault. Tiered mix = 60% mini · 30% balanced · 10% frontier. Tier prices are planning defaults and can be edited in the full kit.</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>Solopreneur AI Automation Vault</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline AI Cost, Automation ROI &amp; Budget Guard calculator with editable tier prices</li>
+<li>3 import-ready n8n workflows (content repurposing, lead scoring, weekly KPI digest) + Make/agent YAML blueprints</li>
+<li>3 zero-dependency Python CLIs: budget guard, content repurposer, lead scorer</li>
+<li>Loop &amp; budget-guard policy generator + solopreneur automation playbook</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Solo license</div><div class="p">$24</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Agency license</div><div class="p">$29</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="solopreneur-ai-automation-vault" href="https://nutty230.gumroad.com/" rel="noopener">Unlock the Full Kit — from $24 →</a>
+<a class="btn btn-ghost" data-product="solopreneur-ai-automation-vault" href="https://nutty230.gumroad.com/" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../ecommerce-profit-cro/"><b>E-Commerce Profit &amp; ROAS Calculator</b><small>E-Commerce Profit &amp; CRO Command Kit · from $19</small></a>
+<a class="m" href="../creator-monetization-os/"><b>Creator RPM &amp; Sponsorship Rate Calculator</b><small>Creator &amp; Faceless Channel Monetization OS · from $19</small></a>
+<a class="m" href="../agency-pricing-engine/"><b>Hourly vs. Retainer Pricing Calculator</b><small>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · from $24</small></a>
+<a class="m" href="../saas-launch-churn-kit/"><b>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</b><small>Indie SaaS Launch, Pricing &amp; Churn Command Kit · from $24</small></a>
+<a class="m" href="../b2b-outreach-pipeline-kit/"><b>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</b><small>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>Solopreneur AI Automation Vault</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+/**
+ * roi-engine.mjs — Pure zero-dependency calculation engine for
+ * Solopreneur AI Automation Vault (Model Cost Simulator, Automation ROI,
+ * and Loop & Budget Guard Policy Generator).
+ */
+
+/* ROI_ENGINE_START */
+const MODEL_TIERS = {
+  frontier: {
+    id: "frontier",
+    label: "Frontier (GPT-5 / Claude Opus 4.5)",
+    inputPer1M: 5.0,
+    cachedInputPer1M: 1.25,
+    outputPer1M: 15.0,
+    infraMonthlyUsd: 0,
+  },
+  balanced: {
+    id: "balanced",
+    label: "Balanced (GPT-4.1 Mini / Sonnet 4.5)",
+    inputPer1M: 0.8,
+    cachedInputPer1M: 0.2,
+    outputPer1M: 3.2,
+    infraMonthlyUsd: 0,
+  },
+  mini: {
+    id: "mini",
+    label: "Mini (GPT-4.1 Nano / Haiku 4.5)",
+    inputPer1M: 0.15,
+    cachedInputPer1M: 0.04,
+    outputPer1M: 0.6,
+    infraMonthlyUsd: 0,
+  },
+  local: {
+    id: "local",
+    label: "Local / Self-Hosted (Ollama / vLLM)",
+    inputPer1M: 0.0,
+    cachedInputPer1M: 0.0,
+    outputPer1M: 0.0,
+    infraMonthlyUsd: 29.0,
+  },
+};
+
+function clamp(n, min, max) {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return min;
+  return Math.min(max, Math.max(min, num));
+}
+
+function round(n, decimals = 2) {
+  const f = 10 ** decimals;
+  return Math.round((Number(n) + Number.EPSILON) * f) / f;
+}
+
+function computeTierMonthly(tier, { dailyRuns, inputTokens, outputTokens, cacheHitRatePct, retryOverheadPct }) {
+  const runsPerMonth = dailyRuns * 30;
+  const retryFactor = 1 + retryOverheadPct / 100;
+  const cacheFrac = cacheHitRatePct / 100;
+
+  const uncachedIn = inputTokens * (1 - cacheFrac);
+  const cachedIn = inputTokens * cacheFrac;
+
+  const basePerRun =
+    (uncachedIn / 1_000_000) * tier.inputPer1M +
+    (cachedIn / 1_000_000) * tier.cachedInputPer1M +
+    (outputTokens / 1_000_000) * tier.outputPer1M;
+
+  const perRunUsd = basePerRun * retryFactor;
+  const tokenMonthlyUsd = perRunUsd * runsPerMonth;
+  const monthlyUsd = tokenMonthlyUsd + tier.infraMonthlyUsd;
+
+  const uncachedPerRun =
+    ((inputTokens / 1_000_000) * tier.inputPer1M + (outputTokens / 1_000_000) * tier.outputPer1M) * retryFactor;
+  const cacheSavingsMonthlyUsd = Math.max(0, (uncachedPerRun - perRunUsd) * runsPerMonth);
+  const retryOverheadMonthlyUsd = Math.max(0, (perRunUsd - basePerRun) * runsPerMonth);
+
+  return {
+    id: tier.id,
+    label: tier.label,
+    perRunUsd: round(perRunUsd, 5),
+    dailyUsd: round(monthlyUsd / 30, 2),
+    monthlyUsd: round(monthlyUsd, 2),
+    annualUsd: round(monthlyUsd * 12, 2),
+    cacheSavingsMonthlyUsd: round(cacheSavingsMonthlyUsd, 2),
+    retryOverheadMonthlyUsd: round(retryOverheadMonthlyUsd, 2),
+  };
+}
+
+function simulateModelCosts(input = {}) {
+  const dailyRuns = clamp(input.dailyRuns ?? 150, 0, 1_000_000);
+  const inputTokens = clamp(input.inputTokens ?? 2200, 0, 2_000_000);
+  const outputTokens = clamp(input.outputTokens ?? 750, 0, 500_000);
+  const cacheHitRatePct = clamp(input.cacheHitRatePct ?? 55, 0, 100);
+  const retryOverheadPct = clamp(input.retryOverheadPct ?? 8, 0, 100);
+  const selectedTier = MODEL_TIERS[input.selectedTier] ? input.selectedTier : "balanced";
+
+  const params = { dailyRuns, inputTokens, outputTokens, cacheHitRatePct, retryOverheadPct };
+  const tiers = {};
+  for (const [key, tier] of Object.entries(MODEL_TIERS)) {
+    tiers[key] = computeTierMonthly(tier, params);
+  }
+
+  // Tiered routing mix: 60% mini (triage/scoring/extraction), 30% balanced (drafting), 10% frontier (strategy)
+  const tieredMonthlyUsd = round(
+    tiers.mini.monthlyUsd * 0.6 + tiers.balanced.monthlyUsd * 0.3 + tiers.frontier.monthlyUsd * 0.1,
+    2
+  );
+  const frontierBaseline = tiers.frontier.monthlyUsd;
+  const tieredSavingsUsd = round(Math.max(0, frontierBaseline - tieredMonthlyUsd), 2);
+  const tieredSavingsPct = frontierBaseline > 0 ? round((tieredSavingsUsd / frontierBaseline) * 100, 1) : 0;
+
+  return {
+    inputs: { ...params, selectedTier },
+    selected: tiers[selectedTier],
+    tiers,
+    tieredRouting: {
+      mix: { miniPct: 60, balancedPct: 30, frontierPct: 10 },
+      monthlyUsd: tieredMonthlyUsd,
+      annualUsd: round(tieredMonthlyUsd * 12, 2),
+      savingsVsFrontierMonthlyUsd: tieredSavingsUsd,
+      savingsVsFrontierPct: tieredSavingsPct,
+    },
+  };
+}
+
+function calculateAutomationRoi(input = {}) {
+  const tasksAutomated = clamp(input.tasksAutomated ?? 4, 1, 100);
+  const minutesSavedPerRun = clamp(input.minutesSavedPerRun ?? 18, 0, 600);
+  const runsPerWeek = clamp(input.runsPerWeek ?? 12, 0, 10_000);
+  const hourlyValueUsd = clamp(input.hourlyValueUsd ?? 85, 0, 2000);
+  const setupHours = clamp(input.setupHours ?? 6, 0, 500);
+  const monthlyToolingCostUsd = clamp(input.monthlyToolingCostUsd ?? 45, 0, 50_000);
+
+  const weeklyHoursReclaimed = (tasksAutomated * minutesSavedPerRun * runsPerWeek) / 60;
+  const monthlyHoursReclaimed = weeklyHoursReclaimed * 4.333;
+  const grossMonthlyValueUsd = monthlyHoursReclaimed * hourlyValueUsd;
+  const monthlyNetRoiUsd = grossMonthlyValueUsd - monthlyToolingCostUsd;
+  const setupCostUsd = setupHours * hourlyValueUsd;
+  const dailyNetValueUsd = monthlyNetRoiUsd / 30;
+  const paybackDays =
+    setupCostUsd === 0 ? 0 : dailyNetValueUsd > 0 ? round(setupCostUsd / dailyNetValueUsd, 1) : null;
+  const roiPct =
+    monthlyToolingCostUsd > 0 ? round((monthlyNetRoiUsd / monthlyToolingCostUsd) * 100, 1) : null;
+
+  return {
+    weeklyHoursReclaimed: round(weeklyHoursReclaimed, 1),
+    monthlyHoursReclaimed: round(monthlyHoursReclaimed, 1),
+    grossMonthlyValueUsd: round(grossMonthlyValueUsd, 2),
+    monthlyToolingCostUsd: round(monthlyToolingCostUsd, 2),
+    monthlyNetRoiUsd: round(monthlyNetRoiUsd, 2),
+    annualizedValueUsd: round(round(monthlyNetRoiUsd, 2) * 12, 2),
+    setupCostUsd: round(setupCostUsd, 2),
+    paybackDays,
+    roiPct,
+  };
+}
+
+function generateBudgetGuardPolicy(input = {}) {
+  const maxDailySpendUsd = clamp(input.maxDailySpendUsd ?? 15, 1, 10_000);
+  const maxTokensPerRun = Math.round(clamp(input.maxTokensPerRun ?? 4000, 250, 500_000));
+  const circuitBreakerPct = clamp(input.circuitBreakerPct ?? 150, 100, 500);
+  const maxRetries = Math.round(clamp(input.maxRetries ?? 3, 0, 10));
+  const alertChannel = String(input.alertChannel || "slack-ops-alerts").trim() || "slack-ops-alerts";
+
+  const hardDailyCapUsd = round(maxDailySpendUsd * (circuitBreakerPct / 100), 2);
+  const monthlySoftBudgetUsd = round(maxDailySpendUsd * 30, 2);
+
+  const config = {
+    schema_version: "1.0.0",
+    policy_name: "Solopreneur AI Budget Guard",
+    daily_soft_limit_usd: round(maxDailySpendUsd, 2),
+    daily_hard_circuit_breaker_usd: hardDailyCapUsd,
+    monthly_soft_budget_usd: monthlySoftBudgetUsd,
+    max_tokens_per_run: maxTokensPerRun,
+    retry_guard: {
+      max_retries: maxRetries,
+      backoff_seconds: [2, 6, 15],
+      trip_circuit_after_consecutive_errors: 5,
+    },
+    tiered_routing: {
+      default_tier: "mini",
+      content_generation_tier: "balanced",
+      strategy_escalation_tier: "frontier",
+      require_prompt_caching_above_tokens: 1024,
+    },
+    alerts: {
+      channel: alertChannel,
+      warn_at_daily_pct: 80,
+      halt_at_daily_pct: circuitBreakerPct,
+    },
+  };
+
+  const sopMarkdown = [
+    "# AI Loop & Budget Guard SOP",
+    "",
+    "## Active Guardrail Thresholds",
+    "- **Daily Soft Limit:** $" + config.daily_soft_limit_usd.toFixed(2) + " (triggers warning at 80% to `" + alertChannel + "`)",
+    "- **Hard Circuit Breaker:** $" + config.daily_hard_circuit_breaker_usd.toFixed(2) + " (" + circuitBreakerPct + "% of daily soft limit — auto-pauses non-critical workflows)",
+    "- **Monthly Soft Budget:** $" + config.monthly_soft_budget_usd.toFixed(2),
+    "- **Per-Run Token Ceiling:** " + maxTokensPerRun.toLocaleString("en-US") + " tokens",
+    "- **Retry Cap:** " + maxRetries + " attempts with exponential backoff (2s, 6s, 15s)",
+    "",
+    "## Incident Response Checklist (When Circuit Breaker Trips)",
+    "1. Run `python3 scripts/ai_budget_guard.py <usage.csv>` to identify the offending workflow.",
+    "2. Inspect recent webhook payloads for malformed loops or oversized inputs.",
+    "3. Confirm classification/scoring steps are routed to the `mini` tier, not `frontier`.",
+    "4. Re-enable workflow only after adding payload size caps and verifying dry-run output.",
+  ].join("\n");
+
+  return { config, sopMarkdown };
+}
+/* ROI_ENGINE_END */
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){
+  var c = simulateModelCosts({dailyRuns:i.dailyRuns,inputTokens:i.inputTokens,outputTokens:i.outputTokens,cacheHitRatePct:i.cacheHitRatePct,retryOverheadPct:i.retryOverheadPct,selectedTier:i.selectedTier});
+  var g = generateBudgetGuardPolicy({maxDailySpendUsd:i.maxDailySpendUsd,circuitBreakerPct:i.circuitBreakerPct});
+  return {costs:c, guard:g.config};
+}
+function readInputs(){return {dailyRuns:gv("dailyRuns"),inputTokens:gv("inputTokens"),outputTokens:gv("outputTokens"),cacheHitRatePct:gv("cacheHitRatePct"),retryOverheadPct:gv("retryOverheadPct"),maxDailySpendUsd:gv("maxDailySpendUsd"),circuitBreakerPct:gv("circuitBreakerPct"),selectedTier:gv("selectedTier")};}
+function render(){
+  var o=computeFunnel(readInputs()), c=o.costs, t=c.tieredRouting;
+  set("o_savePct",pct(t.savingsVsFrontierPct));
+  set("o_frontier",money(c.tiers.frontier.monthlyUsd));
+  set("o_tiered",money(t.monthlyUsd));
+  set("o_saveUsd",money(t.savingsVsFrontierMonthlyUsd));
+  set("o_budget",money(o.guard.monthly_soft_budget_usd));
+  set("o_selected",c.selected.label+" · "+money(c.selected.monthlyUsd));
+  set("o_tieredYear",money(t.annualUsd));
+  set("o_hard",money(o.guard.daily_hard_circuit_breaker_usd));
+  set("o_saveYear",money(t.savingsVsFrontierMonthlyUsd*12));
+  var msg;
+  if(t.monthlyUsd > o.guard.monthly_soft_budget_usd) msg="OVER BUDGET — tiered routing still exceeds your monthly soft budget. Lower runs, tokens or raise caching.";
+  else if(c.tiers.frontier.monthlyUsd > o.guard.monthly_soft_budget_usd) msg="GUARD NEEDED — frontier-only would exceed your monthly soft budget, tiered routing keeps you inside it.";
+  else msg="WITHIN BUDGET — both setups fit your monthly soft budget; tiered routing frees $"+t.savingsVsFrontierMonthlyUsd.toFixed(2)+"/mo for growth.";
+  set("o_status",msg);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>

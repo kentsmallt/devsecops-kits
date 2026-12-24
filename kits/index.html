@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Business Calculators: Profit Margin, AI Cost, Creator RPM &amp; Agency Pricing Tools</title>
+<meta name="description" content="Six free interactive business calculators: e-commerce net margin &amp; break-even ROAS, AI API tiered-routing savings, creator effective RPM &amp; sponsorship rates, hourly vs. retainer agency pricing, SaaS MRR, churn ceiling &amp; LTV:CAC, and B2B cold outreach funnel ROI &amp; booked meetings.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free Business Calculators for Sellers, Solopreneurs, Creators &amp; Agencies">
+<meta property="og:description" content="Six free interactive business calculators: e-commerce net margin &amp; break-even ROAS, AI API tiered-routing savings, creator effective RPM &amp; sponsorship rates, hourly vs. retainer agency pricing, SaaS MRR, churn ceiling &amp; LTV:CAC, and B2B cold outreach funnel ROI &amp; booked meetings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b14;--card:#111827;--input:#0b1220;--border:#23304a;--text:#f1f5f9;--muted:#94a3b8;--accent:#34d399;--accent2:#60a5fa;--good:#34d399;--bad:#f43f5e;--glow:rgba(52,211,153,.2);--glow2:rgba(96,165,250,.14);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Free Business Calculator Hub",
+  "description": "Six free interactive business calculators: e-commerce net margin & break-even ROAS, AI API tiered-routing savings, creator effective RPM & sponsorship rates, hourly vs. retainer agency pricing, SaaS MRR, churn ceiling & LTV:CAC, and B2B cold outreach funnel ROI & booked meetings.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser)",
+  "isAccessibleForFree": true,
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "E-Commerce Profit & CRO Command Kit",
+      "sku": "ecommerce-profit-cro-kit",
+      "price": "19",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit"
+    },
+    {
+      "@type": "Offer",
+      "name": "Solopreneur AI Automation Vault",
+      "sku": "solopreneur-ai-automation-vault",
+      "price": "24",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Creator & Faceless Channel Monetization OS",
+      "sku": "creator-monetization-os",
+      "price": "19",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Agency & Freelancer Pricing, Proposal & Retainer Engine",
+      "sku": "agency-pricing-engine",
+      "price": "24",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie SaaS Launch, Pricing & Churn Command Kit",
+      "sku": "saas-launch-churn-kit",
+      "price": "24",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/"
+    },
+    {
+      "@type": "Offer",
+      "name": "B2B Cold Outreach, Deliverability & Pipeline Command Kit",
+      "sku": "b2b-outreach-pipeline-kit",
+      "price": "24",
+      "priceCurrency": "USD",
+      "url": "https://nutty230.gumroad.com/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="./">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#tools">Calculators</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free · No signup · Runs in your browser</span>
+<h1>Free <em>business calculators</em> that show where your money goes</h1>
+<p class="lead">Six free interactive business calculators: e-commerce net margin &amp; break-even ROAS, AI API tiered-routing savings, creator effective RPM &amp; sponsorship rates, hourly vs. retainer agency pricing, SaaS MRR, churn ceiling &amp; LTV:CAC, and B2B cold outreach funnel ROI &amp; booked meetings.</p>
+</div></section>
+<section id="tools"><div class="wrap">
+<h2>Pick a calculator</h2>
+<p class="sub">Each free preview unlocks a full offline kit with a bulk Python CLI and editable templates.</p>
+<div class="hub hub6">
+<div class="card" style="--c:#10b981">
+<h3>E-Commerce Profit &amp; ROAS Calculator</h3>
+<p class="sub">True net margin per order, contribution margin and the break-even ROAS your ads must beat.</p>
+<p class="note">Full kit: E-Commerce Profit &amp; CRO Command Kit · <span class="price">$19 Solo / $29 Agency</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="ecommerce-profit-cro/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="ecommerce-profit-cro-kit" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit" rel="noopener">Get full kit</a></div>
+</div><div class="card" style="--c:#8b5cf6">
+<h3>AI API Cost &amp; Routing Savings Calculator</h3>
+<p class="sub">Frontier-only vs. tiered model routing: monthly AI cost, savings % and a monthly budget guard.</p>
+<p class="note">Full kit: Solopreneur AI Automation Vault · <span class="price">$24 Solo / $29 Agency</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="solopreneur-ai-vault/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="solopreneur-ai-automation-vault" href="https://nutty230.gumroad.com/" rel="noopener">Get full kit</a></div>
+</div><div class="card" style="--c:#ff5a6e">
+<h3>Creator RPM &amp; Sponsorship Rate Calculator</h3>
+<p class="sub">Effective RPM across ads, sponsors, affiliates and products, plus a fair brand-deal rate.</p>
+<p class="note">Full kit: Creator &amp; Faceless Channel Monetization OS · <span class="price">$19 Solo / $29 Studio</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="creator-monetization-os/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="creator-monetization-os" href="https://nutty230.gumroad.com/" rel="noopener">Get full kit</a></div>
+</div><div class="card" style="--c:#3b82f6">
+<h3>Hourly vs. Retainer Pricing Calculator</h3>
+<p class="sub">Minimum viable hourly rate, retainer price and the 12-month after-tax profit delta.</p>
+<p class="note">Full kit: Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · <span class="price">$24 Freelancer / $39 Agency</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="agency-pricing-engine/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="agency-pricing-engine" href="https://nutty230.gumroad.com/" rel="noopener">Get full kit</a></div>
+</div><div class="card" style="--c:#06b6d4">
+<h3>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</h3>
+<p class="sub">12-month MRR projection, the churn ceiling where growth stalls, and LTV:CAC payback.</p>
+<p class="note">Full kit: Indie SaaS Launch, Pricing &amp; Churn Command Kit · <span class="price">$24 Solo / $39 Team</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="saas-launch-churn-kit/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="saas-launch-churn-kit" href="https://nutty230.gumroad.com/" rel="noopener">Get full kit</a></div>
+</div><div class="card" style="--c:#f59e0b">
+<h3>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</h3>
+<p class="sub">Booked meetings, pipeline, closed revenue and ROI from your cold outreach funnel, with bottleneck diagnosis.</p>
+<p class="note">Full kit: B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · <span class="price">$24 Solo / $39 Sales Team</span></p>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="b2b-outreach-pipeline-kit/">Open free calculator →</a><a class="btn btn-ghost btn-sm" data-cta="gumroad" data-product="b2b-outreach-pipeline-kit" href="https://nutty230.gumroad.com/" rel="noopener">Get full kit</a></div>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive previews. Estimates for planning only — not financial, tax or legal advice.</div></footer>
+</body>
+</html>

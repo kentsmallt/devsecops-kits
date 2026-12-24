@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify Profit Margin &amp; Break-Even ROAS Calculator | E-Commerce Net Margin Tool</title>
+<meta name="description" content="Free interactive 1-SKU true net margin and break-even ROAS calculator for Shopify and e-commerce sellers. Includes fees, shipping, returns and ad CPA. Unlock the full offline Profit &amp; CRO Kit.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/kits/ecommerce-profit-cro/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free 1-SKU True Net Margin &amp; Break-Even ROAS Calculator">
+<meta property="og:description" content="Free interactive 1-SKU true net margin and break-even ROAS calculator for Shopify and e-commerce sellers. Includes fees, shipping, returns and ad CPA. Unlock the full offline Profit &amp; CRO Kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/kits/ecommerce-profit-cro/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M8 21l6-7 4 4 6-9' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070d19;--card:#0f172a;--input:#0b1324;--border:#23324d;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent2:#34d399;--good:#34d399;--bad:#f43f5e;--glow:rgba(16,185,129,.22);--glow2:rgba(56,189,248,.14);}
+/* Shared zero-dependency dark SaaS stylesheet for the free /kits/ funnel pages. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:rgba(0,0,0,.25);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:16px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.hero{padding:56px 0 28px;background:radial-gradient(900px 380px at 15% -10%,var(--glow),transparent 60%),radial-gradient(700px 320px at 90% 0%,var(--glow2),transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:5px 10px;border-radius:999px;background:var(--card)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:13px;color:var(--text);border:1px solid var(--border);background:var(--card);padding:5px 10px;border-radius:8px}
+section{padding:28px 0}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+label.f.check{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+input[type=number],select{width:100%;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.primary{grid-column:1/-1;border-color:var(--accent);background:linear-gradient(135deg,var(--glow),var(--input))}
+.kpi.primary .v{font-size:clamp(30px,4.4vw,42px);color:var(--accent)}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.rows{margin-top:14px;border-top:1px dashed var(--border)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid var(--border);background:var(--input)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.unlock{margin-top:26px;border:1px solid var(--accent);border-radius:20px;padding:26px;background:linear-gradient(135deg,var(--glow),var(--card) 55%)}
+.unlock h2{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.step{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:14px}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;border:1px solid transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07111f}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--input)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tier{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--input)}
+.tier .p{font-size:28px;font-weight:800}
+.tier ul,.feat{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more a.m{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text)}
+.more a.m:hover{border-color:var(--accent);text-decoration:none}
+.more a.m small{display:block;color:var(--muted);margin-top:4px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub5 .card:last-child{grid-column:1/-1}
+.hub .card{border-top:4px solid var(--c,var(--accent))}
+.hub h3{font-size:20px}
+.price{font-weight:800;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:860px){.calc,.hub{grid-template-columns:1fr}.steps,.more{grid-template-columns:1fr}.navlinks{display:none}}
+@media (max-width:520px){.grid2,.kpis,.tiers{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "E-Commerce Profit & ROAS Calculator (Free Preview of E-Commerce Profit & CRO Command Kit)",
+  "description": "Free interactive 1-SKU true net margin and break-even ROAS calculator for Shopify and e-commerce sellers. Includes fees, shipping, returns and ad CPA. Unlock the full offline Profit & CRO Kit.",
+  "url": "https://kentsmallt.github.io/devsecops-kits/kits/ecommerce-profit-cro/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (modern web browser, works offline)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "19",
+    "priceCurrency": "USD",
+    "sku": "ecommerce-profit-cro-kit",
+    "url": "https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Free Business <span>Calculators</span></a><nav class="navlinks"><a href="#calculator">Calculator</a><a href="#unlock">Full kit</a><a href="#more">More tools</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Free E-Commerce Calculator · No signup · 100% in your browser</span>
+<h1>See your <em>true net margin</em> and break-even ROAS on any SKU</h1>
+<p class="lead">Most sellers price off gross margin and forget payment fees, returns, packaging and ad CPA. Type in one product below and see, instantly, what you actually keep per order — and the ROAS you must beat to stop losing money on ads.</p>
+<div class="badges"><span class="badge">Shopify · Amazon · DTC</span><span class="badge">Offline-ready kit</span><span class="badge">Bulk Python SKU audit CLI</span><span class="badge">40-point CRO checklist</span></div>
+</div></section>
+<section id="calculator"><div class="wrap">
+<h2>1-SKU True Net Margin &amp; Break-Even ROAS</h2>
+<p class="sub">Results update instantly as you type. Nothing is uploaded — all math runs in your browser.</p>
+<div class="calc" data-calc>
+<div class="card"><h3>Your numbers</h3>
+
+<div class="grid2">
+<label class="f">Retail price ($)<input id="retailPrice" type="number" step="0.01" min="0" value="68"></label>
+<label class="f">Discount (%)<input id="discountPct" type="number" step="1" min="0" max="100" value="10"></label>
+<label class="f">Product cost / COGS ($)<input id="cogs" type="number" step="0.01" min="0" value="14.5"></label>
+<label class="f">Shipping cost ($)<input id="shippingCost" type="number" step="0.01" min="0" value="6.2"></label>
+<label class="f">Packaging + pick/pack ($)<input id="packFulfill" type="number" step="0.01" min="0" value="4.3"></label>
+<label class="f">Ad cost per order / CPA ($)<input id="adSpendOrCpa" type="number" step="0.01" min="0" value="18"></label>
+<label class="f">Payment fee (%)<input id="paymentFeePct" type="number" step="0.1" min="0" value="2.9"></label>
+<label class="f">Payment fixed fee ($)<input id="paymentFeeFixed" type="number" step="0.01" min="0" value="0.30"></label>
+<label class="f">Sales tax (%)<input id="taxPct" type="number" step="0.1" min="0" value="8"></label>
+<label class="f">Return rate (%)<input id="returnRatePct" type="number" step="0.5" min="0" max="100" value="6"></label>
+<label class="f">Orders per month<input id="monthlyOrders" type="number" step="1" min="0" value="600"></label>
+<label class="f">Fixed monthly overhead ($)<input id="fixedMonthlyOverhead" type="number" step="1" min="0" value="3500"></label>
+</div>
+</div>
+<div class="card" aria-live="polite"><h3>Live results</h3>
+
+<div class="kpis">
+<div class="kpi primary"><div class="k">True net margin (after ads &amp; overhead)</div><div class="v" id="o_netMargin">—</div></div>
+<div class="kpi"><div class="k">Contribution per order</div><div class="v" id="o_contrib">—</div></div>
+<div class="kpi"><div class="k">Break-even ROAS</div><div class="v" id="o_beRoas">—</div></div>
+<div class="kpi"><div class="k">Monthly net profit</div><div class="v" id="o_monthlyNet">—</div></div>
+<div class="kpi"><div class="k">Max allowable CPA</div><div class="v" id="o_maxCpa">—</div></div>
+</div>
+<div class="rows">
+<div class="row"><span>Net revenue per order</span><span id="o_netRev">—</span></div>
+<div class="row"><span>Gross margin before ads</span><span id="o_gm">—</span></div>
+<div class="row"><span>Actual ROAS at your CPA</span><span id="o_roas">—</span></div>
+<div class="row"><span>Break-even orders / month</span><span id="o_beOrders">—</span></div>
+</div>
+<div class="status" id="o_status">—</div>
+<p class="note">Uses the same verified unit-economics engine as the paid kit (tax excluded from your price, platform fee 0.5%, return processing $7.50 with 50% COGS recovery).</p>
+</div>
+</div>
+<div class="unlock" id="unlock">
+<h2>Free Interactive Preview → Unlock Full Offline Kit + Bulk Python CLI + Templates</h2>
+<p class="sub">This page previews one calculation. The full <b>E-Commerce Profit &amp; CRO Command Kit</b> is a download-once, works-offline toolkit:</p>
+<div class="steps">
+<div class="step"><b>Step 1 · Preview</b>You just tested the core math for free, right here.</div>
+<div class="step"><b>Step 2 · Unlock</b>Get the full offline HTML dashboard, bulk Python CLI, editable templates and SOP.</div>
+<div class="step"><b>Step 3 · Apply</b>Run it on your real data in minutes — no subscriptions, no accounts, no API keys.</div>
+</div>
+<ul class="feat">
+<li>Full offline Profit Command Center: unit economics, competitor pricing simulator &amp; 5×5 sensitivity matrix</li>
+<li>40-point CRO audit with revenue-lift estimate and CSV/JSON export</li>
+<li>Bulk Python CLI that audits every SKU in your catalog from a CSV</li>
+<li>3 editable CSV templates + 30-day CRO sprint playbook</li>
+</ul>
+<div class="tiers">
+<div class="tier"><div>Solo license</div><div class="p">$19</div><div class="note">One-time payment · instant download</div></div>
+<div class="tier"><div>Agency license</div><div class="p">$29</div><div class="note">One-time payment · client / team use</div></div>
+</div>
+<div class="cta-row" style="margin-top:20px">
+<a class="btn btn-primary" data-cta="primary" data-product="ecommerce-profit-cro-kit" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit" rel="noopener">Unlock the Full Kit — from $19 →</a>
+<a class="btn btn-ghost" data-product="ecommerce-profit-cro-kit" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit" rel="noopener">See what's inside on Gumroad</a>
+</div>
+</div>
+</div></section>
+<section id="more"><div class="wrap">
+<h2>More free business calculators</h2>
+<p class="sub">Try the other free interactive previews.</p>
+<div class="more">
+<a class="m" href="../solopreneur-ai-vault/"><b>AI API Cost &amp; Routing Savings Calculator</b><small>Solopreneur AI Automation Vault · from $24</small></a>
+<a class="m" href="../creator-monetization-os/"><b>Creator RPM &amp; Sponsorship Rate Calculator</b><small>Creator &amp; Faceless Channel Monetization OS · from $19</small></a>
+<a class="m" href="../agency-pricing-engine/"><b>Hourly vs. Retainer Pricing Calculator</b><small>Agency &amp; Freelancer Pricing, Proposal &amp; Retainer Engine · from $24</small></a>
+<a class="m" href="../saas-launch-churn-kit/"><b>SaaS MRR, Churn Ceiling &amp; LTV:CAC Calculator</b><small>Indie SaaS Launch, Pricing &amp; Churn Command Kit · from $24</small></a>
+<a class="m" href="../b2b-outreach-pipeline-kit/"><b>B2B Cold Outreach ROI &amp; Booked Meetings Calculator</b><small>B2B Cold Outreach, Deliverability &amp; Pipeline Command Kit · from $24</small></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Free interactive preview of <b>E-Commerce Profit &amp; CRO Command Kit</b>. Estimates for planning only — not financial, tax or legal advice. · <a href="../">All free calculators</a></div></footer>
+<script>
+/* ===== Verified engine (verbatim from package/src, ESM export keywords stripped) ===== */
+// E-Commerce Profit & CRO Command Kit — Core Calculation Engine
+// Zero-dependency ES Module. Shared verbatim with profit-command-center.html.
+
+const ENGINE_VERSION = "1.0.0";
+
+function num(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function round2(value) {
+  if (!Number.isFinite(value)) return value;
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+function calculateUnitEconomics(raw = {}) {
+  const retailPrice = Math.max(0, num(raw.retailPrice, 68));
+  const discountPct = clamp(num(raw.discountPct, 10), 0, 100);
+  const taxPct = clamp(num(raw.taxPct, 8), 0, 50);
+  const taxIncludedInPrice = Boolean(raw.taxIncludedInPrice);
+
+  const cogs = Math.max(0, num(raw.cogs, 14.5));
+  const shippingCost = Math.max(0, num(raw.shippingCost, 6.2));
+  const packagingCost = Math.max(0, num(raw.packagingCost, 1.8));
+  const fulfillmentPickPack = Math.max(0, num(raw.fulfillmentPickPack, 2.5));
+
+  const paymentFeePct = clamp(num(raw.paymentFeePct, 2.9), 0, 30);
+  const paymentFeeFixed = Math.max(0, num(raw.paymentFeeFixed, 0.3));
+  const platformFeePct = clamp(num(raw.platformFeePct, 0.5), 0, 30);
+
+  const returnRatePct = clamp(num(raw.returnRatePct, 6), 0, 100);
+  const returnProcessingCost = Math.max(0, num(raw.returnProcessingCost, 7.5));
+  const returnCogsRecoveryPct = clamp(num(raw.returnCogsRecoveryPct, 50), 0, 100);
+
+  const adSpendOrCpa = Math.max(0, num(raw.adSpendOrCpa, 18));
+  const monthlyOrders = Math.max(0, Math.round(num(raw.monthlyOrders, 600)));
+  const fixedMonthlyOverhead = Math.max(0, num(raw.fixedMonthlyOverhead, 3500));
+  const monthlyGrowthPct = clamp(num(raw.monthlyGrowthPct, 5), -50, 100);
+
+  const effectiveSellingPrice = retailPrice * (1 - discountPct / 100);
+  const taxRate = taxPct / 100;
+
+  let netRevenuePerOrder = effectiveSellingPrice;
+  let taxPerOrder = 0;
+  if (taxIncludedInPrice && taxRate > 0) {
+    netRevenuePerOrder = effectiveSellingPrice / (1 + taxRate);
+    taxPerOrder = effectiveSellingPrice - netRevenuePerOrder;
+  } else {
+    taxPerOrder = effectiveSellingPrice * taxRate;
+  }
+
+  const grossCharged = taxIncludedInPrice ? effectiveSellingPrice : effectiveSellingPrice + taxPerOrder;
+  const paymentFeePerOrder = grossCharged > 0
+    ? grossCharged * (paymentFeePct / 100) + paymentFeeFixed
+    : 0;
+  const platformFeePerOrder = effectiveSellingPrice * (platformFeePct / 100);
+
+  const returnRate = returnRatePct / 100;
+  const unrecoveredCogsOnReturn = cogs * (1 - returnCogsRecoveryPct / 100);
+  // On a returned order: net revenue is refunded, return processing is incurred,
+  // and only the recovered portion of COGS comes back into sellable inventory.
+  const expectedReturnLossPerOrder =
+    returnRate * (netRevenuePerOrder + returnProcessingCost - cogs * (returnCogsRecoveryPct / 100));
+
+  const landedProductCost = cogs + shippingCost + packagingCost + fulfillmentPickPack;
+  const feeCostPerOrder = paymentFeePerOrder + platformFeePerOrder;
+  const variableCostBeforeAds = landedProductCost + feeCostPerOrder + expectedReturnLossPerOrder;
+
+  const grossProfitBeforeAds = netRevenuePerOrder - variableCostBeforeAds;
+  const grossMarginBeforeAdsPct = netRevenuePerOrder > 0
+    ? (grossProfitBeforeAds / netRevenuePerOrder) * 100
+    : 0;
+
+  const contributionMargin = grossProfitBeforeAds - adSpendOrCpa;
+  const contributionMarginPct = netRevenuePerOrder > 0
+    ? (contributionMargin / netRevenuePerOrder) * 100
+    : 0;
+
+  const maxAllowableCpa = Math.max(0, grossProfitBeforeAds);
+  const breakEvenRoas = grossProfitBeforeAds > 0 && effectiveSellingPrice > 0
+    ? effectiveSellingPrice / grossProfitBeforeAds
+    : null;
+  const actualRoas = adSpendOrCpa > 0 && effectiveSellingPrice > 0
+    ? effectiveSellingPrice / adSpendOrCpa
+    : null;
+
+  const monthlyRevenue = netRevenuePerOrder * monthlyOrders;
+  const monthlyGrossProfitBeforeAds = grossProfitBeforeAds * monthlyOrders;
+  const monthlyAdSpend = adSpendOrCpa * monthlyOrders;
+  const monthlyContributionProfit = contributionMargin * monthlyOrders;
+  const monthlyNetProfit = monthlyContributionProfit - fixedMonthlyOverhead;
+  const netMarginPct = monthlyRevenue > 0 ? (monthlyNetProfit / monthlyRevenue) * 100 : 0;
+
+  const breakEvenMonthlyOrders = contributionMargin > 0
+    ? Math.ceil(fixedMonthlyOverhead / contributionMargin)
+    : null;
+
+  // 12-month profit projection
+  const annualProjection = [];
+  let cumulativeNetProfit = 0;
+  for (let m = 1; m <= 12; m++) {
+    const orders = Math.round(monthlyOrders * Math.pow(1 + monthlyGrowthPct / 100, m - 1));
+    const revenue = netRevenuePerOrder * orders;
+    const contrib = contributionMargin * orders;
+    const net = contrib - fixedMonthlyOverhead;
+    cumulativeNetProfit += net;
+    annualProjection.push({
+      month: m,
+      orders,
+      revenue: round2(revenue),
+      contributionProfit: round2(contrib),
+      netProfit: round2(net),
+      cumulativeNetProfit: round2(cumulativeNetProfit),
+    });
+  }
+
+  // 5x5 Sensitivity Matrix: CPA deltas vs Discount % deltas
+  const cpaMultipliers = [0.7, 0.85, 1.0, 1.15, 1.3];
+  const discountOffsets = [-10, -5, 0, 5, 10];
+  const sensitivityMatrix = {
+    cpaValues: cpaMultipliers.map((mult) => round2(adSpendOrCpa * mult)),
+    discountValues: discountOffsets.map((off) => round2(clamp(discountPct + off, 0, 90))),
+    rows: [],
+  };
+
+  for (const dVal of sensitivityMatrix.discountValues) {
+    const cells = [];
+    for (const cVal of sensitivityMatrix.cpaValues) {
+      const effPrice = retailPrice * (1 - dVal / 100);
+      const netRev = taxIncludedInPrice && taxRate > 0 ? effPrice / (1 + taxRate) : effPrice;
+      const gCharged = taxIncludedInPrice ? effPrice : effPrice * (1 + taxRate);
+      const pFee = gCharged > 0 ? gCharged * (paymentFeePct / 100) + paymentFeeFixed : 0;
+      const platFee = effPrice * (platformFeePct / 100);
+      const retLoss = returnRate * (netRev + returnProcessingCost - cogs * (returnCogsRecoveryPct / 100));
+      const cm = netRev - (landedProductCost + pFee + platFee + retLoss) - cVal;
+      const cmPct = netRev > 0 ? (cm / netRev) * 100 : 0;
+      cells.push({
+        discountPct: dVal,
+        cpa: cVal,
+        contributionMargin: round2(cm),
+        contributionMarginPct: round2(cmPct),
+      });
+    }
+    sensitivityMatrix.rows.push({ discountPct: dVal, cells });
+  }
+
+  // Health classification & actionable alerts
+  let healthStatus = "HEALTHY";
+  if (contributionMargin <= 0 || netRevenuePerOrder <= 0) {
+    healthStatus = "BLEEDING";
+  } else if (contributionMarginPct < 15 || (breakEvenRoas !== null && breakEvenRoas > 2.5)) {
+    healthStatus = "FRAGILE";
+  }
+
+  const alerts = [];
+  if (netRevenuePerOrder <= 0) {
+    alerts.push("Effective selling price is $0. Check retail price or discount %.");
+  }
+  if (grossProfitBeforeAds <= 0) {
+    alerts.push("Negative gross margin before ads — every order loses money even at $0 CPA.");
+  } else if (contributionMargin <= 0) {
+    alerts.push(
+      `CPA ($${round2(adSpendOrCpa)}) exceeds Max Allowable CPA ($${round2(maxAllowableCpa)}). Pause or cap paid acquisition.`
+    );
+  }
+  if (breakEvenRoas !== null && breakEvenRoas > 2.5) {
+    alerts.push(
+      `High Break-Even ROAS (${round2(breakEvenRoas)}x). Raise AOV via bundles or reduce landed cost.`
+    );
+  }
+  if (returnRatePct >= 12) {
+    alerts.push(
+      `Elevated return rate (${round2(returnRatePct)}%) costs $${round2(expectedReturnLossPerOrder)}/order. Add sizing/fit guides.`
+    );
+  }
+  if (discountPct >= 25) {
+    alerts.push(
+      `Heavy discounting (${round2(discountPct)}%) erodes net margin. Test gift-with-purchase or tiered bundles instead.`
+    );
+  }
+  if (monthlyNetProfit < 0 && contributionMargin > 0) {
+    alerts.push(
+      `Positive unit margin, but fixed overhead ($${round2(fixedMonthlyOverhead)}/mo) needs ${breakEvenMonthlyOrders} orders/mo to break even.`
+    );
+  }
+
+  return {
+    inputs: {
+      retailPrice,
+      discountPct,
+      taxPct,
+      taxIncludedInPrice,
+      cogs,
+      shippingCost,
+      packagingCost,
+      fulfillmentPickPack,
+      paymentFeePct,
+      paymentFeeFixed,
+      platformFeePct,
+      returnRatePct,
+      returnProcessingCost,
+      returnCogsRecoveryPct,
+      adSpendOrCpa,
+      monthlyOrders,
+      fixedMonthlyOverhead,
+      monthlyGrowthPct,
+    },
+    effectiveSellingPrice: round2(effectiveSellingPrice),
+    netRevenuePerOrder: round2(netRevenuePerOrder),
+    taxPerOrder: round2(taxPerOrder),
+    landedProductCost: round2(landedProductCost),
+    paymentFeePerOrder: round2(paymentFeePerOrder),
+    platformFeePerOrder: round2(platformFeePerOrder),
+    expectedReturnLossPerOrder: round2(expectedReturnLossPerOrder),
+    unrecoveredCogsOnReturn: round2(unrecoveredCogsOnReturn),
+    variableCostBeforeAds: round2(variableCostBeforeAds),
+    grossProfitBeforeAds: round2(grossProfitBeforeAds),
+    grossMarginBeforeAdsPct: round2(grossMarginBeforeAdsPct),
+    contributionMargin: round2(contributionMargin),
+    contributionMarginPct: round2(contributionMarginPct),
+    maxAllowableCpa: round2(maxAllowableCpa),
+    breakEvenRoas: breakEvenRoas === null ? null : round2(breakEvenRoas),
+    actualRoas: actualRoas === null ? null : round2(actualRoas),
+    monthlyRevenue: round2(monthlyRevenue),
+    monthlyGrossProfitBeforeAds: round2(monthlyGrossProfitBeforeAds),
+    monthlyAdSpend: round2(monthlyAdSpend),
+    monthlyContributionProfit: round2(monthlyContributionProfit),
+    monthlyNetProfit: round2(monthlyNetProfit),
+    netMarginPct: round2(netMarginPct),
+    breakEvenMonthlyOrders,
+    annualProjection,
+    sensitivityMatrix,
+    healthStatus,
+    alerts,
+  };
+}
+
+function simulateCompetitorPricing(raw = {}) {
+  const ourPrice = Math.max(0, num(raw.ourPrice, 68));
+  const ourShipping = Math.max(0, num(raw.ourShipping, 0));
+  const ourUnitCost = Math.max(0, num(raw.ourUnitCost, 27.5));
+  const ourTotalPrice = ourPrice + ourShipping;
+
+  const rawCompetitors = Array.isArray(raw.competitors) ? raw.competitors.slice(0, 5) : [];
+  const validCompetitors = rawCompetitors
+    .map((c, idx) => {
+      const price = Math.max(0, num(c?.price, 0));
+      const shipping = Math.max(0, num(c?.shipping, 0));
+      const effectivePrice = price + shipping;
+      return {
+        name: String(c?.name || `Competitor ${idx + 1}`).trim(),
+        price: round2(price),
+        shipping: round2(shipping),
+        effectivePrice: round2(effectivePrice),
+        rating: clamp(num(c?.rating, 4.5), 0, 5),
+        freeShippingThreshold: Math.max(0, num(c?.freeShippingThreshold, 0)),
+      };
+    })
+    .filter((c) => c.effectivePrice > 0);
+
+  let avgPrice = ourTotalPrice;
+  let minPrice = ourTotalPrice;
+  let maxPrice = ourTotalPrice;
+  let medianPrice = ourTotalPrice;
+
+  if (validCompetitors.length > 0) {
+    const sorted = validCompetitors.map((c) => c.effectivePrice).sort((a, b) => a - b);
+    avgPrice = sorted.reduce((acc, v) => acc + v, 0) / sorted.length;
+    minPrice = sorted[0];
+    maxPrice = sorted[sorted.length - 1];
+    const mid = Math.floor(sorted.length / 2);
+    medianPrice = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  }
+
+  const priceIndex = avgPrice > 0 ? (ourTotalPrice / avgPrice) * 100 : 100;
+  let positionLabel = "Competitive";
+  if (priceIndex < 88) positionLabel = "Value Leader";
+  else if (priceIndex <= 108) positionLabel = "Competitive";
+  else if (priceIndex <= 125) positionLabel = "Premium";
+  else positionLabel = "Ultra-Premium";
+
+  const comparisons = validCompetitors.map((c) => {
+    const deltaUsd = ourTotalPrice - c.effectivePrice;
+    const deltaPct = c.effectivePrice > 0 ? (deltaUsd / c.effectivePrice) * 100 : 0;
+    return {
+      ...c,
+      deltaUsd: round2(deltaUsd),
+      deltaPct: round2(deltaPct),
+    };
+  });
+
+  // Psychological pricing recommendations
+  const baseAnchor = avgPrice > 0 ? avgPrice : ourPrice;
+  const charmCandidate = Math.max(1, Math.floor(baseAnchor) - 0.01);
+  const valueCandidate = Math.max(1, Math.floor(baseAnchor * 0.94) - 0.03);
+  const prestigeCandidate = Math.max(5, Math.ceil((baseAnchor * 1.12) / 5) * 5);
+
+  function priceOption(label, price, rationale) {
+    const profit = price - ourUnitCost;
+    const marginPct = price > 0 ? (profit / price) * 100 : 0;
+    const beRoas = profit > 0 ? price / profit : null;
+    return {
+      label,
+      price: round2(price),
+      grossProfit: round2(profit),
+      grossMarginPct: round2(marginPct),
+      breakEvenRoas: beRoas === null ? null : round2(beRoas),
+      rationale,
+    };
+  }
+
+  const psychologicalPrices = [
+    priceOption(
+      "Undercut Value (.97)",
+      valueCandidate,
+      "Captures price-sensitive shoppers just below market average."
+    ),
+    priceOption(
+      "Charm Parity (.99)",
+      charmCandidate,
+      "Matches market anchor while preserving left-digit bias."
+    ),
+    priceOption(
+      "Prestige Round ($5 step)",
+      prestigeCandidate,
+      "Signals superior quality; pairs well with free shipping & guarantee."
+    ),
+  ];
+
+  // Bundle AOV & Margin Simulator
+  const bundleItems = Array.isArray(raw.bundleItems) && raw.bundleItems.length > 0
+    ? raw.bundleItems.map((item, idx) => ({
+        name: String(item?.name || `Item ${idx + 1}`).trim(),
+        price: Math.max(0, num(item?.price, 0)),
+        unitCost: Math.max(0, num(item?.unitCost, 0)),
+      }))
+    : [
+        { name: "Hero Product", price: ourPrice, unitCost: ourUnitCost },
+        { name: "Accessory Add-on", price: round2(ourPrice * 0.4), unitCost: round2(ourUnitCost * 0.35) },
+      ];
+
+  const bundleDiscountPct = clamp(num(raw.bundleDiscountPct, 15), 0, 80);
+  const combinedRetail = bundleItems.reduce((s, i) => s + i.price, 0);
+  const combinedCost = bundleItems.reduce((s, i) => s + i.unitCost, 0);
+  const bundlePrice = combinedRetail * (1 - bundleDiscountPct / 100);
+  const bundleProfit = bundlePrice - combinedCost;
+  const bundleMarginPct = bundlePrice > 0 ? (bundleProfit / bundlePrice) * 100 : 0;
+  const singleProfit = ourPrice - ourUnitCost;
+  const aovLiftUsd = bundlePrice - ourPrice;
+  const aovLiftPct = ourPrice > 0 ? (aovLiftUsd / ourPrice) * 100 : 0;
+  const profitLiftUsd = bundleProfit - singleProfit;
+  const singleBeRoas = singleProfit > 0 ? ourPrice / singleProfit : null;
+  const bundleBeRoas = bundleProfit > 0 ? bundlePrice / bundleProfit : null;
+
+  // Tiered quantity discounts
+  const rawTiers = Array.isArray(raw.tiers) && raw.tiers.length > 0
+    ? raw.tiers
+    : [
+        { label: "Buy 1 (Base)", minQty: 1, discountPct: 0 },
+        { label: "Buy 2 (Save 10%)", minQty: 2, discountPct: 10 },
+        { label: "Buy 3 (Save 18%)", minQty: 3, discountPct: 18 },
+        { label: "Buy 4+ (Save 25%)", minQty: 4, discountPct: 25 },
+      ];
+
+  const sharedShippingSavings = Math.max(0, num(raw.sharedShippingSavingsPerExtraUnit, 3.5));
+
+  const tieredDiscounts = rawTiers.map((t) => {
+    const qty = Math.max(1, Math.round(num(t.minQty, 1)));
+    const disc = clamp(num(t.discountPct, 0), 0, 80);
+    const unitPrice = ourPrice * (1 - disc / 100);
+    const orderTotal = unitPrice * qty;
+    const shippingSaved = (qty - 1) * sharedShippingSavings;
+    const totalCost = Math.max(0, ourUnitCost * qty - shippingSaved);
+    const grossProfit = orderTotal - totalCost;
+    const grossMarginPct = orderTotal > 0 ? (grossProfit / orderTotal) * 100 : 0;
+    const warning = grossMarginPct < 25
+      ? grossMarginPct <= 0
+        ? "LOSS: Negative margin tier"
+        : "LOW: Below 25% gross margin floor"
+      : null;
+    return {
+      label: String(t.label || `Buy ${qty}`),
+      minQty: qty,
+      discountPct: round2(disc),
+      unitPrice: round2(unitPrice),
+      orderTotal: round2(orderTotal),
+      totalCost: round2(totalCost),
+      grossProfit: round2(grossProfit),
+      grossMarginPct: round2(grossMarginPct),
+      warning,
+    };
+  });
+
+  return {
+    ourPrice: round2(ourPrice),
+    ourShipping: round2(ourShipping),
+    ourTotalPrice: round2(ourTotalPrice),
+    competitorStats: {
+      count: validCompetitors.length,
+      minPrice: round2(minPrice),
+      maxPrice: round2(maxPrice),
+      avgPrice: round2(avgPrice),
+      medianPrice: round2(medianPrice),
+      priceIndex: round2(priceIndex),
+      positionLabel,
+    },
+    comparisons,
+    psychologicalPrices,
+    bundleSimulation: {
+      items: bundleItems,
+      bundleDiscountPct: round2(bundleDiscountPct),
+      combinedRetail: round2(combinedRetail),
+      bundlePrice: round2(bundlePrice),
+      combinedCost: round2(combinedCost),
+      bundleProfit: round2(bundleProfit),
+      bundleMarginPct: round2(bundleMarginPct),
+      aovLiftUsd: round2(aovLiftUsd),
+      aovLiftPct: round2(aovLiftPct),
+      profitLiftUsd: round2(profitLiftUsd),
+      singleBeRoas: singleBeRoas === null ? null : round2(singleBeRoas),
+      bundleBeRoas: bundleBeRoas === null ? null : round2(bundleBeRoas),
+    },
+    tieredDiscounts,
+  };
+}
+
+const CRO_CATEGORIES = [
+  { id: "product", name: "Product Page & Offer Clarity", weight: 25 },
+  { id: "checkout", name: "Cart & Checkout Friction", weight: 25 },
+  { id: "mobile", name: "Mobile UX & Speed", weight: 20 },
+  { id: "trust", name: "Trust, Social Proof & Risk Reversal", weight: 15 },
+  { id: "aov", name: "Post-Purchase & AOV Expansion", weight: 15 },
+];
+
+const CRO_CHECKLIST = [
+  // Product Page & Offer Clarity (10 items)
+  { id: "p01", category: "product", title: "Benefit-led headline visible above the fold", impact: 5, effort: 1, liftBps: 180, howToFix: "Replace generic SKU name with a 6-10 word outcome statement above the price." },
+  { id: "p02", category: "product", title: "High-contrast primary Add-to-Cart CTA above the fold", impact: 5, effort: 1, liftBps: 210, howToFix: "Use a single accent color reserved for CTAs; ensure button is full-width on mobile." },
+  { id: "p03", category: "product", title: "5+ crisp product images including in-use lifestyle & scale shot", impact: 4, effort: 2, liftBps: 160, howToFix: "Add a hand/body scale photo and a 1-second benefit callout overlay on image #2." },
+  { id: "p04", category: "product", title: "15-30s silent autoplay product demo video or GIF", impact: 4, effort: 3, liftBps: 150, howToFix: "Show unboxing + primary use case within the first 3 seconds without requiring sound." },
+  { id: "p05", category: "product", title: "3-5 scannable benefit bullets near price (not wall of text)", impact: 4, effort: 1, liftBps: 140, howToFix: "Convert paragraphs into icon-led bullets answering 'what changes for me today?'." },
+  { id: "p06", category: "product", title: "Clear size/fit/compatibility guide or selector quiz", impact: 4, effort: 2, liftBps: 170, howToFix: "Place a 1-click modal chart directly next to the variant selector to cut returns." },
+  { id: "p07", category: "product", title: "Shipping cost & delivery date estimate shown on PDP", impact: 5, effort: 2, liftBps: 190, howToFix: "Display 'Order within X hrs — Arrives by [Date]' directly beneath Add-to-Cart." },
+  { id: "p08", category: "product", title: "Transparent compare-at / bundle savings math", impact: 4, effort: 1, liftBps: 130, howToFix: "Show exact dollar and % saved (e.g., 'Save $18 — 20% off') rather than vague badges." },
+  { id: "p09", category: "product", title: "Objection-busting FAQ accordion directly on PDP", impact: 3, effort: 1, liftBps: 110, howToFix: "Answer top 5 support ticket questions (materials, care, returns, shipping, warranty)." },
+  { id: "p10", category: "product", title: "Out-of-stock variants trigger back-in-stock email/SMS capture", impact: 3, effort: 2, liftBps: 90, howToFix: "Replace disabled 'Sold Out' buttons with a 1-field notify-me form." },
+
+  // Cart & Checkout Friction (8 items)
+  { id: "c01", category: "checkout", title: "Slide-out cart drawer with free-shipping progress bar", impact: 5, effort: 2, liftBps: 220, howToFix: "Set free-shipping threshold ~15-20% above current AOV with live '$X away' meter." },
+  { id: "c02", category: "checkout", title: "Express checkout enabled (Shop Pay / Apple Pay / Google Pay)", impact: 5, effort: 1, liftBps: 240, howToFix: "Enable accelerated wallets in Shopify Payments and verify button visibility on mobile." },
+  { id: "c03", category: "checkout", title: "Guest checkout default (no forced account creation)", impact: 5, effort: 1, liftBps: 200, howToFix: "Set customer accounts to optional; offer account creation on the thank-you page." },
+  { id: "c04", category: "checkout", title: "Zero surprise fees at final checkout step", impact: 5, effort: 2, liftBps: 190, howToFix: "Show shipping rates and estimated taxes in cart drawer before checkout click." },
+  { id: "c05", category: "checkout", title: "Coupon field collapsed or auto-applied via URL", impact: 4, effort: 1, liftBps: 140, howToFix: "Auto-apply promo codes from ads/emails so shoppers don't leave to hunt for coupons." },
+  { id: "c06", category: "checkout", title: "Address autocomplete & numeric keypad for phone/card fields", impact: 3, effort: 1, liftBps: 100, howToFix: "Verify Shopify address autocomplete is active and test field input modes on iOS/Android." },
+  { id: "c07", category: "checkout", title: "3-email + SMS abandoned cart recovery sequence live", impact: 5, effort: 2, liftBps: 230, howToFix: "Send reminders at 1 hr (helpful), 18 hr (social proof), and 48 hr (expiring incentive)." },
+  { id: "c08", category: "checkout", title: "Checkout header stripped of distracting nav links", impact: 3, effort: 1, liftBps: 90, howToFix: "Keep only brand logo, lock icon, and support link during checkout." },
+
+  // Mobile UX & Speed (8 items)
+  { id: "m01", category: "mobile", title: "Mobile LCP under 2.5 seconds on 4G connection", impact: 5, effort: 3, liftBps: 210, howToFix: "Compress hero images to WebP <150KB, preload LCP image, defer non-critical scripts." },
+  { id: "m02", category: "mobile", title: "Sticky mobile Add-to-Cart bar appears after scroll", impact: 5, effort: 2, liftBps: 180, howToFix: "Pin variant + price + ATC button to bottom 64px once primary CTA scrolls out of view." },
+  { id: "m03", category: "mobile", title: "Thumb-friendly tap targets (>= 44x44px) with clean spacing", impact: 4, effort: 2, liftBps: 120, howToFix: "Audit variant pills, quantity steppers, and close buttons on a 375px viewport." },
+  { id: "m04", category: "mobile", title: "No overlapping popups, chat widgets, or cookie banners", impact: 4, effort: 1, liftBps: 150, howToFix: "Delay email popup by 12s or exit-intent and hide chat bubble inside cart/checkout." },
+  { id: "m05", category: "mobile", title: "Swipeable product gallery with visible dot/thumbnail indicators", impact: 4, effort: 2, liftBps: 130, howToFix: "Enable native touch swipe and show '1/6' counter so users know more photos exist." },
+  { id: "m06", category: "mobile", title: "Readable 16px+ body font and >= 4.5:1 color contrast", impact: 3, effort: 1, liftBps: 90, howToFix: "Increase body text to 16px and darken muted gray copy on light/dark backgrounds." },
+  { id: "m07", category: "mobile", title: "Predictive search bar with product thumbnails & instant results", impact: 3, effort: 2, liftBps: 110, howToFix: "Enable Shopify Search & Discovery predictive results with price and thumbnail." },
+  { id: "m08", category: "mobile", title: "Audit & remove unused Shopify apps injecting render-blocking JS", impact: 4, effort: 2, liftBps: 140, howToFix: "Check theme.liquid for leftover script tags from uninstalled apps and strip them." },
+
+  // Trust, Social Proof & Risk Reversal (8 items)
+  { id: "t01", category: "trust", title: "Star rating + review count clickable directly below product title", impact: 5, effort: 1, liftBps: 170, howToFix: "Anchor-link the top star badge to the verified reviews section with photo filter." },
+  { id: "t02", category: "trust", title: "Photo/video UGC reviews from verified buyers", impact: 5, effort: 2, liftBps: 180, howToFix: "Automate post-delivery review request at day 10-14 offering 10% off next order for photos." },
+  { id: "t03", category: "trust", title: "Plain-English 30-day money-back guarantee near CTA", impact: 5, effort: 1, liftBps: 160, howToFix: "Write 'Try it risk-free for 30 days. Free returns.' instead of legal fine print." },
+  { id: "t04", category: "trust", title: "Payment method icons + SSL badge in cart & footer", impact: 3, effort: 1, liftBps: 80, howToFix: "Show Visa, Mastercard, Amex, Apple Pay, Shop Pay icons cleanly under ATC." },
+  { id: "t05", category: "trust", title: "Real customer support email, hours, and response SLA visible", impact: 3, effort: 1, liftBps: 90, howToFix: "State 'Real humans reply within 4 business hours' in footer and checkout." },
+  { id: "t06", category: "trust", title: "Press logos, clinical/lab proof, or 'X,000+ Happy Customers' bar", impact: 4, effort: 2, liftBps: 120, howToFix: "Place a compact authority strip directly below the hero section." },
+  { id: "t07", category: "trust", title: "Comparison table vs generic alternatives (Us vs Them)", impact: 4, effort: 2, liftBps: 140, howToFix: "Add a 5-row checkmark table highlighting your 3 strongest differentiators." },
+  { id: "t08", category: "trust", title: "Clear returns & exchange portal link (self-serve)", impact: 3, effort: 2, liftBps: 85, howToFix: "Link a 3-step return policy summary so hesitant buyers see zero hassle." },
+
+  // Post-Purchase & AOV Expansion (6 items)
+  { id: "a01", category: "aov", title: "Tiered quantity breaks ('Buy 2 Save 10%, Buy 3 Save 18%') on PDP", impact: 5, effort: 2, liftBps: 210, howToFix: "Pre-select the 'Most Popular (2-Pack)' tier when margin stays above 30%." },
+  { id: "a02", category: "aov", title: "1-click complementary upsell inside the cart drawer", impact: 5, effort: 2, liftBps: 190, howToFix: "Offer a <$20 high-margin accessory with a single '+ Add' button and no page reload." },
+  { id: "a03", category: "aov", title: "True 1-click post-purchase upsell (after payment, before thank-you)", impact: 5, effort: 2, liftBps: 200, howToFix: "Offer a 25%-off refill or matching add-on that charges the card on file in 1 tap." },
+  { id: "a04", category: "aov", title: "Curated starter bundle saving 12-18% vs individual SKUs", impact: 4, effort: 2, liftBps: 170, howToFix: "Pair your top hero SKU with your highest-margin consumable or case." },
+  { id: "a05", category: "aov", title: "Subscribe & Save option (10-15% off) for replenishable SKUs", impact: 4, effort: 3, liftBps: 160, howToFix: "Default to 'One-time' or clearly state 'Cancel in 1 click anytime' to build LTV." },
+  { id: "a06", category: "aov", title: "Post-purchase thank-you survey ('How did you hear about us?')", impact: 3, effort: 1, liftBps: 75, howToFix: "Capture zero-party attribution data to cut wasted ad spend on underperforming channels." },
+];
+
+function scoreCroAudit(checkedIds = [], monthlyRevenue = 40000, currentCvrPct = 2.1) {
+  const checkedSet = new Set(Array.isArray(checkedIds) ? checkedIds : []);
+  const rev = Math.max(0, num(monthlyRevenue, 40000));
+  const cvr = clamp(num(currentCvrPct, 2.1), 0.1, 30);
+
+  const categoryBreakdown = CRO_CATEGORIES.map((cat) => {
+    const items = CRO_CHECKLIST.filter((i) => i.category === cat.id);
+    const maxImpact = items.reduce((s, i) => s + i.impact, 0);
+    const earnedImpact = items.reduce((s, i) => s + (checkedSet.has(i.id) ? i.impact : 0), 0);
+    const completedCount = items.filter((i) => checkedSet.has(i.id)).length;
+    const score = maxImpact > 0 ? (earnedImpact / maxImpact) * 100 : 0;
+    return {
+      id: cat.id,
+      name: cat.name,
+      weight: cat.weight,
+      totalItems: items.length,
+      completedItems: completedCount,
+      score: round2(score),
+    };
+  });
+
+  const weightedScore = categoryBreakdown.reduce(
+    (sum, cat) => sum + (cat.score * cat.weight) / 100,
+    0
+  );
+  const overallScore = round2(weightedScore);
+
+  let grade = "F";
+  if (overallScore >= 92) grade = "A+";
+  else if (overallScore >= 85) grade = "A";
+  else if (overallScore >= 75) grade = "B";
+  else if (overallScore >= 60) grade = "C";
+  else if (overallScore >= 45) grade = "D";
+
+  const unchecked = CRO_CHECKLIST.filter((i) => !checkedSet.has(i.id));
+  const rawLiftBps = unchecked.reduce((s, i) => s + i.liftBps, 0);
+  // Diminishing-returns cap so estimated lift stays commercially realistic (max ~45% relative lift)
+  const effectiveLiftPct = rawLiftBps > 0
+    ? Math.min(45, (1 - Math.exp(-rawLiftBps / 5500)) * 45)
+    : 0;
+
+  const estimatedMonthlyLiftUsd = rev * (effectiveLiftPct / 100);
+  const estimatedAnnualLiftUsd = estimatedMonthlyLiftUsd * 12;
+  const projectedCvrPct = cvr * (1 + effectiveLiftPct / 100);
+
+  const topQuickWins = [...unchecked]
+    .map((item) => ({
+      ...item,
+      priorityScore: round2((item.impact * 20) / item.effort + item.liftBps / 25),
+      estMonthlyImpactUsd: rawLiftBps > 0
+        ? round2(estimatedMonthlyLiftUsd * (item.liftBps / rawLiftBps))
+        : 0,
+    }))
+    .sort((a, b) => b.priorityScore - a.priorityScore || b.liftBps - a.liftBps)
+    .slice(0, 5);
+
+  return {
+    overallScore,
+    grade,
+    completedCount: CRO_CHECKLIST.length - unchecked.length,
+    totalCount: CRO_CHECKLIST.length,
+    monthlyRevenue: round2(rev),
+    currentCvrPct: round2(cvr),
+    projectedCvrPct: round2(projectedCvrPct),
+    effectiveLiftPct: round2(effectiveLiftPct),
+    estimatedMonthlyLiftUsd: round2(estimatedMonthlyLiftUsd),
+    estimatedAnnualLiftUsd: round2(estimatedAnnualLiftUsd),
+    categoryBreakdown,
+    topQuickWins,
+  };
+}
+
+function csvEscape(val) {
+  const s = String(val ?? "");
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function exportCroCsv(auditResult) {
+  const header = [
+    "Rank",
+    "ID",
+    "Category",
+    "Action Item",
+    "Impact (1-5)",
+    "Effort (1-5)",
+    "Priority Score",
+    "Est. Monthly Lift ($)",
+    "How To Fix",
+  ];
+  const lines = [header.join(",")];
+  (auditResult?.topQuickWins || []).forEach((w, idx) => {
+    lines.push(
+      [
+        idx + 1,
+        w.id,
+        w.category,
+        w.title,
+        w.impact,
+        w.effort,
+        w.priorityScore,
+        w.estMonthlyImpactUsd,
+        w.howToFix,
+      ]
+        .map(csvEscape)
+        .join(",")
+    );
+  });
+  return lines.join("\n") + "\n";
+}
+
+function exportCroJson(auditResult) {
+  return JSON.stringify(
+    {
+      engineVersion: ENGINE_VERSION,
+      generatedAt: new Date().toISOString(),
+      ...auditResult,
+    },
+    null,
+    2
+  );
+}
+
+/* ===== Funnel preview glue ===== */
+
+function $(id){return document.getElementById(id);}
+function gv(id){var el=$(id); if(!el) return 0; if(el.type==="checkbox") return el.checked; if(el.tagName==="SELECT") return el.value; var n=Number(el.value); return Number.isFinite(n)?n:0;}
+function money(n,d){d=(d===undefined)?2:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; var x=Number(n); return (x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(n,d){d=(d===undefined)?1:d; if(n===null||n===undefined||!Number.isFinite(Number(n))) return "—"; return Number(n).toFixed(d)+"%";}
+function set(id,text){var el=$(id); if(!el) return; el.textContent=text;}
+function sign(id,n){var el=$(id); if(!el) return; el.classList.remove("pos","neg"); if(Number(n)>0) el.classList.add("pos"); else if(Number(n)<0) el.classList.add("neg");}
+function bindInputs(fn){var els=document.querySelectorAll("[data-calc] input, [data-calc] select"); for(var i=0;i<els.length;i++){els[i].addEventListener("input",fn); els[i].addEventListener("change",fn);} fn();}
+
+
+function computeFunnel(i){
+  var r = calculateUnitEconomics({
+    retailPrice:i.retailPrice, discountPct:i.discountPct, cogs:i.cogs,
+    shippingCost:i.shippingCost, packagingCost:i.packFulfill, fulfillmentPickPack:0,
+    paymentFeePct:i.paymentFeePct, paymentFeeFixed:i.paymentFeeFixed, taxPct:i.taxPct,
+    returnRatePct:i.returnRatePct, adSpendOrCpa:i.adSpendOrCpa,
+    monthlyOrders:i.monthlyOrders, fixedMonthlyOverhead:i.fixedMonthlyOverhead
+  });
+  return r;
+}
+function readInputs(){return {retailPrice:gv("retailPrice"),discountPct:gv("discountPct"),cogs:gv("cogs"),shippingCost:gv("shippingCost"),packFulfill:gv("packFulfill"),adSpendOrCpa:gv("adSpendOrCpa"),paymentFeePct:gv("paymentFeePct"),paymentFeeFixed:gv("paymentFeeFixed"),taxPct:gv("taxPct"),returnRatePct:gv("returnRatePct"),monthlyOrders:gv("monthlyOrders"),fixedMonthlyOverhead:gv("fixedMonthlyOverhead")};}
+function render(){
+  var r=computeFunnel(readInputs());
+  set("o_netMargin",pct(r.netMarginPct)); sign("o_netMargin",r.netMarginPct);
+  set("o_contrib",money(r.contributionMargin)); sign("o_contrib",r.contributionMargin);
+  set("o_beRoas",r.breakEvenRoas===null?"n/a":r.breakEvenRoas.toFixed(2)+"x");
+  set("o_monthlyNet",money(r.monthlyNetProfit,0)); sign("o_monthlyNet",r.monthlyNetProfit);
+  set("o_maxCpa",money(r.maxAllowableCpa));
+  set("o_netRev",money(r.netRevenuePerOrder));
+  set("o_gm",pct(r.grossMarginBeforeAdsPct));
+  set("o_roas",r.actualRoas===null?"n/a":r.actualRoas.toFixed(2)+"x");
+  set("o_beOrders",r.breakEvenMonthlyOrders===null?"Never at this margin":r.breakEvenMonthlyOrders.toLocaleString("en-US"));
+  var msg = r.healthStatus==="HEALTHY" ? "HEALTHY — this SKU covers ads and leaves room for profit." : r.healthStatus==="FRAGILE" ? "FRAGILE — thin margin or high break-even ROAS. Review price, bundles or landed cost." : "BLEEDING — this SKU loses money at the current CPA.";
+  if(r.alerts.length) msg += " " + r.alerts[0];
+  set("o_status",msg);
+}
+if(typeof document!=="undefined"){ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){bindInputs(render);}); else bindInputs(render); }
+
+</script>
+</body>
+</html>
