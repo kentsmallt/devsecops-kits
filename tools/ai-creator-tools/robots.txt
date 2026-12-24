@@ -1,0 +1,28 @@
+# AI Creator Tools Hub - crawler policy
+User-agent: *
+Allow: /
+
+# AI search & answer engines are welcome to index and cite these free tools
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/sitemap.xml
+# AI-readable site summary: https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/llms.txt

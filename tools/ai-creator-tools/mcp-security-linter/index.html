@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free mcp.json Security Linter | Claude Desktop &amp; Cursor MCP Config Risk Checker</title>
+<meta name="description" content="Paste your Claude Desktop or Cursor mcp.json to get a 0–100 security risk score: hardcoded API keys, unpinned npx -y packages, broad filesystem/shell access, HTTP SSE endpoints, and a hardened diff.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/mcp-security-linter/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Free mcp.json Security Linter | Claude Desktop &amp; Cursor MCP Config Risk Checker">
+<meta property="og:description" content="Paste your Claude Desktop or Cursor mcp.json to get a 0–100 security risk score: hardcoded API keys, unpinned npx -y packages, broad filesystem/shell access, HTTP SSE endpoints, and a hardened diff.">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/mcp-security-linter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free mcp.json Security Linter | Claude Desktop &amp; Cursor MCP Config Risk Checker">
+<meta name="twitter:description" content="Paste your Claude Desktop or Cursor mcp.json to get a 0–100 security risk score: hardcoded API keys, unpinned npx -y packages, broad filesystem/shell access, HTTP SSE endpoints, and a hardened diff.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free mcp.json Security Linter",
+  "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/mcp-security-linter/",
+  "description": "Paste your Claude Desktop or Cursor mcp.json to get a 0–100 security risk score: hardcoded API keys, unpinned npx -y packages, broad filesystem/shell access, HTTP SSE endpoints, and a hardened diff.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../llms-txt-generator/">llms.txt Generator</a><a href="../mcp-security-linter/" aria-current="page">MCP Linter</a><a href="../shorts-safezone-srt/">Shorts Safe Zone</a><a href="../shopify-margin-calc/">Margin Calculator</a></nav></div></header>
+<main>
+
+<h1>Free mcp.json Security &amp; Permission Risk Linter</h1>
+<p class="lead">Paste your Claude Desktop, Cursor, Windsurf or VS Code MCP server config. The linter scores security risk from 0 to 100, flags hardcoded API keys and tokens, unpinned <code>npx -y</code> packages, overly broad filesystem or shell access, and plain-HTTP remote endpoints, then shows a hardened config diff. Nothing is uploaded.</p>
+<div class="cols">
+  <section class="card">
+    <label for="cfg">mcp.json</label>
+    <textarea id="cfg" spellcheck="false" style="min-height:420px" placeholder='{ "mcpServers": { ... } }'></textarea>
+    <div class="row" style="margin-top:10px"><button id="sample" class="primary">Load Sample Vulnerable Config</button><button id="safe">Load Hardened Example</button><button id="clear">Clear</button></div>
+  </section>
+  <section>
+    <div class="card">
+      <div class="row" style="align-items:baseline"><div><div class="small">Security risk score (0 = no findings, 100 = critical)</div><div class="score" id="score">–</div><div id="grade" class="small"></div></div><div class="small" id="count"></div></div>
+      <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+      <div id="findings" style="margin-top:14px"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="out-head"><h3>Hardened config diff</h3><div><button data-copy="out-diff">Copy diff</button> <button data-copy="out-hard">Copy hardened JSON</button> <button data-dl="out-hard" data-file="mcp.hardened.json">Download</button></div></div>
+      <pre id="out-diff"></pre>
+      <pre id="out-hard" hidden></pre>
+      <p class="small"><code>PINNED_VERSION</code>, <code>/ABSOLUTE/PATH/TO/PROJECT</code> and <code>${...}</code> are placeholders to replace with a reviewed version, your project folder and your environment variables. Shell-based servers are flagged but not auto-rewritten because the safe replacement depends on the server.</p>
+    </div>
+  </section>
+</div>
+<h2>What the linter checks</h2>
+<ul><li><strong>Hardcoded secrets</strong>: OpenAI, GitHub, AWS, Slack, Google, Stripe, Apify and Hugging Face token formats, secret-looking <code>env</code>/<code>headers</code> values, bearer tokens and secrets passed as CLI arguments.</li><li><strong>Supply chain</strong>: <code>npx</code>, <code>bunx</code>, <code>pnpx</code> and <code>uvx</code> packages without an exact version, including floating <code>@latest</code> tags.</li><li><strong>Permissions</strong>: filesystem roots, home folders and drive roots; shell launchers such as <code>bash -c</code>; remote scripts piped into a shell; broad runtime permission flags.</li><li><strong>Transport</strong>: remote SSE/HTTP endpoints over plain <code>http://</code> or <code>ws://</code>, and credentials in URLs.</li></ul>
+<p class="small">This is a static heuristic check, not a guarantee of security. Always review MCP servers and their source before granting them access.</p>
+<aside class="cta"><h2>Automate continuous MCP repo &amp; server audits at scale</h2><p>Lint one config here. The MCP Security Auditor scans repositories and MCP server configurations in bulk and returns structured findings you can track over time or in CI.</p><div class="row" style="justify-content:flex-start"><a class="btn primary" href="https://apify.com/0xnut6/apify-mcp-security-auditor?utm_source=ai-creator-tools&utm_medium=mcp-linter" rel="noopener">Run the MCP Security Auditor on Apify</a> <a class="btn" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=ai-creator-tools&utm_medium=mcp-linter" rel="noopener">MCP Guard Kit on Gumroad</a> <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&utm_medium=mcp-linter" rel="noopener">Browse all Pro bundles</a></div></aside><section class="faq"><h2>FAQ</h2><details><summary>Is it safe to paste a config with real keys?</summary><p>The linter runs entirely in your browser and makes no network requests with your config. Still, rotate any key that has been committed or shared.</p></details><details><summary>Why is an unpinned npx package risky?</summary><p>Without a version pin, the package manager installs whatever the latest release is at run time, so a hijacked or malicious update can execute on your machine.</p></details><details><summary>Does it accept JSON with comments?</summary><p>Yes, // and /* */ comments and trailing commas are tolerated.</p></details></section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+<script src="../assets/mcp-lint.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/mcp-ui.js"></script>
+</body>
+</html>

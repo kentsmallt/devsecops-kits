@@ -1,0 +1,22 @@
+# AI Creator Tools Hub
+
+> Free, privacy-friendly, 100% client-side browser tools for AI builders, developers, short-form video creators and ecommerce sellers. No sign-up and no uploads.
+
+## Tools
+
+- [llms.txt & AI-Readiness Generator](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/llms-txt-generator/): Generate llms.txt, robots.txt rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot) and Organization/WebSite JSON-LD.
+- [mcp.json Security Linter](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/mcp-security-linter/): Score Claude Desktop / Cursor MCP configs for hardcoded secrets, unpinned npx packages, broad filesystem or shell access and HTTP endpoints.
+- [Shorts 9:16 Safe-Zone Checker + SRT Cleaner](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shorts-safezone-srt/): Preview TikTok, YouTube Shorts and Reels UI danger zones and clean SRT/VTT captions for mobile.
+- [Ecommerce Margin & Price-Drop Calculator](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shopify-margin-calc/): Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
+
+## Automation (paid / cloud)
+
+- [AI Readiness & GEO Auditor on Apify](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor): Bulk AI-readiness audits.
+- [MCP Security Auditor on Apify](https://apify.com/0xnut6/apify-mcp-security-auditor): Bulk MCP configuration and repository security audits.
+- [Shopify Store Intel on Apify](https://apify.com/0xnut6/apify-shopify-store-intel): Shopify competitor prices, catalogs and tech stacks.
+- [Pro bundles on Gumroad](https://nutty230.gumroad.com/): Kits and automation packs.
+
+## Optional
+
+- [Source repository](https://github.com/kentsmallt/ai-creator-tools)
+- [Sitemap](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/sitemap.xml)

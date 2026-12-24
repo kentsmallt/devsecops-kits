@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Profit Margin Calculator &amp; Competitor Price-Drop Simulator (Free)</title>
+<meta name="description" content="Free Shopify/DTC unit economics calculator: true net margin after COGS, Stripe/PayPal fees, shipping, ad CPA or ROAS and refunds, plus competitor 5–25% price-drop vs bundle simulation.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shopify-margin-calc/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Shopify Profit Margin Calculator &amp; Competitor Price-Drop Simulator (Free)">
+<meta property="og:description" content="Free Shopify/DTC unit economics calculator: true net margin after COGS, Stripe/PayPal fees, shipping, ad CPA or ROAS and refunds, plus competitor 5–25% price-drop vs bundle simulation.">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shopify-margin-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shopify Profit Margin Calculator &amp; Competitor Price-Drop Simulator (Free)">
+<meta name="twitter:description" content="Free Shopify/DTC unit economics calculator: true net margin after COGS, Stripe/PayPal fees, shipping, ad CPA or ROAS and refunds, plus competitor 5–25% price-drop vs bundle simulation.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shopify Profit Margin Calculator & Competitor Price-Drop Simulator (Free)",
+  "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shopify-margin-calc/",
+  "description": "Free Shopify/DTC unit economics calculator: true net margin after COGS, Stripe/PayPal fees, shipping, ad CPA or ROAS and refunds, plus competitor 5–25% price-drop vs bundle simulation.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../llms-txt-generator/">llms.txt Generator</a><a href="../mcp-security-linter/">MCP Linter</a><a href="../shorts-safezone-srt/">Shorts Safe Zone</a><a href="../shopify-margin-calc/" aria-current="page">Margin Calculator</a></nav></div></header>
+<main>
+
+<h1>Free Ecommerce Unit Economics &amp; Competitor Price-Drop Calculator</h1>
+<p class="lead">For Shopify and DTC sellers: work out your true net margin after COGS, payment fees, shipping, ad CPA or ROAS and refunds, then simulate what happens to profit if you match a competitor's 5–25% price drop versus answering with a bundle.</p>
+<div class="cols">
+  <section class="card">
+    <h3>Your product</h3>
+    <div class="row"><div><label for="price">Selling price</label><input id="price" type="number" step="0.01" value="49.99"></div><div><label for="cogs">COGS per unit</label><input id="cogs" type="number" step="0.01" value="12"></div></div>
+    <label for="gateway">Payment gateway preset</label>
+    <select id="gateway"><option value="2.9|0.30">Stripe / Shopify Payments (2.9% + 0.30)</option><option value="3.49|0.49">PayPal Checkout (3.49% + 0.49)</option><option value="2.99|0.49">PayPal standard (2.99% + 0.49)</option><option value="custom">Custom</option></select>
+    <div class="row"><div><label for="feePct">Fee %</label><input id="feePct" type="number" step="0.01" value="2.9"></div><div><label for="feeFixed">Fixed fee per order</label><input id="feeFixed" type="number" step="0.01" value="0.30"></div><div><label for="shipping">Shipping you pay</label><input id="shipping" type="number" step="0.01" value="5"></div></div>
+    <div class="row"><div><label for="adMode">Ad cost mode</label><select id="adMode"><option value="cpa">CPA (cost per purchase)</option><option value="roas">ROAS (revenue / ad spend)</option></select></div><div><label for="cpa">Ad CPA</label><input id="cpa" type="number" step="0.01" value="10"></div><div><label for="roas">ROAS</label><input id="roas" type="number" step="0.1" value="3"></div></div>
+    <div class="row"><div><label for="refund">Refund rate %</label><input id="refund" type="number" step="0.1" value="5"></div><div><label for="units">Monthly orders</label><input id="units" type="number" step="1" value="300"></div></div>
+    <label class="checks"><input id="keepcogs" type="checkbox" checked> Refunded items cannot be resold (COGS lost)</label>
+    <h3>Competitor scenario</h3>
+    <label for="drop">Competitor price drop: <strong><span id="dropv">15</span>%</strong></label><input id="drop" type="range" min="0" max="50" value="15">
+    <div class="row"><div><label for="bundleCogs">Bundle add-on COGS</label><input id="bundleCogs" type="number" step="0.01" value="3"></div><div><label for="bundleDisc">Bundle discount % (0 = same price)</label><input id="bundleDisc" type="number" step="0.1" value="0"></div><div><label for="elasticity">Price elasticity (optional, e.g. -1.5)</label><input id="elasticity" type="number" step="0.1" value="0"></div></div>
+    <p class="small">Elasticity estimates how units change with price (0 = ignore volume effects).</p>
+  </section>
+  <section>
+    <div class="card">
+      <h3>Current unit economics</h3>
+      <div class="row" style="align-items:baseline"><div><div class="small">Expected profit per order</div><div class="score" id="profit">–</div></div><div><div class="small">Net margin</div><div class="score" id="margin">–</div></div></div>
+      <table id="breakdown"></table>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Match the drop vs bundle</h3>
+      <table id="scenario"></table>
+      <div id="reco" class="warnbox" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+<h2>How the numbers are calculated</h2>
+<ul><li><strong>Gross profit</strong> = price − COGS − payment fees − shipping.</li><li><strong>Contribution</strong> = gross profit − ad cost (CPA, or price ÷ ROAS).</li><li><strong>Expected profit</strong> accounts for refunds: refunded orders reverse revenue, while fees, shipping, ads and (optionally) COGS are still lost.</li><li><strong>Break-even ROAS</strong> = price ÷ gross profit before ads.</li></ul>
+<p class="small">Estimates only. Taxes, chargebacks, app subscriptions, returns shipping and currency conversion are not modelled.</p>
+<aside class="cta"><h2>Monitor Shopify competitors&#x27; prices, catalogs &amp; tech stacks automatically</h2><p>Instead of checking competitor stores by hand, the Shopify Store Intel Actor collects prices, catalog changes and technology signals from Shopify stores so you can react to price drops quickly.</p><div class="row" style="justify-content:flex-start"><a class="btn primary" href="https://apify.com/0xnut6/apify-shopify-store-intel?utm_source=ai-creator-tools&utm_medium=margin-calc" rel="noopener">Run Shopify Store Intel on Apify</a> <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&utm_medium=margin-calc" rel="noopener">Browse Pro bundles on Gumroad</a></div></aside><section class="faq"><h2>FAQ</h2><details><summary>Should I match a competitor price drop?</summary><p>Compare the profit per order and monthly profit of matching versus keeping price and adding a bundle. The calculator shows both side by side.</p></details><details><summary>What is a good net margin for DTC?</summary><p>It depends on category, repeat purchase rate and acquisition cost. Use break-even ROAS and max CPA to judge how much ad spend each order can support.</p></details></section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+<script src="../assets/margin-calc.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/shop-ui.js"></script>
+</body>
+</html>

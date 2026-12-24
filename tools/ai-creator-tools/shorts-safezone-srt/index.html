@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok &amp; YouTube Shorts Safe Zone Checker (9:16) + Free SRT Caption Cleaner</title>
+<meta name="description" content="Free 9:16 safe-zone checker for TikTok, YouTube Shorts and Reels: upload a frame, overlay UI danger zones and position headlines safely. Plus an SRT/VTT caption cleaner for mobile.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shorts-safezone-srt/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="TikTok &amp; YouTube Shorts Safe Zone Checker (9:16) + Free SRT Caption Cleaner">
+<meta property="og:description" content="Free 9:16 safe-zone checker for TikTok, YouTube Shorts and Reels: upload a frame, overlay UI danger zones and position headlines safely. Plus an SRT/VTT caption cleaner for mobile.">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shorts-safezone-srt/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TikTok &amp; YouTube Shorts Safe Zone Checker (9:16) + Free SRT Caption Cleaner">
+<meta name="twitter:description" content="Free 9:16 safe-zone checker for TikTok, YouTube Shorts and Reels: upload a frame, overlay UI danger zones and position headlines safely. Plus an SRT/VTT caption cleaner for mobile.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TikTok & YouTube Shorts Safe Zone Checker (9:16) + Free SRT Caption Cleaner",
+  "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shorts-safezone-srt/",
+  "description": "Free 9:16 safe-zone checker for TikTok, YouTube Shorts and Reels: upload a frame, overlay UI danger zones and position headlines safely. Plus an SRT/VTT caption cleaner for mobile.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../llms-txt-generator/">llms.txt Generator</a><a href="../mcp-security-linter/">MCP Linter</a><a href="../shorts-safezone-srt/" aria-current="page">Shorts Safe Zone</a><a href="../shopify-margin-calc/">Margin Calculator</a></nav></div></header>
+<main>
+
+<h1>Free TikTok &amp; YouTube Shorts 9:16 Safe-Zone Checker + SRT Caption Cleaner</h1>
+<p class="lead">Drop your own frame or cover image, overlay the TikTok, YouTube Shorts and Instagram Reels UI danger zones (top header, right action rail, bottom caption bar), and move a test headline until it sits in the safe area. Then clean messy SRT/VTT captions for mobile reading. Images never leave your device.</p>
+<div class="cols">
+  <section class="card">
+    <div class="stage"><canvas id="preview" width="540" height="960" role="img" aria-label="9:16 safe-zone preview"></canvas></div>
+    <p class="small" style="text-align:center">Drag the headline on the preview, or use the sliders.</p>
+  </section>
+  <section class="card">
+    <label for="img">Upload a frame / cover image (stays on your device)</label><input id="img" type="file" accept="image/*">
+    <div class="checks" style="margin-top:12px"><strong>Overlays:</strong>
+      <label><input type="checkbox" class="plat" value="tiktok" checked> TikTok</label>
+      <label><input type="checkbox" class="plat" value="shorts" checked> YouTube Shorts</label>
+      <label><input type="checkbox" class="plat" value="reels"> Reels</label>
+    </div>
+    <label for="headline">Headline text</label><input id="headline" type="text" value="Your hook headline here">
+    <label for="hx">Horizontal position: <span id="hxv"></span></label><input id="hx" type="range" min="0" max="100" value="46">
+    <label for="hy">Vertical position: <span id="hyv"></span></label><input id="hy" type="range" min="0" max="100" value="72">
+    <label for="hs">Font size: <span id="hsv"></span></label><input id="hs" type="range" min="24" max="120" value="56">
+    <div class="row" style="margin-top:12px"><button id="snap" class="primary">Move headline to safe area</button><button id="dlpng">Download preview PNG</button></div>
+    <div id="zone-result" class="warnbox" aria-live="polite"></div>
+    <p class="small">Zones are approximations based on commonly published safe-zone guides and can shift with app updates, caption length and device aspect ratio. Always preview on a phone before publishing.</p>
+  </section>
+</div>
+
+<h2>SRT / VTT caption cleaner</h2>
+<div class="cols">
+  <section class="card">
+    <label for="srt">Paste SRT or VTT captions, or load a file</label>
+    <textarea id="srt" spellcheck="false" style="min-height:300px"></textarea>
+    <div class="row" style="margin-top:8px"><input id="srtfile" type="file" accept=".srt,.vtt,text/plain" aria-label="Load caption file"><button id="srtsample">Load messy sample</button></div>
+    <div class="row">
+      <div><label for="maxchars">Max characters per line</label><input id="maxchars" type="number" min="12" max="80" value="32"></div>
+      <div><label for="maxlines">Max lines per caption</label><input id="maxlines" type="number" min="1" max="4" value="2"></div>
+      <div><label for="mingap">Minimum gap (ms)</label><input id="mingap" type="number" min="0" max="1000" value="40"></div>
+    </div>
+    <label class="checks"><input id="striptags" type="checkbox" checked> Strip HTML/ASS style tags</label>
+  </section>
+  <section class="card">
+    <div class="out-head"><h3>Clean .srt output</h3><div><button data-copy="srtout">Copy</button> <button id="dlsrt" class="primary">Download .srt</button> <button id="dlvtt">Download .vtt</button></div></div>
+    <pre id="srtout" aria-live="polite"></pre>
+    <h3>What was fixed</h3><ul id="srtlog" class="small"></ul>
+  </section>
+</div>
+<aside class="cta"><h2>Automate 9:16 reframe, jump-cuts, subtitles &amp; −14 LUFS mastering in 1 command</h2><p>Shorts Studio MCP is a local FFmpeg-powered MCP server and CLI for Claude Desktop, Cursor and AI agents: reframe to vertical, cut silences, burn or export subtitles and normalize loudness.</p><div class="row" style="justify-content:flex-start"><a class="btn primary" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&utm_medium=shorts-safezone-mcp" rel="noopener">Shorts automation bundles on Gumroad</a> <a class="btn" href="https://nutty230.gumroad.com/l/viralmotion-pro?utm_source=ai-creator-tools&utm_medium=shorts-safezone" rel="noopener">Viral Motion Pro on Gumroad</a> <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&utm_medium=shorts-safezone" rel="noopener">Browse all Pro bundles</a></div></aside><section class="faq"><h2>FAQ</h2><details><summary>Where is the TikTok safe zone?</summary><p>Keep important text and faces away from the top header, the right-hand action buttons and the bottom caption/username/music area. The overlay shows approximate boundaries for a 9:16 frame.</p></details><details><summary>What does the caption cleaner fix?</summary><p>Overlapping or too-close timestamps, out-of-order and duplicate cues, zero-length cues, empty cues, style tags, wrong numbering, and lines that are too long for mobile screens. Long captions are split into sequential captions.</p></details><details><summary>Are my videos or images uploaded?</summary><p>No. The preview and caption cleaner run locally in your browser.</p></details></section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+<script src="../assets/shorts-tools.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/shorts-ui.js"></script>
+</body>
+</html>

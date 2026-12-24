@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free llms.txt Generator &amp; AI-Readiness Config Builder</title>
+<meta name="description" content="Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.">
+<link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/llms-txt-generator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Free llms.txt Generator &amp; AI-Readiness Config Builder | robots.txt AI Rules + JSON-LD">
+<meta property="og:description" content="Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.">
+<meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/llms-txt-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free llms.txt Generator &amp; AI-Readiness Config Builder | robots.txt AI Rules + JSON-LD">
+<meta name="twitter:description" content="Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free llms.txt Generator & AI-Readiness Config Builder",
+  "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/llms-txt-generator/",
+  "description": "Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../llms-txt-generator/" aria-current="page">llms.txt Generator</a><a href="../mcp-security-linter/">MCP Linter</a><a href="../shorts-safezone-srt/">Shorts Safe Zone</a><a href="../shopify-margin-calc/">Margin Calculator</a></nav></div></header>
+<main>
+
+<h1>Free llms.txt Generator &amp; AI-Readiness Config Builder</h1>
+<p class="lead">Create a standards-style <code>llms.txt</code> file, AI crawler rules for <code>robots.txt</code>, and Schema.org Organization/WebSite JSON-LD. Output updates as you type. Copy or download each file in one click.</p>
+<div class="cols">
+  <section class="card" aria-label="Inputs">
+    <label for="name">Site name</label><input id="name" type="text" value="Acme Analytics">
+    <label for="url">Site URL</label><input id="url" type="url" value="https://acme.example">
+    <label for="description">Short description (shown as the llms.txt blockquote)</label><textarea id="description" style="min-height:70px">Privacy-first product analytics for small SaaS teams.</textarea>
+    <label for="details">Optional details paragraph</label><textarea id="details" style="min-height:60px" placeholder="Extra context for AI models: what the site covers, who it is for."></textarea>
+    <label for="pages">Key pages (one per line: <code>Title | /path | optional description</code>, or just a URL)</label><textarea id="pages">Home | / | Overview of Acme Analytics
+Pricing | /pricing | Plans and limits
+Docs | /docs | API and SDK documentation
+Blog | /blog</textarea>
+    <label for="contact">Contact page (optional)</label><input id="contact" type="text" placeholder="/contact">
+    <label for="sameAs">Social profiles for JSON-LD sameAs (optional, space or comma separated)</label><input id="sameAs" type="text" placeholder="https://x.com/acme https://github.com/acme">
+    <h3>AI crawler policy</h3>
+    <table><thead><tr><th>Crawler</th><th>Policy</th></tr></thead><tbody><tr><td>GPTBot</td><td><select data-crawler="GPTBot" aria-label="GPTBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>OAI-SearchBot</td><td><select data-crawler="OAI-SearchBot" aria-label="OAI-SearchBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>ChatGPT-User</td><td><select data-crawler="ChatGPT-User" aria-label="ChatGPT-User policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>ClaudeBot</td><td><select data-crawler="ClaudeBot" aria-label="ClaudeBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Claude-SearchBot</td><td><select data-crawler="Claude-SearchBot" aria-label="Claude-SearchBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>PerplexityBot</td><td><select data-crawler="PerplexityBot" aria-label="PerplexityBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Google-Extended</td><td><select data-crawler="Google-Extended" aria-label="Google-Extended policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>CCBot</td><td><select data-crawler="CCBot" aria-label="CCBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Bytespider</td><td><select data-crawler="Bytespider" aria-label="Bytespider policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr></tbody></table>
+  </section>
+  <section aria-label="Outputs">
+    <div class="card">
+      <div class="out-head"><h3>llms.txt</h3><div><button data-copy="out-llms">Copy</button> <button data-dl="out-llms" data-file="llms.txt">Download</button></div></div>
+      <pre id="out-llms" aria-live="polite"></pre>
+      <div class="out-head"><h3>robots.txt AI rules</h3><div><button data-copy="out-robots">Copy</button> <button data-dl="out-robots" data-file="robots.txt">Download</button></div></div>
+      <pre id="out-robots"></pre>
+      <div class="out-head"><h3>JSON-LD Organization / WebSite</h3><div><button data-copy="out-jsonld">Copy</button> <button data-dl="out-jsonld" data-file="schema-org.html">Download</button></div></div>
+      <pre id="out-jsonld"></pre>
+      <p class="small" id="status"></p>
+    </div>
+  </section>
+</div>
+<h2>How to publish</h2>
+<ol><li>Upload <code>llms.txt</code> to your site root so it is reachable at <code>https://yourdomain.com/llms.txt</code>.</li><li>Merge the AI crawler rules into your existing <code>robots.txt</code> (keep your own disallow rules).</li><li>Paste the JSON-LD snippet into the <code>&lt;head&gt;</code> of your homepage.</li></ol>
+<p class="small">Note: llms.txt and robots.txt are voluntary conventions. Allowing a crawler does not guarantee citation, and blocking only works for crawlers that honor robots.txt.</p>
+<aside class="cta"><h2>Want to audit 100+ competitor pages automatically?</h2><p>This generator configures one site. The AI Readiness &amp; GEO Auditor crawls many pages or competitor sites and reports llms.txt, robots.txt AI rules, structured data and AI-readiness signals in bulk.</p><div class="row" style="justify-content:flex-start"><a class="btn primary" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor?utm_source=ai-creator-tools&utm_medium=llms-generator" rel="noopener">Run the AI Readiness &amp; GEO Auditor on Apify</a> <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&utm_medium=llms-generator" rel="noopener">Browse Pro bundles on Gumroad</a></div></aside><section class="faq"><h2>FAQ</h2><details><summary>What is llms.txt?</summary><p>A proposed plain-text Markdown file at the site root that gives large language models a concise summary of a site and links to its most important pages.</p></details><details><summary>Does blocking GPTBot remove me from ChatGPT search?</summary><p>OpenAI documents GPTBot as its training crawler and OAI-SearchBot as its search crawler, so set each one separately above.</p></details><details><summary>Is my data uploaded?</summary><p>No. Everything is generated locally in your browser.</p></details></section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+<script src="../assets/llms-gen.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/llms-ui.js"></script>
+</body>
+</html>
