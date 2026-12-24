@@ -154,6 +154,32 @@
   }
   </script>
 
+
+  <!-- FAQPage Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do these DevSecOps and AI Agent kits require cloud accounts or send code to external APIs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every CLI toolkit and browser tool on this hub is 100% local-first and zero-dependency. Your source code, CLAUDE.md rules, and mcp.json configs never leave your machine." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between the free MIT Lite repos and the $29 Gumroad Kits?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The free MIT Lite repos give you the core standalone quick-checker CLI. The $29 Gumroad Kits include production CI workflows, SARIF output for GitHub Code Scanning, extended rulepacks, remediation policies, and team baselines." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I test RulesGuard, AgentCost Guard, and MCP Guard directly in my browser?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use our three free client-side browser tools: RulesGuard Unicode & Prompt-Injection Scanner, AI Agent Token-Cost & Spend-Cap Calculator, and MCP Config Security Auditor." }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0b1020;
@@ -346,6 +372,7 @@
         <span>DevSecOps &amp; AI Kits</span>
       </div>
       <nav class="nav-links">
+        <a href="#tools">Free Tools</a>
         <a href="#catalog">Live Kits</a>
         <a href="#expansion">Just Built</a>
         <a href="#bundle">$99 Bundle</a>
@@ -395,7 +422,53 @@
     </section>
 
     <section id="catalog">
-      <div class="filter-bar" role="tablist" aria-label="Filter toolkits by category">
+      
+    <section id="tools" style="margin: 8px 0 42px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:8px;">Free Interactive Browser Tools &middot; 100% Client-Side</span>
+          <h2 style="margin:0;font-size:1.55rem;">Try Before You Install — Zero Uploads, Runs Locally</h2>
+        </div>
+        <span style="color:var(--muted);font-size:0.9rem;">Paste configs or rules &rarr; instant audit in your browser</span>
+      </div>
+      <div class="grid" style="margin-bottom:0;">
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">Security Linter</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">RulesGuard Unicode &amp; Prompt-Injection Scanner</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Paste <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or <code>.cursorrules</code> to catch Trojan Source Bidi overrides, invisible Unicode Tags, prompt-injection directives, and leaked API keys.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/rulesguard-scanner.html">Launch Scanner &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/rulesguard-kit" target="_blank" rel="noopener">Full Kit ($29)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">FinOps Calculator</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">AI Agent Token-Cost &amp; Spend-Cap Calculator</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Calculate your monthly always-loaded context token tax across Claude Sonnet/Opus, GPT-4.1, and Gemini 2.5 Pro with prompt-cache modeling and 70/90/100% spend-cap recommendations.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/token-cost-calculator.html">Open Calculator &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit" target="_blank" rel="noopener">Full Kit ($29)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">MCP Security</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">MCP Config (<code>mcp.json</code>) Security Auditor</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Audit <code>mcp.json</code> and <code>claude_desktop_config.json</code> for unpinned <code>npx</code>/<code>uvx</code> packages, plaintext env secrets, root filesystem mounts, and insecure HTTP endpoints.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/mcp-config-auditor.html">Audit mcp.json &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/mcp-guard-kit" target="_blank" rel="noopener">Full Kit ($29)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter toolkits by category">
         <button class="filter-btn active" data-filter="all" type="button">All (16)</button>
         <button class="filter-btn" data-filter="live" type="button">Live on Gumroad (5)</button>
         <button class="filter-btn" data-filter="security" type="button">AI Agent Security</button>
@@ -863,6 +936,25 @@
         </table>
       </div>
     </section>
+
+    <section id="faq" style="margin: 36px 0 48px;">
+      <h2 style="font-size:1.45rem;margin-bottom:16px;">Frequently Asked Questions</h2>
+      <div style="display:grid;gap:10px;">
+        <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+          <summary style="font-weight:700;cursor:pointer;">Do these tools upload my code, rules, or configs to external servers?</summary>
+          <p style="color:var(--muted);margin:10px 0 0;font-size:0.94rem;">No. Every CLI toolkit and interactive browser tool runs 100% locally with zero telemetry and zero cloud API calls.</p>
+        </details>
+        <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+          <summary style="font-weight:700;cursor:pointer;">What is included in the $29 Gumroad Kits vs. the free MIT Lite GitHub repos?</summary>
+          <p style="color:var(--muted);margin:10px 0 0;font-size:0.94rem;">The MIT Lite repos provide free, auditable quick-check CLIs. Each $29 Gumroad Kit adds full CI/CD GitHub Actions gates, SARIF code-scanning export, extended detection rulepacks, baseline configs, and commercial team licensing.</p>
+        </details>
+        <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+          <summary style="font-weight:700;cursor:pointer;">Which AI coding agents are supported?</summary>
+          <p style="color:var(--muted);margin:10px 0 0;font-size:0.94rem;">Claude Code (<code>CLAUDE.md</code>), Cursor (<code>.cursorrules</code>, <code>.cursor/rules/*.mdc</code>), OpenAI Codex / Agents (<code>AGENTS.md</code>), Windsurf, GitHub Copilot, and any MCP client.</p>
+        </details>
+      </div>
+    </section>
+
   </main>
 
   <footer>

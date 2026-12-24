@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Agent Token-Cost &amp; Spend-Cap Calculator — Claude Code, Cursor &amp; LLM Context Tax Estimator</title>
+  <meta name="description" content="Calculate the true monthly token cost of always-loaded CLAUDE.md, .cursorrules, and MCP tool schemas across your engineering team. Estimate prompt-cache savings and set hard spend caps." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/token-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free AI Agent Token-Cost &amp; Spend-Cap Calculator" />
+  <meta property="og:description" content="Measure the always-loaded context token tax of CLAUDE.md, Cursor rules, and MCP schemas across Claude, GPT, and Gemini models." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/token-cost-calculator.html" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Agent Context Token-Tax & Monthly Spend-Cap Calculator",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/token-cost-calculator.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the AI coding agent always-loaded token tax?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every turn in Claude Code, Cursor, or Codex re-sends your system prompt, CLAUDE.md / .cursorrules, and active MCP tool definitions. Even a 6,000-token bloated rules setup multiplied across 50 turns/day and 10 developers adds up to hundreds of millions of billed input tokens per month." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.85rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+    }
+    .hero { padding: 36px 0 22px; }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent); margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.18; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 780px; font-size: 1.02rem; }
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    textarea, input[type="number"], input[type="text"], select {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 210px; resize: vertical; line-height: 1.45; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none !important;
+    }
+    .btn-primary { background: var(--accent); color: #041322; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 16px 0; }
+    .metric { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric-label { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.55rem; font-weight: 900; margin-top: 4px; }
+    .sev-CRITICAL, .sev-FAIL { color: var(--danger); }
+    .sev-HIGH, .sev-WARN { color: var(--warn); }
+    .sev-PASS, .sev-OK { color: var(--accent-2); }
+    .finding {
+      background: var(--bg-elev); border-left: 4px solid var(--warn);
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .finding.CRITICAL { border-left-color: var(--danger); }
+    .finding.HIGH { border-left-color: var(--warn); }
+    .finding.MEDIUM { border-left-color: var(--accent); }
+    .finding-title { font-weight: 800; font-size: 0.94rem; }
+    .finding-meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-family: ui-monospace, monospace; }
+    .cta-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 12%, var(--bg-card)));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 14px; padding: 22px; margin: 26px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-box h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .cta-box p { margin: 0; color: var(--muted); max-width: 620px; font-size: 0.94rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 40px; color: var(--muted); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+  
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">DS</span>
+        <span>DevSecOps &amp; AI Agent Kits</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">All Kits</a>
+        <a href="rulesguard-scanner.html">RulesGuard Scanner</a>
+        <a href="token-cost-calculator.html" style="color:var(--accent)">Token Cost Calc</a>
+        <a href="mcp-config-auditor.html">MCP Auditor</a>
+        <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side &middot; Real-Time Spend Modeling</span>
+      <h1>AI Agent Context Token-Tax &amp; Monthly Spend-Cap Calculator</h1>
+      <p class="subtitle">Quantify how much your always-loaded <code>CLAUDE.md</code>, <code>.cursorrules</code>, and MCP server tool schemas cost every month — and how much you save by pruning bloat and enforcing spend caps.</p>
+    </section>
+
+    <section class="panel">
+      <div class="btn-row" style="margin-top:0;margin-bottom:16px;">
+        <button class="btn btn-secondary" id="pSolo" type="button">Preset: Solo Indie Dev</button>
+        <button class="btn btn-secondary" id="pStartup" type="button">Preset: 5-Dev Startup</button>
+        <button class="btn btn-secondary" id="pOrg" type="button">Preset: 25-Dev Eng Org</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="modelSelect">Primary Model Pricing ($ / 1M input tokens)</label>
+          <select id="modelSelect">
+            <option value="3.00" selected>Claude Sonnet 4 ($3.00 / 1M input)</option>
+            <option value="15.00">Claude Opus 4 ($15.00 / 1M input)</option>
+            <option value="2.00">GPT-4.1 ($2.00 / 1M input)</option>
+            <option value="1.25">Gemini 2.5 Pro ($1.25 / 1M input)</option>
+            <option value="0.27">DeepSeek-V3 ($0.27 / 1M input)</option>
+          </select>
+        </div>
+        <div>
+          <label for="contextTokens">Always-Loaded Rules + MCP Schema Tokens</label>
+          <input id="contextTokens" type="number" min="100" step="100" value="6500" />
+        </div>
+        <div>
+          <label for="turnsPerSession">Avg. Agent Turns per Session</label>
+          <input id="turnsPerSession" type="number" min="1" value="28" />
+        </div>
+        <div>
+          <label for="sessionsPerDay">Sessions per Developer / Day</label>
+          <input id="sessionsPerDay" type="number" min="1" value="6" />
+        </div>
+        <div>
+          <label for="teamSize">Developers on Team</label>
+          <input id="teamSize" type="number" min="1" value="5" />
+        </div>
+        <div>
+          <label for="cacheRate">Prompt Cache Hit Rate (%) — Cached reads billed at 10%</label>
+          <input id="cacheRate" type="number" min="0" max="95" value="50" />
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <label for="pasteRules">Optional: Paste your CLAUDE.md / .cursorrules to auto-fill token count:</label>
+        <textarea id="pasteRules" style="min-height:90px;" placeholder="Paste raw text here to automatically estimate ~tokens (chars / 4) and update the calculator..."></textarea>
+      </div>
+    </section>
+
+    <section class="metrics" aria-live="polite">
+      <div class="metric">
+        <div class="metric-label">Monthly Context Tax</div>
+        <div class="metric-val sev-HIGH" id="outMonthly">$0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Annual Context Tax</div>
+        <div class="metric-val" id="outAnnual">$0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">40% Pruning Savings / Yr</div>
+        <div class="metric-val sev-PASS" id="outSavings">$0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Recommended Hard Cap / Mo</div>
+        <div class="metric-val" id="outCap">$0</div>
+      </div>
+    </section>
+
+    <section class="panel" id="breakdownPanel">
+      <h2 style="margin-top:0;font-size:1.1rem;">Spend-Cap Policy Recommendation</h2>
+      <div id="policyText" style="color:var(--muted);font-size:0.95rem;"></div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Audit &amp; Cap Every Repo Automatically with AgentCost Guard</h2>
+        <p>Stop paying for duplicate instructions, stale MCP tool schemas, and runaway agent loops. Get the full <strong>AgentCost Guard Kit ($29)</strong> with CI token budgets, model pricing tables, and spend-alert hooks — or start with our free MIT CLI.</p>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit" target="_blank" rel="noopener">Get AgentCost Guard Kit ($29)</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/agentcost-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/rulesguard-kit" target="_blank" rel="noopener">RulesGuard Kit ($29)</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a>
+    </div>
+  </footer>
+  <script>
+    
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+      });
+    })();
+
+    (function () {
+      const ids = ["modelSelect", "contextTokens", "turnsPerSession", "sessionsPerDay", "teamSize", "cacheRate"];
+      const els = {};
+      ids.forEach(function (id) { els[id] = document.getElementById(id); });
+      const paste = document.getElementById("pasteRules");
+
+      function fmt(n) {
+        return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function calc() {
+        const pricePerM = parseFloat(els.modelSelect.value) || 3.0;
+        const tokens = Math.max(0, parseFloat(els.contextTokens.value) || 0);
+        const turns = Math.max(1, parseFloat(els.turnsPerSession.value) || 1);
+        const sessions = Math.max(1, parseFloat(els.sessionsPerDay.value) || 1);
+        const team = Math.max(1, parseFloat(els.teamSize.value) || 1);
+        const cachePct = Math.min(95, Math.max(0, parseFloat(els.cacheRate.value) || 0)) / 100;
+        const workDays = 22;
+
+        const monthlyTurns = turns * sessions * team * workDays;
+        const totalTokens = monthlyTurns * tokens;
+        const effectiveMultiplier = (1 - cachePct) + (cachePct * 0.10);
+        const monthlyCost = (totalTokens / 1e6) * pricePerM * effectiveMultiplier;
+        const annualCost = monthlyCost * 12;
+        const savings40 = annualCost * 0.40;
+        const hardCap = Math.ceil(monthlyCost * 1.25);
+
+        document.getElementById("outMonthly").textContent = fmt(monthlyCost);
+        document.getElementById("outAnnual").textContent = fmt(annualCost);
+        document.getElementById("outSavings").textContent = fmt(savings40);
+        document.getElementById("outCap").textContent = "$" + hardCap.toLocaleString();
+
+        document.getElementById("policyText").innerHTML =
+          "<p>Your team processes <strong>" + (totalTokens / 1e6).toFixed(1) + "M always-loaded context tokens/month</strong> across " +
+          monthlyTurns.toLocaleString() + " agent turns (22 working days/mo). With a " + Math.round(cachePct * 100) +
+          "% prompt-cache hit rate, your effective input rate is <strong>" + fmt(pricePerM * effectiveMultiplier) +
+          " / 1M tokens</strong>.</p>" +
+          "<p>Recommended CI &amp; billing guardrails: set a soft alert at <strong>$" + Math.round(hardCap * 0.7).toLocaleString() +
+          "</strong> (70%), warning at <strong>$" + Math.round(hardCap * 0.9).toLocaleString() +
+          "</strong> (90%), and hard spend cap at <strong>$" + hardCap.toLocaleString() + "</strong>/mo.</p>";
+      }
+
+      ids.forEach(function (id) { els[id].addEventListener("input", calc); });
+      paste.addEventListener("input", function () {
+        if (paste.value.trim().length > 0) {
+          els.contextTokens.value = String(Math.ceil(paste.value.length / 4));
+          calc();
+        }
+      });
+
+      document.getElementById("pSolo").addEventListener("click", function () {
+        els.contextTokens.value = "4200"; els.turnsPerSession.value = "25"; els.sessionsPerDay.value = "5"; els.teamSize.value = "1"; els.cacheRate.value = "50"; calc();
+      });
+      document.getElementById("pStartup").addEventListener("click", function () {
+        els.contextTokens.value = "6500"; els.turnsPerSession.value = "28"; els.sessionsPerDay.value = "6"; els.teamSize.value = "5"; els.cacheRate.value = "50"; calc();
+      });
+      document.getElementById("pOrg").addEventListener("click", function () {
+        els.contextTokens.value = "11000"; els.turnsPerSession.value = "35"; els.sessionsPerDay.value = "7"; els.teamSize.value = "25"; els.cacheRate.value = "60"; calc();
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>
