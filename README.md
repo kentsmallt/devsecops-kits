@@ -23,3 +23,7 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 - [Orbit Pay](https://kentsmallt.github.io/orbit-pay/) — Agentic payments sandbox
 - [PerpPulse](https://kentsmallt.github.io/perppulse/) — Perps funding & basis telemetry
 - [PolyRadar](https://kentsmallt.github.io/polyradar/) — Prediction market signal radar
+
+## New Free MIT Tools (Just Built)
+- [webhookguard-lite](https://github.com/kentsmallt/webhookguard-lite) — Zero-dependency webhook signature verifier for Stripe, GitHub & Shopify
+- [rulesguard-vscode](https://github.com/kentsmallt/rulesguard-vscode) — VS Code linter for hidden Unicode, bidi overrides & prompt injection in AI rule files ([download .vsix v1.0.0](https://github.com/kentsmallt/rulesguard-vscode/releases/tag/v1.0.0))
