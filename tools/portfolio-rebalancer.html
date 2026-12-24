@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Crypto &amp; Stock Portfolio Rebalancer + Monte Carlo Drawdown Simulator</title>
+  <meta name="description" content="Rebalance your crypto and US stock portfolio with full buy/sell or tax-friendly cash-inflow-only modes, drift alerts, CSV export, and a 1,000-path Monte Carlo drawdown simulator — 100% locally in your browser." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/portfolio-rebalancer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Crypto &amp; Stock Portfolio Rebalancer + Monte Carlo Drawdown Simulator" />
+  <meta property="og:description" content="Zero-backend portfolio rebalancer with cash-inflow-only mode, drift guardrails, and 1,000-path Monte Carlo drawdown quantiles." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/portfolio-rebalancer.html" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crypto & Stock Portfolio Rebalancer + Monte Carlo Drawdown Simulator",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/portfolio-rebalancer.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Cash-Inflow-Only Rebalancing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Cash-Inflow-Only rebalancing allocates your new monthly contribution strictly to underweight assets without selling winners, helping long-term investors reduce capital gains taxes and trading fees." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the 1,000-path Monte Carlo Drawdown Simulator work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It simulates 1,000 geometric Brownian motion monthly return paths locally in your browser using your expected return, annualized volatility, and monthly DCA contribution to show P10, P50, and P90 outcomes plus median and P95 worst-case drawdowns." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+    .brand-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-3)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.85rem; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    .hero { padding: 36px 0 20px; }
+    .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent); margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.45rem); line-height: 1.18; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 800px; font-size: 1.01rem; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); margin: 20px 0; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+    .metric { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric-label { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.45rem; font-weight: 900; margin-top: 4px; }
+    .metric-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .good { color: var(--accent-2); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--danger); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.86rem; border: 1px solid transparent; cursor: pointer; text-decoration: none !important; }
+    .btn-primary { background: var(--accent); color: #041322; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; min-width: 720px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .pill-buy { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+    .pill-sell { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+    .pill-hold { background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--muted); }
+    .chart-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; }
+    .cta-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 12%, var(--bg-card)));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 14px; padding: 22px; margin: 26px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-box h2 { margin: 0 0 6px; font-size: 1.24rem; }
+    .cta-box p { margin: 0; color: var(--muted); max-width: 640px; font-size: 0.94rem; }
+    details { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 36px; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">AB</span>
+        <span>DevSecOps &amp; Quant Kits</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">All Free Tools</a>
+        <a href="polymarket-vig-calculator.html">Polymarket Vig Calc</a>
+        <a href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT)</a>
+        <a href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite" target="_blank" rel="noopener">MACD+ADX Suite ($29)</a>
+        <button id="themeToggle" class="theme-btn" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side &middot; Zero Uploads &middot; Crypto &amp; Equities</span>
+      <h1>Portfolio Rebalancer &amp; Monte Carlo Drawdown Simulator</h1>
+      <p class="subtitle">Compute exact buy/sell or tax-friendly cash-inflow-only rebalance orders across crypto and stocks, check drift guardrails, and run 1,000-path Monte Carlo drawdown simulations locally in your browser.</p>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>1. Rebalance Controls &amp; Holdings</span>
+        <span class="btn-row" style="margin:0;">
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="hybrid">Crypto + US Equities</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="bogle">60/40 Classic</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="addRowBtn">+ Add Asset</button>
+          <button class="btn btn-primary btn-sm" type="button" id="exportCsvBtn">Export Orders CSV</button>
+        </span>
+      </h2>
+      <div class="grid-4">
+        <div><label for="newCash">New Cash Inflow ($)</label><input id="newCash" type="number" step="100" min="0" value="2500" /></div>
+        <div>
+          <label for="rebMode">Rebalance Mode</label>
+          <select id="rebMode">
+            <option value="full">Full Rebalance (Buy &amp; Sell)</option>
+            <option value="inflow">Cash-Inflow Only (Zero Sells / Tax-Friendly)</option>
+          </select>
+        </div>
+        <div><label for="driftBand">Drift Alert Threshold (%)</label><input id="driftBand" type="number" step="0.5" min="0.5" max="25" value="3.0" /></div>
+        <div>
+          <label>Target Weight Sum</label>
+          <div id="weightSumBox" style="padding:8px 10px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border);font-weight:800;">100.0%</div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Current Portfolio</div>
+          <div class="metric-val" id="mCurrentVal">—</div>
+          <div class="metric-sub" id="mPostVal">Post-inflow: —</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Max Weight Drift</div>
+          <div class="metric-val" id="mMaxDrift">—</div>
+          <div class="metric-sub" id="mStatus">Status: —</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Total Buys</div>
+          <div class="metric-val good" id="mTotalBuy">—</div>
+          <div class="metric-sub">Allocated capital</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Total Sells</div>
+          <div class="metric-val warn" id="mTotalSell">—</div>
+          <div class="metric-sub">Taxable dispositions</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th><th>Units</th><th>Price ($)</th><th>Current ($)</th><th>Cur %</th><th>Target %</th><th>Drift</th><th>Action</th><th>Order ($)</th><th>Units Δ</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>2. 1,000-Path Monte Carlo Drawdown Simulator</span>
+        <button id="runMcBtn" class="btn btn-primary btn-sm" type="button">Re-Run 1,000 Paths</button>
+      </h2>
+      <div class="grid-4">
+        <div><label for="mcMonths">Horizon (Months)</label><input id="mcMonths" type="number" step="6" min="6" max="120" value="36" /></div>
+        <div><label for="mcReturn">Expected Annual Return (%)</label><input id="mcReturn" type="number" step="1" min="-20" max="60" value="11" /></div>
+        <div><label for="mcVol">Annual Volatility (%)</label><input id="mcVol" type="number" step="1" min="2" max="120" value="28" /></div>
+        <div><label for="mcDca">Monthly DCA ($)</label><input id="mcDca" type="number" step="100" min="0" value="1000" /></div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">P10 Bear Outcome</div>
+          <div class="metric-val warn" id="mcP10">—</div>
+          <div class="metric-sub">10th percentile terminal value</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">P50 Median Outcome</div>
+          <div class="metric-val" id="mcP50">—</div>
+          <div class="metric-sub">50th percentile terminal value</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">P90 Bull Outcome</div>
+          <div class="metric-val good" id="mcP90">—</div>
+          <div class="metric-sub">90th percentile terminal value</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Median / P95 Max DD</div>
+          <div class="metric-val bad" id="mcDd">—</div>
+          <div class="metric-sub">Peak-to-trough drawdown risk</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="mcSvg" viewBox="0 0 800 240" style="width:100%;height:auto;display:block;"></svg>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Need Python CLI Automation, Tax-Lot Simulation &amp; Multi-Timeframe Regime Signals?</h2>
+        <p>Clone the free MIT open-source <strong>AlphaBalance Lite</strong> (Python stdlib CLI + offline HTML5 dashboard), or pair your portfolio with our live <strong>MTF Regime MACD+ADX Quant Suite</strong> across 7 timeframes.</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite" target="_blank" rel="noopener">MACD+ADX Quant Suite ($29) &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT GitHub)</a>
+      </div>
+    </section>
+
+    <section style="margin:24px 0;">
+      <details>
+        <summary>When should I choose Cash-Inflow-Only mode vs. Full Rebalance?</summary>
+        <p>Cash-Inflow-Only mode is ideal in taxable brokerage or crypto accounts during accumulation: it directs 100% of your new cash toward underweight assets so you never realize unnecessary capital gains. Full Rebalance is best inside tax-advantaged accounts or when an asset drifts dramatically above its risk cap.</p>
+      </details>
+      <details>
+        <summary>Does this tool store or transmit my portfolio balances?</summary>
+        <p>No. Every calculation and Monte Carlo simulation runs 100% inside your local browser memory with zero backend requests.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by <strong>Kent (kentsmallt)</strong> &middot; 100% client-side, zero telemetry &middot; <a href="../index.html">Back to All Kits</a> &middot; <a href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite MIT Repo</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+      });
+
+      let holdings = [
+        { ticker: "BTC", units: 0.25, price: 96000, target: 30 },
+        { ticker: "ETH", units: 3.5, price: 3400, target: 15 },
+        { ticker: "VOO", units: 58, price: 545, target: 30 },
+        { ticker: "QQQ", units: 30, price: 515, target: 15 },
+        { ticker: "SGOV", units: 85, price: 100.4, target: 10 }
+      ];
+
+      let lastOrders = [];
+
+      function fmtMoney(n) {
+        const sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function computeRebalance() {
+        const newCash = Math.max(0, Number(document.getElementById("newCash").value) || 0);
+        const mode = document.getElementById("rebMode").value;
+        const band = Math.max(0.1, Number(document.getElementById("driftBand").value) || 3) / 100;
+
+        const totalVal = holdings.reduce((s, h) => s + (h.units * h.price), 0);
+        const postVal = totalVal + newCash;
+        const weightSum = holdings.reduce((s, h) => s + h.target, 0);
+
+        const wsEl = document.getElementById("weightSumBox");
+        wsEl.textContent = weightSum.toFixed(1) + "%";
+        wsEl.style.color = Math.abs(weightSum - 100) < 0.05 ? "var(--accent-2)" : "var(--warn)";
+
+        const raw = holdings.map((h) => {
+          const mv = h.units * h.price;
+          const cw = totalVal > 0 ? mv / totalVal : 0;
+          const tw = h.target / 100;
+          const drift = cw - tw;
+          const targetVal = postVal * tw;
+          const fullDelta = targetVal - mv;
+          return { ...h, mv, cw, tw, drift, fullDelta };
+        });
+
+        const posDeficitSum = raw.reduce((s, r) => s + Math.max(0, r.fullDelta), 0);
+        lastOrders = raw.map((r) => {
+          let trade = r.fullDelta;
+          if (mode === "inflow") {
+            trade = posDeficitSum > 0 ? newCash * (Math.max(0, r.fullDelta) / posDeficitSum) : 0;
+          }
+          const action = trade > 1 ? "BUY" : trade < -1 ? "SELL" : "HOLD";
+          const unitDelta = r.price > 0 ? trade / r.price : 0;
+          return { ...r, trade, action, unitDelta };
+        });
+
+        const maxDrift = raw.reduce((m, r) => Math.max(m, Math.abs(r.drift)), 0);
+        const totalBuy = lastOrders.reduce((s, r) => s + Math.max(0, r.trade), 0);
+        const totalSell = lastOrders.reduce((s, r) => s + Math.max(0, -r.trade), 0);
+
+        document.getElementById("mCurrentVal").textContent = fmtMoney(totalVal);
+        document.getElementById("mPostVal").textContent = "Post-inflow: " + fmtMoney(postVal);
+        const mdEl = document.getElementById("mMaxDrift");
+        mdEl.textContent = (maxDrift * 100).toFixed(2) + "%";
+        mdEl.className = "metric-val " + (maxDrift >= band ? "warn" : "good");
+        document.getElementById("mStatus").textContent = maxDrift >= band ? "ACTION REQUIRED (≥ " + (band * 100).toFixed(1) + "%)" : "ON TARGET";
+        document.getElementById("mTotalBuy").textContent = fmtMoney(totalBuy);
+        document.getElementById("mTotalSell").textContent = fmtMoney(totalSell);
+
+        const tbody = document.getElementById("holdingsBody");
+        tbody.innerHTML = "";
+        lastOrders.forEach((r, idx) => {
+          const pillCls = r.action === "BUY" ? "pill-buy" : r.action === "SELL" ? "pill-sell" : "pill-hold";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><input type="text" value="${r.ticker.replace(/"/g, "&quot;")}" data-idx="${idx}" data-field="ticker" style="width:76px;" /></td>
+            <td><input type="number" step="any" min="0" value="${r.units}" data-idx="${idx}" data-field="units" style="width:86px;" /></td>
+            <td><input type="number" step="any" min="0" value="${r.price}" data-idx="${idx}" data-field="price" style="width:94px;" /></td>
+            <td>${fmtMoney(r.mv)}</td>
+            <td>${(r.cw * 100).toFixed(1)}%</td>
+            <td><input type="number" step="0.5" min="0" max="100" value="${r.target}" data-idx="${idx}" data-field="target" style="width:72px;" /></td>
+            <td class="${Math.abs(r.drift) >= band ? "warn" : ""}">${r.drift >= 0 ? "+" : ""}${(r.drift * 100).toFixed(1)}%</td>
+            <td><span class="pill ${pillCls}">${r.action}</span></td>
+            <td>${r.trade >= 0 ? "+" : ""}${fmtMoney(r.trade)}</td>
+            <td>${r.unitDelta >= 0 ? "+" : ""}${r.unitDelta.toFixed(4)}</td>
+            <td>${holdings.length > 2 ? `<button class="btn btn-secondary btn-sm" type="button" data-del="${idx}">&times;</button>` : ""}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+        return postVal;
+      }
+
+      function randn() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      function runMonteCarlo() {
+        const startVal = Math.max(100, holdings.reduce((s, h) => s + h.units * h.price, 0) + (Number(document.getElementById("newCash").value) || 0));
+        const months = Math.max(6, Math.min(120, Number(document.getElementById("mcMonths").value) || 36));
+        const mu = (Number(document.getElementById("mcReturn").value) || 10) / 100;
+        const sigma = Math.max(0.01, (Number(document.getElementById("mcVol").value) || 20) / 100);
+        const dca = Math.max(0, Number(document.getElementById("mcDca").value) || 0);
+        const dt = 1 / 12;
+        const drift = (mu - 0.5 * sigma * sigma) * dt;
+        const vol = sigma * Math.sqrt(dt);
+        const paths = 1000;
+
+        const byMonth = Array.from({ length: months + 1 }, () => new Float64Array(paths));
+        const maxDds = new Float64Array(paths);
+
+        for (let p = 0; p < paths; p++) {
+          let val = startVal;
+          let peak = startVal;
+          let worstDd = 0;
+          byMonth[0][p] = val;
+          for (let m = 1; m <= months; m++) {
+            val = val * Math.exp(drift + vol * randn()) + dca;
+            if (val > peak) peak = val;
+            const dd = (val - peak) / peak;
+            if (dd < worstDd) worstDd = dd;
+            byMonth[m][p] = val;
+          }
+          maxDds[p] = worstDd;
+        }
+
+        const q = (arr, pct) => {
+          const sorted = Float64Array.from(arr).sort();
+          const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(pct * (sorted.length - 1))));
+          return sorted[idx];
+        };
+
+        const p10Series = [], p50Series = [], p90Series = [];
+        for (let m = 0; m <= months; m++) {
+          p10Series.push(q(byMonth[m], 0.10));
+          p50Series.push(q(byMonth[m], 0.50));
+          p90Series.push(q(byMonth[m], 0.90));
+        }
+
+        const medDd = q(maxDds, 0.50);
+        const p95Dd = q(maxDds, 0.05);
+
+        document.getElementById("mcP10").textContent = fmtMoney(p10Series[months]);
+        document.getElementById("mcP50").textContent = fmtMoney(p50Series[months]);
+        document.getElementById("mcP90").textContent = fmtMoney(p90Series[months]);
+        document.getElementById("mcDd").textContent = (medDd * 100).toFixed(1) + "% / " + (p95Dd * 100).toFixed(1) + "%";
+
+        const maxY = Math.max(...p90Series) * 1.06;
+        const minY = Math.min(...p10Series) * 0.94;
+        const W = 800, H = 240, padL = 62, padR = 16, padT = 16, padB = 28;
+        const x = (m) => padL + (m / months) * (W - padL - padR);
+        const y = (v) => padT + (1 - (v - minY) / Math.max(1, maxY - minY)) * (H - padT - padB);
+        const toPath = (series) => series.map((v, i) => (i === 0 ? "M" : "L") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+        const fanArea = toPath(p90Series) + " " + p10Series.slice().reverse().map((v, i) => "L" + x(months - i).toFixed(1) + "," + y(v).toFixed(1)).join(" ") + " Z";
+
+        document.getElementById("mcSvg").innerHTML = `
+          <path d="${fanArea}" fill="rgba(56,189,248,0.14)" />
+          <path d="${toPath(p90Series)}" fill="none" stroke="#22c55e" stroke-width="2" />
+          <path d="${toPath(p50Series)}" fill="none" stroke="#38bdf8" stroke-width="2.6" />
+          <path d="${toPath(p10Series)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="${padL}" y="${padT + 10}" fill="#98a9cc" font-size="11">P90: ${fmtMoney(p90Series[months])}</text>
+          <text x="${padL + 170}" y="${padT + 10}" fill="#38bdf8" font-size="11">P50: ${fmtMoney(p50Series[months])}</text>
+          <text x="${padL + 340}" y="${padT + 10}" fill="#f59e0b" font-size="11">P10: ${fmtMoney(p10Series[months])}</text>
+          <text x="${padL}" y="${H - 6}" fill="#98a9cc" font-size="11">Month 0</text>
+          <text x="${W - padR - 58}" y="${H - 6}" fill="#98a9cc" font-size="11">Month ${months}</text>
+        `;
+      }
+
+      document.getElementById("holdingsBody").addEventListener("input", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        const field = e.target.dataset.field;
+        if (!Number.isFinite(idx) || !field) return;
+        holdings[idx][field] = field === "ticker" ? e.target.value.toUpperCase() : Math.max(0, Number(e.target.value) || 0);
+        computeRebalance();
+      });
+
+      document.getElementById("holdingsBody").addEventListener("click", (e) => {
+        if (e.target.dataset.del !== undefined) {
+          holdings.splice(Number(e.target.dataset.del), 1);
+          computeRebalance();
+          runMonteCarlo();
+        }
+      });
+
+      document.getElementById("addRowBtn").addEventListener("click", () => {
+        holdings.push({ ticker: "SOL", units: 10, price: 210, target: 0 });
+        computeRebalance();
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const rows = [["ticker", "units", "price", "current_value", "current_weight_pct", "target_weight_pct", "action", "order_usd", "units_delta"]];
+        lastOrders.forEach((r) => rows.push([r.ticker, r.units, r.price, r.mv.toFixed(2), (r.cw * 100).toFixed(2), r.target, r.action, r.trade.toFixed(2), r.unitDelta.toFixed(6)]));
+        const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "alphabalance_rebalance_orders.csv"; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.preset === "hybrid") {
+            holdings = [
+              { ticker: "BTC", units: 0.25, price: 96000, target: 30 },
+              { ticker: "ETH", units: 3.5, price: 3400, target: 15 },
+              { ticker: "VOO", units: 58, price: 545, target: 30 },
+              { ticker: "QQQ", units: 30, price: 515, target: 15 },
+              { ticker: "SGOV", units: 85, price: 100.4, target: 10 }
+            ];
+            document.getElementById("mcVol").value = 28;
+          } else {
+            holdings = [
+              { ticker: "VTI", units: 160, price: 292, target: 45 },
+              { ticker: "VXUS", units: 240, price: 62, target: 15 },
+              { ticker: "BND", units: 380, price: 73, target: 30 },
+              { ticker: "SGOV", units: 90, price: 100.4, target: 10 }
+            ];
+            document.getElementById("mcVol").value = 12;
+          }
+          computeRebalance();
+          runMonteCarlo();
+        });
+      });
+
+      ["newCash", "rebMode", "driftBand"].forEach((id) => document.getElementById(id).addEventListener("input", computeRebalance));
+      ["mcMonths", "mcReturn", "mcVol", "mcDca"].forEach((id) => document.getElementById(id).addEventListener("input", runMonteCarlo));
+      document.getElementById("runMcBtn").addEventListener("click", runMonteCarlo);
+
+      computeRebalance();
+      runMonteCarlo();
+    })();
+  </script>
+</body>
+</html>

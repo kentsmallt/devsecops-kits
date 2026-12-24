@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Polymarket Vig, Spread, NegRisk Arb &amp; Kelly Break-Even Calculator</title>
+  <meta name="description" content="Calculate real Polymarket implied probability sum, executable vig/overround %, bid-ask spread in cents and bps, Kelly Criterion sizing, and multi-outcome NegRisk arbitrage 100% locally in your browser." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/polymarket-vig-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Polymarket Vig, Spread, NegRisk Arb &amp; Kelly Break-Even Calculator" />
+  <meta property="og:description" content="Zero-backend Polymarket quantitative calculator: live executable vig %, spread bps, Kelly sizing, and NegRisk multi-leg arbitrage sizing." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/polymarket-vig-calculator.html" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Polymarket Spread, Vig, NegRisk Arb & Kelly Break-Even Calculator",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/polymarket-vig-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Polymarket vig (overround) calculated from orderbook quotes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Executable vig equals (Best YES Ask + Best NO Ask - 1) expressed as a percentage. Because binary shares settle to exactly $1.00, any sum above $1.00 represents the effective cost of crossing both sides of the book." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a Polymarket NegRisk arbitrage bundle?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In mutually exclusive multi-outcome NegRisk events, exactly one outcome resolves to $1.00. If the sum of executable YES ask prices across all outcomes is below $0.99 (after fees), buying equal shares of every leg locks in a risk-free payout." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+    .brand-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-3)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.85rem; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    .hero { padding: 36px 0 20px; }
+    .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent); margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.45rem); line-height: 1.18; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 780px; font-size: 1.01rem; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); margin: 20px 0; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 16px 0 4px; }
+    .metric { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric-label { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.48rem; font-weight: 900; margin-top: 4px; }
+    .metric-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .good { color: var(--accent-2); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--danger); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.86rem; border: 1px solid transparent; cursor: pointer; text-decoration: none !important; }
+    .btn-primary { background: var(--accent); color: #041322; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .pill-good { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+    .pill-warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+    .pill-neutral { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+    .cta-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 12%, var(--bg-card)));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 14px; padding: 22px; margin: 26px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-box h2 { margin: 0 0 6px; font-size: 1.24rem; }
+    .cta-box p { margin: 0; color: var(--muted); max-width: 620px; font-size: 0.94rem; }
+    details { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 36px; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">PE</span>
+        <span>DevSecOps &amp; Quant Kits</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">All Free Tools</a>
+        <a href="portfolio-rebalancer.html">Portfolio Rebalancer</a>
+        <a href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite (MIT)</a>
+        <a href="https://nutty230.gumroad.com/l/polymarket-edge-kit" target="_blank" rel="noopener">Edge Kit ($29)</a>
+        <button id="themeToggle" class="theme-btn" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side &middot; Zero Uploads &middot; Prediction Markets</span>
+      <h1>Polymarket Spread, Vig, NegRisk Arb &amp; Kelly Calculator</h1>
+      <p class="subtitle">Measure true executable overround (vig %), bid-ask spread in cents &amp; basis points, fee-adjusted Kelly Criterion sizing, and multi-outcome NegRisk arbitrage bundles — right in your browser.</p>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>1. Binary Market Spread &amp; Vig Analyzer</span>
+        <span class="btn-row" style="margin:0;">
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="tight">Tight Macro (0.62/0.63)</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="wide">Wide Altcoin (0.41/0.46)</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="arb">Sub-$1 Arb (0.48/0.49)</button>
+        </span>
+      </h2>
+      <div class="grid-4">
+        <div><label for="yesBid">Best YES Bid ($)</label><input id="yesBid" type="number" step="0.005" min="0.001" max="0.999" value="0.61" /></div>
+        <div><label for="yesAsk">Best YES Ask ($)</label><input id="yesAsk" type="number" step="0.005" min="0.001" max="0.999" value="0.63" /></div>
+        <div><label for="noBid">Best NO Bid ($)</label><input id="noBid" type="number" step="0.005" min="0.001" max="0.999" value="0.37" /></div>
+        <div><label for="noAsk">Best NO Ask ($)</label><input id="noAsk" type="number" step="0.005" min="0.001" max="0.999" value="0.39" /></div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Executable Prob Sum</div>
+          <div class="metric-val" id="outProbSum">—</div>
+          <div class="metric-sub">YES Ask + NO Ask</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Vig / Overround</div>
+          <div class="metric-val" id="outVig">—</div>
+          <div class="metric-sub" id="outVigNote">Effective bookmaker margin</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">YES Bid-Ask Spread</div>
+          <div class="metric-val" id="outSpread">—</div>
+          <div class="metric-sub" id="outSpreadBps">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Fair Mid Probability</div>
+          <div class="metric-val" id="outMid">—</div>
+          <div class="metric-sub" id="outNoFair">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span>2. Kelly Criterion &amp; Break-Even Sizing</span></h2>
+      <div class="grid-4">
+        <div><label for="kAsk">Entry Ask Price ($)</label><input id="kAsk" type="number" step="0.01" min="0.01" max="0.99" value="0.63" /></div>
+        <div><label for="kProb">Your Est. True Prob (%)</label><input id="kProb" type="number" step="0.5" min="1" max="99" value="70" /></div>
+        <div><label for="kFee">Taker / Profit Fee (%)</label><input id="kFee" type="number" step="0.1" min="0" max="10" value="0" /></div>
+        <div><label for="kBankroll">Bankroll ($)</label><input id="kBankroll" type="number" step="100" min="10" value="5000" /></div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Break-Even Win Prob</div>
+          <div class="metric-val" id="outBreakeven">—</div>
+          <div class="metric-sub">Minimum accuracy to profit</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Expected Edge (EV)</div>
+          <div class="metric-val" id="outEdge">—</div>
+          <div class="metric-sub" id="outEvDollar">Per $100 staked</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Full Kelly Fraction</div>
+          <div class="metric-val" id="outFullKelly">—</div>
+          <div class="metric-sub" id="outFullStake">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Half-Kelly (Recommended)</div>
+          <div class="metric-val good" id="outHalfKelly">—</div>
+          <div class="metric-sub" id="outHalfStake">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>3. Multi-Outcome NegRisk Arbitrage &amp; Neutral Sizing</span>
+        <span id="nrBadge" class="pill pill-neutral">FAIR</span>
+      </h2>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div><label for="nrBudget">Total Bundle Budget ($)</label><input id="nrBudget" type="number" step="50" min="10" value="1000" /></div>
+        <div><label for="nrFee">Bundle Fee / Slippage (%)</label><input id="nrFee" type="number" step="0.1" min="0" max="10" value="0" /></div>
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <button id="addLegBtn" class="btn btn-secondary" type="button">+ Add Outcome</button>
+          <button id="copyJsonBtn" class="btn btn-primary" type="button">Copy JSON Report</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Outcome Leg</th><th>Best YES Ask ($)</th><th>Implied Share</th><th>Allocation ($)</th><th>Shares Bought</th><th></th></tr>
+        </thead>
+        <tbody id="nrRows"></tbody>
+      </table>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Bundle Ask Sum</div>
+          <div class="metric-val" id="nrSum">—</div>
+          <div class="metric-sub">Target &lt; $0.99 for Long Arb</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Equal Payout Shares</div>
+          <div class="metric-val" id="nrShares">—</div>
+          <div class="metric-sub">Guaranteed $1.00 / share</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Net Guaranteed P&amp;L</div>
+          <div class="metric-val" id="nrPnl">—</div>
+          <div class="metric-sub" id="nrRoi">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Want Live Overlays Inside Polymarket + Automated Python Scanners?</h2>
+        <p>Install the free MIT open-source <strong>PolyEdge Lite</strong> Chrome Extension for live on-page overlays, or grab the <strong>Polymarket Edge Kit</strong> for automated CLI NegRisk scanners and historical edge backtests.</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/polymarket-edge-kit" target="_blank" rel="noopener">Polymarket Edge Kit ($29) &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite (MIT GitHub)</a>
+      </div>
+    </section>
+
+    <section style="margin:24px 0;">
+      <details>
+        <summary>Why use Best YES Ask + Best NO Ask instead of mid-price?</summary>
+        <p>Mid-prices hide wide orderbooks. If you cross the spread as a taker, your true entry cost is the executable ask price. Summing both asks reveals the exact bookmaker vig you pay to enter immediately.</p>
+      </details>
+      <details>
+        <summary>Why do professional prediction-market traders use Half-Kelly?</summary>
+        <p>Full Kelly maximizes theoretical log-growth only when your probability estimate is perfectly calibrated. Half-Kelly cuts portfolio variance by 75% while preserving 75% of the optimal compound growth rate.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by <strong>Kent (kentsmallt)</strong> &middot; 100% client-side, zero telemetry &middot; <a href="../index.html">Back to All Kits</a> &middot; <a href="https://github.com/kentsmallt/polyedge-lite" target="_blank" rel="noopener">PolyEdge Lite MIT Repo</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+      });
+
+      let legs = [
+        { name: "Outcome A", ask: 0.42 },
+        { name: "Outcome B", ask: 0.34 },
+        { name: "Outcome C", ask: 0.21 }
+      ];
+
+      function fmtPct(v, d = 2) { return (v >= 0 ? "+" : "") + v.toFixed(d) + "%"; }
+
+      function computeBinary() {
+        const yBid = Math.max(0.001, Math.min(0.999, Number(document.getElementById("yesBid").value) || 0.5));
+        const yAsk = Math.max(0.001, Math.min(0.999, Number(document.getElementById("yesAsk").value) || 0.52));
+        const nBid = Math.max(0.001, Math.min(0.999, Number(document.getElementById("noBid").value) || 0.48));
+        const nAsk = Math.max(0.001, Math.min(0.999, Number(document.getElementById("noAsk").value) || 0.50));
+        const probSum = yAsk + nAsk;
+        const vigPct = (probSum - 1) * 100;
+        const spread = Math.max(0, yAsk - yBid);
+        const mid = (yBid + yAsk) / 2;
+        const spreadBps = mid > 0 ? Math.round((spread / mid) * 10000) : 0;
+
+        const sumEl = document.getElementById("outProbSum");
+        sumEl.textContent = (probSum * 100).toFixed(2) + "%";
+        sumEl.className = "metric-val " + (vigPct <= 1.5 ? "good" : vigPct <= 4 ? "warn" : "bad");
+
+        const vigEl = document.getElementById("outVig");
+        vigEl.textContent = fmtPct(vigPct, 2);
+        vigEl.className = "metric-val " + (vigPct <= 1.5 ? "good" : vigPct <= 4 ? "warn" : "bad");
+        document.getElementById("outVigNote").textContent = vigPct < 0 ? "Positive arbitrage! Sum < $1.00" : vigPct <= 2 ? "Tight institutional book" : "Wide book — prefer limit orders";
+
+        const spEl = document.getElementById("outSpread");
+        spEl.textContent = (spread * 100).toFixed(2) + "¢";
+        spEl.className = "metric-val " + (spreadBps <= 150 ? "good" : spreadBps <= 400 ? "warn" : "bad");
+        document.getElementById("outSpreadBps").textContent = spreadBps + " bps vs mid";
+
+        document.getElementById("outMid").textContent = (mid * 100).toFixed(2) + "%";
+        document.getElementById("outNoFair").textContent = "NO Mid: " + (((nBid + nAsk) / 2) * 100).toFixed(2) + "%";
+      }
+
+      function computeKelly() {
+        const ask = Math.max(0.01, Math.min(0.99, Number(document.getElementById("kAsk").value) || 0.5));
+        const p = Math.max(0.01, Math.min(0.99, (Number(document.getElementById("kProb").value) || 50) / 100));
+        const fee = Math.max(0, Math.min(0.2, (Number(document.getElementById("kFee").value) || 0) / 100));
+        const bankroll = Math.max(0, Number(document.getElementById("kBankroll").value) || 0);
+
+        const netWin = (1 - ask) * (1 - fee);
+        const b = netWin / ask;
+        const breakeven = ask / (ask + netWin);
+        const evPerDollar = p * netWin - (1 - p) * ask;
+        const edgePct = (evPerDollar / ask) * 100;
+        const rawKelly = b > 0 ? (p * b - (1 - p)) / b : 0;
+        const fullKelly = Math.max(0, Math.min(1, rawKelly));
+        const halfKelly = fullKelly / 2;
+
+        document.getElementById("outBreakeven").textContent = (breakeven * 100).toFixed(2) + "%";
+        const edgeEl = document.getElementById("outEdge");
+        edgeEl.textContent = fmtPct(edgePct, 2);
+        edgeEl.className = "metric-val " + (edgePct > 0 ? "good" : "bad");
+        document.getElementById("outEvDollar").textContent = (edgePct >= 0 ? "+" : "") + "$" + edgePct.toFixed(2) + " EV per $100 staked";
+
+        document.getElementById("outFullKelly").textContent = (fullKelly * 100).toFixed(2) + "%";
+        document.getElementById("outFullStake").textContent = "$" + (bankroll * fullKelly).toFixed(2) + " stake";
+        document.getElementById("outHalfKelly").textContent = (halfKelly * 100).toFixed(2) + "%";
+        document.getElementById("outHalfStake").textContent = "$" + (bankroll * halfKelly).toFixed(2) + " stake";
+      }
+
+      function renderNegRisk() {
+        const budget = Math.max(1, Number(document.getElementById("nrBudget").value) || 1000);
+        const fee = Math.max(0, (Number(document.getElementById("nrFee").value) || 0) / 100);
+        const sumAsk = legs.reduce((s, l) => s + (Number(l.ask) || 0), 0);
+        const effCostPerShare = sumAsk * (1 + fee);
+        const shares = effCostPerShare > 0 ? budget / effCostPerShare : 0;
+        const netPnl = shares - budget;
+        const roiPct = budget > 0 ? (netPnl / budget) * 100 : 0;
+
+        const tbody = document.getElementById("nrRows");
+        tbody.innerHTML = "";
+        legs.forEach((leg, idx) => {
+          const shareWeight = sumAsk > 0 ? (leg.ask / sumAsk) : 0;
+          const alloc = budget * shareWeight;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><input type="text" value="${leg.name.replace(/"/g, "&quot;")}" data-idx="${idx}" data-field="name" /></td>
+            <td><input type="number" step="0.01" min="0.01" max="0.99" value="${leg.ask}" data-idx="${idx}" data-field="ask" /></td>
+            <td>${(shareWeight * 100).toFixed(1)}%</td>
+            <td>$${alloc.toFixed(2)}</td>
+            <td>${shares.toFixed(2)}</td>
+            <td>${legs.length > 2 ? `<button class="btn btn-secondary btn-sm" type="button" data-del="${idx}">&times;</button>` : ""}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const badge = document.getElementById("nrBadge");
+        if (effCostPerShare < 0.99) {
+          badge.textContent = "LONG_BUNDLE ARB";
+          badge.className = "pill pill-good";
+        } else if (effCostPerShare > 1.01) {
+          badge.textContent = "SHORT_BUNDLE / OVERROUND";
+          badge.className = "pill pill-warn";
+        } else {
+          badge.textContent = "FAIR";
+          badge.className = "pill pill-neutral";
+        }
+
+        document.getElementById("nrSum").textContent = "$" + effCostPerShare.toFixed(4);
+        document.getElementById("nrShares").textContent = shares.toFixed(2);
+        const pnlEl = document.getElementById("nrPnl");
+        pnlEl.textContent = (netPnl >= 0 ? "+$" : "-$") + Math.abs(netPnl).toFixed(2);
+        pnlEl.className = "metric-val " + (netPnl >= 0 ? "good" : "bad");
+        document.getElementById("nrRoi").textContent = fmtPct(roiPct, 2) + " ROI";
+      }
+
+      document.getElementById("nrRows").addEventListener("input", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        const field = e.target.dataset.field;
+        if (!Number.isFinite(idx) || !field) return;
+        legs[idx][field] = field === "ask" ? Math.max(0.001, Math.min(0.999, Number(e.target.value) || 0.01)) : e.target.value;
+        renderNegRisk();
+      });
+
+      document.getElementById("nrRows").addEventListener("click", (e) => {
+        if (e.target.dataset.del !== undefined) {
+          legs.splice(Number(e.target.dataset.del), 1);
+          renderNegRisk();
+        }
+      });
+
+      document.getElementById("addLegBtn").addEventListener("click", () => {
+        legs.push({ name: "Outcome " + String.fromCharCode(65 + legs.length), ask: 0.10 });
+        renderNegRisk();
+      });
+
+      document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+        const payload = {
+          tool: "PolyEdge Web Calculator",
+          yesBid: Number(document.getElementById("yesBid").value),
+          yesAsk: Number(document.getElementById("yesAsk").value),
+          noBid: Number(document.getElementById("noBid").value),
+          noAsk: Number(document.getElementById("noAsk").value),
+          negriskLegs: legs,
+          negriskSum: legs.reduce((s, l) => s + l.ask, 0)
+        };
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+          const btn = document.getElementById("copyJsonBtn");
+          btn.textContent = "Copied JSON!";
+          setTimeout(() => { btn.textContent = "Copy JSON Report"; }, 1200);
+        } catch {}
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.preset;
+          if (p === "tight") { yesBid.value = 0.62; yesAsk.value = 0.63; noBid.value = 0.37; noAsk.value = 0.38; kAsk.value = 0.63; kProb.value = 68; }
+          if (p === "wide") { yesBid.value = 0.41; yesAsk.value = 0.46; noBid.value = 0.54; noAsk.value = 0.59; kAsk.value = 0.46; kProb.value = 54; }
+          if (p === "arb") { yesBid.value = 0.47; yesAsk.value = 0.48; noBid.value = 0.48; noAsk.value = 0.49; kAsk.value = 0.48; kProb.value = 52; }
+          computeBinary(); computeKelly();
+        });
+      });
+
+      ["yesBid", "yesAsk", "noBid", "noAsk"].forEach((id) => document.getElementById(id).addEventListener("input", computeBinary));
+      ["kAsk", "kProb", "kFee", "kBankroll"].forEach((id) => document.getElementById(id).addEventListener("input", computeKelly));
+      ["nrBudget", "nrFee"].forEach((id) => document.getElementById(id).addEventListener("input", renderNegRisk));
+
+      computeBinary();
+      computeKelly();
+      renderNegRisk();
+    })();
+  </script>
+</body>
+</html>
