@@ -210,6 +210,9 @@
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    pre, code { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    table { max-width: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -505,6 +508,39 @@
         <span style="color:var(--muted);font-size:0.9rem;">Preview pages with playable samples &middot; free MIT lite versions</span>
       </div>
       <div class="grid" style="margin-bottom:0;">
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">New &middot; MCP DevSecOps</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">MCP Config Security Auditor (SSRF, RCE &amp; Secrets)</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Paste <code>mcp.json</code> or <code>claude_desktop_config.json</code> to scan locally for SSRF internal URLs, shell command injection, unpinned <code>npx</code>, plaintext API keys, and broad FS mounts.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/mcp-config-auditor/">Audit mcp.json &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">Pro Bundle ($79)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">New &middot; OWASP LLM01</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">Prompt Injection &amp; Jailbreak Defense Tester</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Paste any System Prompt to audit 8 concrete defense layers across 5 attack vectors (direct override, indirect poisoning, prompt extraction, tool hijacking, jailbreaks) with a copyable patch.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/prompt-injection-tester/">Test System Prompt &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/promptshield-kit?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">PromptShield ($29)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">New &middot; Shopify &amp; DTC</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">Shopify Margin &amp; Break-Even ROAS Calculator</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Compute true contribution margin ($ &amp; %), break-even ROAS, break-even CPA, monthly net profit, and 0%&ndash;30% target-margin ROAS tables after discounts, COGS, shipping, fees &amp; refunds.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/shopify-margin-roas-calculator/">Calculate ROAS &rarr;</a>
+            <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">Profit &amp; CRO Kit ($19)</a>
+          </div>
+        </article>
         <article class="card">
           <div>
             <span class="eyebrow" style="margin-bottom:10px;">AI Search / GEO</span>
@@ -1479,6 +1515,7 @@
     <p style="margin:0 0 18px;color:#9ca3af;font-size:.95rem">100% client-side, zero-signup web tools and open-source MCP utilities by Kent (kentsmallt).</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
       <a href="https://kentsmallt.github.io/devsecops-kits/kits/" style="display:block;background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f9fafb"><strong style="color:#60a5fa">6 Business &amp; Creator Calculators</strong><br><span style="font-size:.84rem;color:#9ca3af">E-commerce margin, SaaS churn, agency pricing &amp; creator monetization</span></a>
+      <a href="https://kentsmallt.github.io/apify-n8n-templates/" style="display:block;background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f9fafb"><strong style="color:#60a5fa">Apify n8n Automation Templates</strong><br><span style="font-size:.84rem;color:#9ca3af">5 free MIT-licensed n8n JSON workflows for Pay-Per-Event Apify Actors</span></a>
       <a href="https://kentsmallt.github.io/ai-creator-tools/" style="display:block;background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f9fafb"><strong style="color:#60a5fa">AI Creator Tools Hub</strong><br><span style="font-size:.84rem;color:#9ca3af">llms.txt generator, MCP linter, Shorts safe-zone &amp; Shopify margin calc</span></a>
       <a href="https://kentsmallt.github.io/shorts-studio-mcp/" style="display:block;background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f9fafb"><strong style="color:#60a5fa">Shorts Studio MCP</strong><br><span style="font-size:.84rem;color:#9ca3af">Local FFmpeg MCP server for 9:16 vertical video &amp; subtitles</span></a>
       <a href="https://kentsmallt.github.io/rivalbrief/" style="display:block;background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f9fafb"><strong style="color:#60a5fa">RivalBrief Competitor Analyzer</strong><br><span style="font-size:.84rem;color:#9ca3af">Side-by-side landing page positioning, pricing &amp; battlecard briefs</span></a>

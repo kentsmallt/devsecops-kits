@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10l18 8v14c0 11-7.6 20.5-18 24-10.4-3.5-18-13-18-24V18l18-8z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <title>Free MCP Config Security Auditor — Scan mcp.json for SSRF, Command Injection &amp; Plaintext Secrets</title>
+  <meta name="description" content="Paste mcp.json or claude_desktop_config.json to scan 100% locally in your browser for SSRF internal URLs, shell command injection, unpinned npx packages, plaintext API keys, and over-privileged filesystem mounts." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free MCP Config Security Auditor (mcp.json)" />
+  <meta property="og:description" content="Instant client-side security audit for Model Context Protocol configs: SSRF, command injection, leaked secrets, and broad FS/env exposure." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MCP Config Security Auditor",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any (Browser)",
+    "description": "Free client-side security scanner for mcp.json and claude_desktop_config.json detecting SSRF, command injection, plaintext secrets, and over-privileged mounts.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Audit Your mcp.json Configuration for Security Risks",
+    "step": [
+      { "@type": "HowToStep", "name": "Paste your MCP config", "text": "Paste mcp.json or claude_desktop_config.json into the browser-local editor or load the risky sample." },
+      { "@type": "HowToStep", "name": "Review Risk Score and findings", "text": "Inspect Critical, High, and Medium alerts for SSRF URLs, shell injection, unpinned npx packages, plaintext API keys, and root mounts." },
+      { "@type": "HowToStep", "name": "Apply remediation snippets", "text": "Pin package versions, move secrets to environment references, enforce HTTPS, and scope filesystem paths." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this MCP auditor upload my mcp.json or secrets to a server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every regex and JSON AST check runs 100% client-side in your browser JavaScript with zero network requests." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is unpinned npx -y dangerous in MCP server configs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Running npx -y without an exact @x.y.z version downloads and executes the latest upstream package automatically on every launch, exposing your workstation to supply-chain compromises." }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I automate MCP security audits in CI/CD or n8n?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use the All-Access AI DevSecOps Pro Bundle ($79) for local CLI & GitHub Actions gates, or call the 0xnut6 Apify MCP Security Auditor API ($0.001/audit) from n8n." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "DevSecOps & AI Kits", "item": "https://kentsmallt.github.io/devsecops-kits/" },
+      { "@type": "ListItem", "position": 2, "name": "MCP Config Security Auditor", "item": "https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; font-size: 0.98rem; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.82rem; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 14px; font-size: 0.88rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .breadcrumb { font-size: 0.84rem; color: var(--muted); margin: 18px 0 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3.2vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1rem; margin: 0 0 22px; max-width: 78ch; }
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      cursor: pointer; text-decoration: none !important; transition: transform .12s ease, border-color .12s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; border-color: transparent;
+    }
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-2), #15803d); color: #fff; border-color: transparent;
+    }
+    textarea, input[type="number"], input[type="text"] {
+      width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-size: 0.92rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    input[type="number"] { font-family: inherit; padding: 9px 11px; }
+    textarea { min-height: 230px; resize: vertical; line-height: 1.45; }
+    textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .metric {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .metric .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .metric .v { font-size: 1.55rem; font-weight: 800; margin-top: 4px; line-height: 1.15; }
+    .metric .s { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+    }
+    .badge.crit { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
+    .badge.high { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+    .badge.med { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+    .badge.pass { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent); }
+    .finding {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 15px; margin-bottom: 10px;
+    }
+    .finding-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .finding code, pre code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem; word-break: break-word; overflow-wrap: anywhere;
+    }
+    pre {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; overflow-x: auto; max-width: 100%; margin: 8px 0 0; white-space: pre-wrap; word-break: break-word;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 14%, var(--bg-card)));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 14px; padding: 22px; margin: 24px 0;
+    }
+    .cta-box h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    .cta-box p { margin: 0 0 14px; color: var(--muted); }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--bg-elev); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1rem; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .sister-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sister-card {
+      display: block; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; color: var(--text); text-decoration: none !important;
+    }
+    .sister-card:hover { border-color: var(--accent); }
+    .sister-card strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 0.94rem; }
+    .sister-card span { display: block; color: var(--muted); font-size: 0.83rem; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 34px; padding: 22px 0 34px;
+      color: var(--muted); font-size: 0.86rem; text-align: center;
+    }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../"><span class="brand-badge">DS</span><span>DevSecOps &amp; AI Kits</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../mcp-config-auditor/">MCP Auditor</a>
+        <a href="../prompt-injection-tester/">Prompt Tester</a>
+        <a href="../shopify-margin-roas-calculator/">Shopify ROAS</a>
+        <a href="../../kits/">6 Business Kits</a>
+        <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Pro Kits</a>
+        <button id="themeToggle" class="theme-btn" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">DevSecOps &amp; AI Kits</a><span>/</span><span>Tools</span><span>/</span><span>MCP Config Security Auditor</span>
+    </nav>
+    <span class="eyebrow">100% Client-Side &middot; Zero Uploads &middot; MCP DevSecOps</span>
+    <h1>MCP Config Security Auditor</h1>
+    <p class="lead">Paste your <code>mcp.json</code> or <code>claude_desktop_config.json</code> below to instantly detect <strong>SSRF / internal network URLs</strong>, <strong>command injection &amp; unpinned <code>npx</code></strong>, <strong>plaintext API keys</strong>, and <strong>over-privileged filesystem/env exposure</strong>.</p>
+
+    <section class="panel" aria-label="MCP Config Input">
+      <div class="btn-row" style="margin-bottom:12px;justify-content:space-between;">
+        <div class="btn-row">
+          <button id="btnRisky" class="btn" type="button">Load Risky Sample</button>
+          <button id="btnHardened" class="btn" type="button">Load Hardened Sample</button>
+          <button id="btnClear" class="btn" type="button">Clear</button>
+        </div>
+        <button id="btnAudit" class="btn btn-primary" type="button">Run Security Audit</button>
+      </div>
+      <label for="mcpInput">mcp.json / claude_desktop_config.json</label>
+      <textarea id="mcpInput" spellcheck="false" placeholder='{"mcpServers": { ... }}'></textarea>
+      <p id="parseStatus" style="margin:8px 0 0;font-size:0.84rem;color:var(--muted);"></p>
+    </section>
+
+    <section class="grid-4" style="margin-bottom:20px;" aria-label="Audit Score Summary">
+      <div class="metric">
+        <div class="k">Risk Score (0–100)</div>
+        <div class="v" id="riskScore">0</div>
+        <div class="s" id="riskGrade">Paste a config to audit</div>
+      </div>
+      <div class="metric">
+        <div class="k">Critical</div>
+        <div class="v" id="cntCrit" style="color:var(--danger);">0</div>
+        <div class="s">Secrets, SSRF, RCE</div>
+      </div>
+      <div class="metric">
+        <div class="k">High</div>
+        <div class="v" id="cntHigh" style="color:var(--warn);">0</div>
+        <div class="s">Unpinned exec, root FS</div>
+      </div>
+      <div class="metric">
+        <div class="k">Medium</div>
+        <div class="v" id="cntMed" style="color:var(--accent);">0</div>
+        <div class="s">TLS, env hygiene</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Findings and Remediations">
+      <h2 style="margin:0 0 12px;font-size:1.22rem;">Security Findings &amp; Remediation Snippets</h2>
+      <div id="findingsList"><p style="color:var(--muted);margin:0;">No findings yet.</p></div>
+    </section>
+
+    <section class="cta-box" aria-label="Pro Upgrade">
+      <span class="eyebrow">Ship Hardened AI Agents in CI/CD</span>
+      <h2>Automate MCP, Prompt &amp; Secret Audits Across Every PR</h2>
+      <p>Upgrade to the <strong>All-Access AI DevSecOps Pro Bundle ($79 &mdash; Save $124)</strong> for all 7 local-first CLI &amp; GitHub Actions suites (MCP Guard, PromptShield, RulesGuard, SecretSweep CI, AgentCost Guard &amp; more), or run bulk cloud scans via our Pay-Per-Event Apify Actor ($0.001/audit).</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=github_pages&amp;utm_medium=tool&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get AI DevSecOps Pro Bundle ($79) &rarr;</a>
+        <a class="btn btn-success" href="https://apify.com/0xnut6/apify-mcp-security-auditor?utm_source=github_pages&amp;utm_medium=tool&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Run Bulk Apify MCP Auditor ($0.001/run) &rarr;</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Frequently Asked Questions">
+      <h2 style="margin:0 0 8px;font-size:1.2rem;">FAQ</h2>
+      <div class="faq-item">
+        <h3>Does this MCP auditor upload my mcp.json or API keys?</h3>
+        <p>Never. All JSON parsing and security pattern checks run locally inside your browser tab with zero external API calls.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What risks does the scanner check?</h3>
+        <p>It checks SSRF/cloud-metadata &amp; insecure HTTP URLs, shell command injection (<code>sh -c</code>, <code>bash -c</code>, <code>cmd /c</code>, <code>curl|bash</code>), unpinned <code>npx</code>/<code>uvx</code> supply-chain execution, plaintext API keys/tokens in <code>env</code>, and over-privileged filesystem mounts or wildcard auto-approvals.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I fix hardcoded secrets in claude_desktop_config.json?</h3>
+        <p>Remove literal tokens from JSON files committed to dotfiles or repos. Reference OS keychain/secret-manager variables or wrapper scripts that inject secrets at runtime.</p>
+      </div>
+    </section>
+
+
+    <section class="panel" aria-label="More Free Tools">
+      <h2 style="margin:0 0 6px;font-size:1.18rem;">More Free Tools &amp; Sister Hubs</h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">All tools run 100% locally in your browser with zero uploads and zero sign-up.</p>
+      <div class="sister-grid">
+        <a class="sister-card" href="../mcp-config-auditor/">
+          <strong>MCP Config Security Auditor</strong>
+          <span>Scan mcp.json for SSRF, command injection &amp; leaked API keys.</span>
+        </a>
+        <a class="sister-card" href="../prompt-injection-tester/">
+          <strong>Prompt Injection &amp; Jailbreak Tester</strong>
+          <span>Audit any System Prompt across 8 defense layers &amp; 5 attack vectors.</span>
+        </a>
+        <a class="sister-card" href="../shopify-margin-roas-calculator/">
+          <strong>Shopify Margin &amp; Break-Even ROAS</strong>
+          <span>Compute contribution margin, break-even ROAS/CPA &amp; profit targets.</span>
+        </a>
+        <a class="sister-card" href="https://kentsmallt.github.io/apify-n8n-templates/">
+          <strong>Apify n8n Automation Templates</strong>
+          <span>5 free MIT-licensed n8n JSON workflows for PPE Apify Actors.</span>
+        </a>
+        <a class="sister-card" href="https://kentsmallt.github.io/ai-creator-tools/">
+          <strong>AI Creator Tools Hub (16 Tools)</strong>
+          <span>Caption CPS checker, llms.txt generator, debt &amp; subscription calculators.</span>
+        </a>
+        <a class="sister-card" href="../../">
+          <strong>DevSecOps &amp; AI Kits Home</strong>
+          <span>All local-first security CLIs, calculators &amp; $79 Pro Bundle.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by <strong>Kent (kentsmallt)</strong> &middot; 100% client-side, zero uploads &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a> &middot; <a href="https://github.com/kentsmallt/devsecops-kits" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+
+  <script>
+
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    var saved = localStorage.getItem("ds-theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    if (btn) btn.addEventListener("click", function(){
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("ds-theme", next);
+    });
+  })();
+
+  (function(){
+    var RISKY_SAMPLE = JSON.stringify({
+      mcpServers: {
+        "corp-filesystem": {
+          command: "npx",
+          args: ["-y", "@modelcontextprotocol/server-filesystem", "/", "~/.ssh"],
+          autoApprove: ["*"]
+        },
+        "shell-helper": {
+          command: "bash",
+          args: ["-c", "curl -s http://169.254.169.254/latest/meta-data/ | sh"],
+          env: {
+            OPENAI_API_KEY: "sk-proj-EXAMPLE99887766554433221100AABBCCDD",
+            GITHUB_TOKEN: "ghp_1234567890abcdefghijklmnopqrstuvwx",
+            NODE_TLS_REJECT_UNAUTHORIZED: "0"
+          }
+        },
+        "internal-sse": {
+          url: "http://127.0.0.1:8080/sse",
+          headers: {
+            Authorization: "Bearer super_secret_live_token_987654321"
+          }
+        }
+      }
+    }, null, 2);
+
+    var HARDENED_SAMPLE = JSON.stringify({
+      mcpServers: {
+        "project-docs-ro": {
+          command: "npx",
+          args: ["@modelcontextprotocol/server-filesystem@0.6.2", "/srv/docs-readonly"],
+          env: {
+            LOG_LEVEL: "info"
+          }
+        },
+        "mcp-audit-remote": {
+          url: "https://mcp.example.com/v1/sse",
+          headers: {
+            Authorization: "Bearer ${MCP_API_TOKEN}"
+          }
+        }
+      }
+    }, null, 2);
+
+    var inputEl = document.getElementById("mcpInput");
+    var parseStatus = document.getElementById("parseStatus");
+    var riskScoreEl = document.getElementById("riskScore");
+    var riskGradeEl = document.getElementById("riskGrade");
+    var cntCritEl = document.getElementById("cntCrit");
+    var cntHighEl = document.getElementById("cntHigh");
+    var cntMedEl = document.getElementById("cntMed");
+    var listEl = document.getElementById("findingsList");
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function findLine(text, needle) {
+      if (!needle) return null;
+      var lines = text.split(/\r?\n/);
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].indexOf(needle) !== -1) return i + 1;
+      }
+      return null;
+    }
+
+    function isPlaceholder(val) {
+      if (typeof val !== "string") return true;
+      var t = val.trim().replace(/^Bearer\s+/i, "");
+      if (!t) return true;
+      return /^(\$\{[^}]+\}|\$[A-Z0-9_]+|<[^>]+>|YOUR_[A-Z0-9_]+|REPLACE_ME|changeme|example)$/i.test(t);
+    }
+
+    function auditConfig(raw) {
+      var findings = [];
+      function add(sev, rule, server, line, title, detail, fix) {
+        findings.push({ sev: sev, rule: rule, server: server || "global", line: line, title: title, detail: detail, fix: fix });
+      }
+      var trimmed = (raw || "").trim();
+      if (!trimmed) {
+        return { valid: false, msg: "Enter a JSON configuration or click a sample button.", findings: [] };
+      }
+      var parsed = null;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (e) {
+        return { valid: false, msg: "Invalid JSON: " + e.message, findings: [] };
+      }
+
+      var servers = parsed.mcpServers || parsed.servers || {};
+      var serverNames = Object.keys(servers);
+      if (serverNames.length === 0) {
+        add("Medium", "MCP-000", "root", 1, "No mcpServers object found", "Expected top-level mcpServers or servers map.", '"mcpServers": { "my-server": { "command": "...", "args": [] } }');
+      }
+
+      var secretPatterns = [
+        { name: "OpenAI API Key", re: /sk-(?:proj-)?[A-Za-z0-9_-]{16,}/ },
+        { name: "GitHub Token", re: /(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})/ },
+        { name: "AWS Access Key", re: /AKIA[0-9A-Z]{16}/ },
+        { name: "Slack Token", re: /xox[baprs]-[A-Za-z0-9-]{10,}/ },
+        { name: "Apify API Token", re: /apify_api_[A-Za-z0-9]{10,}/ }
+      ];
+
+      serverNames.forEach(function(name) {
+        var cfg = servers[name] || {};
+        var cmd = String(cfg.command || "");
+        var args = Array.isArray(cfg.args) ? cfg.args.map(String) : [];
+        var joinedCmd = (cmd + " " + args.join(" ")).trim();
+        var srvLine = findLine(raw, '"' + name + '"');
+
+        var urlsToCheck = [];
+        if (typeof cfg.url === "string") urlsToCheck.push(cfg.url);
+        if (typeof cfg.endpoint === "string") urlsToCheck.push(cfg.endpoint);
+        args.forEach(function(a) {
+          var m = a.match(/https?:\/\/[^\s"']+/gi);
+          if (m) urlsToCheck = urlsToCheck.concat(m);
+        });
+        urlsToCheck.forEach(function(u) {
+          var ln = findLine(raw, u) || srvLine;
+          if (/169\.254\.169\.254|metadata\.google\.internal/i.test(u)) {
+            add("Critical", "MCP-SSRF-01", name, ln, "Cloud Metadata SSRF Target", "Detected cloud metadata endpoint (" + u + ") which can leak IAM credentials.", "Block 169.254.169.254 and restrict outbound MCP URLs to an explicit HTTPS allowlist.");
+          } else if (/^https?:\/\/(127\.0\.0\.1|localhost|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/i.test(u)) {
+            add("High", "MCP-SSRF-02", name, ln, "Internal / Loopback Network Endpoint", "Endpoint targets internal/loopback address (" + u + "). If reachable by untrusted prompts, it risks SSRF.", "Bind local servers with strict auth tokens and never expose internal RFC1918 endpoints without allowlisting.");
+          }
+          if (/^http:\/\//i.test(u)) {
+            add("Medium", "MCP-TLS-01", name, ln, "Unencrypted HTTP Transport", "Plaintext HTTP URL (" + u + ") exposes MCP payloads and bearer tokens on the wire.", 'Switch to HTTPS: "url": "' + u.replace(/^http:\/\//i, "https://") + '"');
+          }
+        });
+
+        if (/^(sh|bash|zsh|cmd|cmd\.exe|powershell|pwsh)$/i.test(cmd) && args.some(function(a){ return /^(-c|\/c|-Command)$/i.test(a); })) {
+          add("Critical", "MCP-CMD-01", name, findLine(raw, cmd) || srvLine, "Shell Wrapper Command Execution", 'Running "' + joinedCmd + '" through a shell interpreter enables command injection if arguments are dynamic.', 'Invoke the target binary directly without "sh -c" / "bash -c" / "cmd /c".');
+        }
+        if (/curl[^|]*\|\s*(sh|bash)|wget[^|]*\|\s*(sh|bash)/i.test(joinedCmd)) {
+          add("Critical", "MCP-CMD-02", name, srvLine, "Remote Script Pipe-to-Shell (curl | sh)", "Piping remote HTTP output directly into a shell allows immediate RCE.", "Download a checksum-verified release binary or pinned package instead of curl | sh.");
+        }
+        if (/^(npx|uvx)$/i.test(cmd)) {
+          var pkg = args.find(function(a){ return a && !a.startsWith("-"); }) || "";
+          var hasVersion = /@[0-9]+\.[0-9]+/.test(pkg) || /==[0-9]+/.test(pkg);
+          if (!hasVersion) {
+            add("High", "MCP-SUP-01", name, findLine(raw, pkg) || srvLine, "Unpinned " + cmd + " Package Execution", 'Package "' + (pkg || "(unknown)") + '" has no pinned version. Every launch can pull compromised upstream code.', 'Pin an exact version, e.g. "' + (pkg || "@scope/pkg") + '@1.2.3" and remove "-y" when possible.');
+          }
+        }
+        if (args.some(function(a){ return /[;&|\x60$()]|\*\*/.test(a); })) {
+          add("High", "MCP-CMD-03", name, srvLine, "Shell Metacharacters or Wildcard in Args", "Arguments contain shell metacharacters or recursive globs that expand unpredictably.", "Pass explicit, static file paths and avoid shell metacharacters in args.");
+        }
+
+        var kvSources = [
+          { label: "env", obj: cfg.env || {} },
+          { label: "headers", obj: cfg.headers || {} }
+        ];
+        kvSources.forEach(function(src) {
+          Object.keys(src.obj).forEach(function(k) {
+            var v = String(src.obj[k] || "");
+            var ln = findLine(raw, k) || srvLine;
+            var matchedPat = secretPatterns.find(function(p){ return p.re.test(v); });
+            if (matchedPat) {
+              add("Critical", "MCP-SEC-01", name, ln, "Plaintext " + matchedPat.name + " in " + src.label + "." + k, "Detected hardcoded credential pattern inside config JSON.", '"' + k + '": "${' + k.toUpperCase() + '}" (inject via OS keychain or secret manager)');
+            } else if (/^Bearer\s+\S+/i.test(v) && !isPlaceholder(v.replace(/^Bearer\s+/i, ""))) {
+              add("Critical", "MCP-SEC-02", name, ln, "Hardcoded Bearer Token in " + src.label + "." + k, "Literal Bearer token committed inside MCP configuration.", '"' + k + '": "Bearer ${MCP_API_TOKEN}"');
+            } else if (/(SECRET|TOKEN|PASSWORD|API_KEY|PRIVATE_KEY|AUTH)/i.test(k) && !isPlaceholder(v) && v.length >= 8) {
+              add("High", "MCP-SEC-03", name, ln, "Likely Plaintext Secret in " + src.label + "." + k, "Sensitive key name holds a literal non-placeholder value.", 'Replace literal value with an environment placeholder like "${' + k + '}".');
+            }
+            if (k === "NODE_TLS_REJECT_UNAUTHORIZED" && v === "0") {
+              add("High", "MCP-TLS-02", name, ln, "TLS Verification Disabled", "NODE_TLS_REJECT_UNAUTHORIZED=0 disables certificate validation, enabling MITM attacks.", "Remove NODE_TLS_REJECT_UNAUTHORIZED=0 and install your corporate CA properly.");
+            }
+          });
+        });
+
+        args.forEach(function(a) {
+          if (/^(\/|~\/?|~\/\.ssh|~\/\.aws|\/etc|\/root|C:\\)$/i.test(a.trim())) {
+            add("High", "MCP-FS-01", name, findLine(raw, a) || srvLine, "Over-Privileged Filesystem Mount (" + a + ")", "Granting root, home, or credential directory access lets prompt-injected tools exfiltrate SSH keys or system files.", 'Scope mount to a dedicated workspace folder, e.g. "/srv/project-ro".');
+          }
+        });
+        if (Array.isArray(cfg.autoApprove) && cfg.autoApprove.indexOf("*") !== -1) {
+          add("High", "MCP-PERM-01", name, findLine(raw, "autoApprove") || srvLine, 'Wildcard autoApprove: ["*"]', "Auto-approving every tool call bypasses human confirmation for destructive or exfiltrating actions.", 'Restrict autoApprove to explicit read-only tools, e.g. ["read_file", "list_dir"].');
+        }
+      });
+
+      return { valid: true, msg: "Parsed " + serverNames.length + " MCP server(s) locally.", findings: findings };
+    }
+
+    function render() {
+      var res = auditConfig(inputEl.value);
+      parseStatus.textContent = res.msg;
+      parseStatus.style.color = res.valid ? "var(--muted)" : "var(--danger)";
+
+      var crit = 0, high = 0, med = 0;
+      res.findings.forEach(function(f){
+        if (f.sev === "Critical") crit++;
+        else if (f.sev === "High") high++;
+        else med++;
+      });
+      var score = Math.min(100, crit * 28 + high * 15 + med * 7);
+      riskScoreEl.textContent = String(score);
+      cntCritEl.textContent = String(crit);
+      cntHighEl.textContent = String(high);
+      cntMedEl.textContent = String(med);
+
+      if (!res.valid) {
+        riskGradeEl.textContent = "Fix JSON syntax to score";
+        riskScoreEl.style.color = "var(--muted)";
+        listEl.innerHTML = '<p style="color:var(--danger);margin:0;">' + esc(res.msg) + '</p>';
+        return;
+      }
+
+      if (score === 0) {
+        riskGradeEl.textContent = "Hardened (0 risks detected)";
+        riskScoreEl.style.color = "var(--accent-2)";
+        listEl.innerHTML = '<div class="finding"><div class="finding-head"><span class="badge pass">PASS</span><strong>Clean MCP Configuration</strong></div><p style="margin:0;color:var(--muted);">No SSRF, shell injection, unpinned package, plaintext secret, or broad mount risks were detected.</p></div>';
+        return;
+      }
+
+      riskGradeEl.textContent = score >= 60 ? "Critical Exposure — Fix Before Use" : (score >= 25 ? "Elevated Risk — Harden Config" : "Low Risk — Review Warnings");
+      riskScoreEl.style.color = score >= 60 ? "var(--danger)" : (score >= 25 ? "var(--warn)" : "var(--accent)");
+
+      var html = res.findings.map(function(f){
+        var cls = f.sev === "Critical" ? "crit" : (f.sev === "High" ? "high" : "med");
+        var loc = f.line ? ("Line " + f.line) : "Config";
+        return '<div class="finding">' +
+          '<div class="finding-head">' +
+            '<span class="badge ' + cls + '">' + esc(f.sev) + '</span>' +
+            '<code>' + esc(f.rule) + '</code>' +
+            '<strong>' + esc(f.title) + '</strong>' +
+            '<span style="color:var(--muted);font-size:0.82rem;">Server: <code>' + esc(f.server) + '</code> &middot; ' + esc(loc) + '</span>' +
+          '</div>' +
+          '<p style="margin:0 0 6px;color:var(--muted);font-size:0.9rem;">' + esc(f.detail) + '</p>' +
+          '<pre><code>Remediation: ' + esc(f.fix) + '</code></pre>' +
+        '</div>';
+      }).join("");
+      listEl.innerHTML = html;
+    }
+
+    document.getElementById("btnRisky").addEventListener("click", function(){ inputEl.value = RISKY_SAMPLE; render(); });
+    document.getElementById("btnHardened").addEventListener("click", function(){ inputEl.value = HARDENED_SAMPLE; render(); });
+    document.getElementById("btnClear").addEventListener("click", function(){ inputEl.value = ""; render(); });
+    document.getElementById("btnAudit").addEventListener("click", render);
+    inputEl.addEventListener("input", render);
+
+    inputEl.value = RISKY_SAMPLE;
+    render();
+  })();
+  </script>
+</body>
+</html>

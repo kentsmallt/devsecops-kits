@@ -32,8 +32,15 @@
 - [E-Commerce Profit & CRO Command Kit](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit): $19 — Shopify & DTC margin calculator and 40-point CRO scorecard
 - [Full Storefront](https://nutty230.gumroad.com/)
 
+
+## New Free Interactive Funnel Tools (Client-Side)
+- [MCP Config Security Auditor](https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor/): Paste mcp.json or claude_desktop_config.json to scan for SSRF, command injection, unpinned npx, plaintext API keys, and broad FS mounts (CTA: $79 AI DevSecOps Pro Bundle & Apify MCP Security Auditor).
+- [Prompt Injection & Jailbreak Defense Tester](https://kentsmallt.github.io/devsecops-kits/tools/prompt-injection-tester/): Paste any System Prompt to audit 8 defense layers and 5 OWASP LLM01 attack vectors with a copyable guardrail patch (CTA: $29 PromptShield Kit).
+- [Shopify Margin & Break-Even ROAS Calculator](https://kentsmallt.github.io/devsecops-kits/tools/shopify-margin-roas-calculator/): Calculate contribution margin ($ & %), break-even ROAS/CPA, monthly net profit, and 0%-30% target-margin ROAS tables (CTA: $19 E-Commerce Profit & CRO Command Kit).
+
 ## More Free Tools & Sister Hubs
 - [6 Business & Creator Calculators Hub](https://kentsmallt.github.io/devsecops-kits/kits/): Free client-side calculators for e-commerce profit & CRO, SaaS launch/churn, agency pricing, B2B outreach, creator monetization, and solopreneur AI stacks.
+- [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free MIT-licensed n8n JSON workflow templates calling 0xnut6 Pay-Per-Event Apify Actors.
 - [AI Creator Tools Hub](https://kentsmallt.github.io/ai-creator-tools/): Standalone 4-in-1 micro-tools hub (llms.txt Generator, mcp.json Security Linter, Shorts 9:16 Safe-Zone & SRT Cleaner, Shopify Margin Calculator).
 - [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/): Local, MIT-licensed Python FFmpeg MCP server for Claude Desktop and Cursor vertical video workflows.
 - [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page pricing, positioning, and sales battlecard analyzer.
