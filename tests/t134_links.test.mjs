@@ -31,6 +31,8 @@ const TOOL_TARGET = {
   "freelance-rate-invoice-calculator": "freelanceos-pro", // live since 2026-12-24
   "prompt-injection-tester": "promptshield-kit", // live since 2026-12-24
   "ai-readiness-geo-checker": null, // Apify GEO Actor primary CTA + Gumroad store root
+  "mcp-security-scanner": "promptshield-kit",
+  "email-deliverability-checker": null,
 };
 const PAGES = ["index.html", ...fs.readdirSync(path.join(ROOT, "tools")).filter((f) => f.endsWith(".html")).map((f) => "tools/" + f), ...fs.readdirSync(path.join(ROOT, "packs")).filter((f) => f.endsWith(".html")).map((f) => "packs/" + f)];
 

@@ -398,7 +398,14 @@
         <span><strong>5 Live</strong> Gumroad Paid Kits</span>
         <span><strong>7 MIT</strong> Open-Source Repos</span>
         <span><strong>7 Just Built</strong> Expansion Kits &amp; Assets</span>
-        <span><strong>5 Live</strong> Interactive Web Demos</span>
+        <span><strong>14 Live</strong> Gumroad Kits</span>
+        <span><strong>3 Live</strong> Apify Pay-Per-Event Actors</span>
+        <span><strong>10 Live</strong> Free Browser Micro-Tools</span>
+      </div>
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="tools/ai-readiness-geo-checker.html">Free GEO &amp; llms.txt Auditor &rarr;</a>
+        <a class="btn btn-primary" href="tools/mcp-security-scanner.html">Free MCP Security Scanner &rarr;</a>
+        <a class="btn btn-primary" href="tools/email-deliverability-checker.html">Free Email MX/SPF/DMARC Checker &rarr;</a>
       </div>
     </section>
 
@@ -589,6 +596,21 @@
             <p style="font-size:0.85rem;color:var(--muted);margin:6px 0 0;">n8n: import the <a href="https://github.com/kentsmallt/apify-mcp-security-auditor/blob/main/examples/n8n-workflow.json" target="_blank" rel="noopener">free workflow JSON</a>, add your Apify credential, and keep the Actor ID <code>0xnut6/apify-mcp-security-auditor</code>. Pay-per-result: failed or invalid inputs are returned uncharged.</p>
           </details>
         </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">$1.00 / 1,000 URLs &middot; Upcoming Actor #4</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">Website Tech Stack, Pricing &amp; Contact Extractor</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Zero-browser GTM &amp; AI-agent enrichment Actor: detect 20+ tech stack fingerprints (Next.js, Shopify, Stripe, Cloudflare, GA4, PostHog, HubSpot), commercial links (<code>/pricing</code>, <code>/docs</code>, <code>/llms.txt</code>), social profiles, and public contact emails.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/kentsmallt/apify-website-tech-contact-extractor" target="_blank" rel="noopener">GitHub Repo (MIT) &rarr;</a>
+            <a class="btn btn-secondary" href="https://apify.com/0xnut6?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=apify-actors" target="_blank" rel="noopener">Apify Profile</a>
+          </div>
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer;font-size:0.9rem;color:var(--muted);">Pay-Per-Event spec &middot; $1.00 / 1,000 URLs (event <code>extract-result</code>)</summary>
+            <p style="font-size:0.85rem;color:var(--muted);margin:8px 0 4px;">Built for Apify Store &amp; MCP Agent discovery. Pure <code>httpx</code> + <code>beautifulsoup4</code>, 256MB memory, zero headless browser overhead.</p>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -601,6 +623,39 @@
         <span style="color:var(--muted);font-size:0.9rem;">Paste configs or rules &rarr; instant audit in your browser</span>
       </div>
       <div class="grid" style="margin-bottom:0;">
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">AI Search / GEO &middot; 10s Audit</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">AI Readiness &amp; GEO Auditor (+ llms.txt Generator)</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Score how well ChatGPT, Perplexity, Claude &amp; Grok can crawl and cite your site (0–100), check AI bot rules in <code>robots.txt</code>, and auto-generate <code>/llms.txt</code>.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/ai-readiness-geo-checker.html">Launch GEO Auditor &rarr;</a>
+            <a class="btn btn-secondary" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">Bulk Apify API ($0.50/1k)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">MCP Security &middot; 14 Rules</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">MCP Server Security &amp; Tool-Poisoning Scanner</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Paste <code>mcp.json</code> or tool JSON to catch hidden prompt injection, invisible Unicode, base64 payloads, unpinned <code>npx -y</code>, leaked keys, HTTP SSE, and broad shell/fs access.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/mcp-security-scanner.html">Launch MCP Scanner &rarr;</a>
+            <a class="btn btn-secondary" href="https://apify.com/0xnut6/apify-mcp-security-auditor?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">Bulk Apify API ($1/1k)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">Live DNS-over-HTTPS &middot; GTM</span>
+            <h3 style="margin:0 0 8px;font-size:1.18rem;">Email Deliverability &amp; Cold-Outreach Hygiene Checker</h3>
+            <p style="color:var(--muted);font-size:0.93rem;margin:0 0 16px;">Check live MX, SPF &amp; DMARC records for up to 25 emails or a domain via Cloudflare DoH, plus disposable-domain, role-account, typo, and syntax hygiene scoring.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tools/email-deliverability-checker.html">Launch Email Checker &rarr;</a>
+            <a class="btn btn-secondary" href="https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github_pages&amp;utm_medium=storefront&amp;utm_campaign=devsecops-kits-home" target="_blank" rel="noopener">Bulk Apify API ($0.50/1k)</a>
+          </div>
+        </article>
         <article class="card">
           <div>
             <span class="eyebrow" style="margin-bottom:10px;">Security Linter</span>

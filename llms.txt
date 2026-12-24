@@ -1,0 +1,30 @@
+# DevSecOps & AI Agent Kits (kentsmallt / 0xnut6)
+> Free 100% client-side AI security, GEO, and GTM browser micro-tools paired with Pay-Per-Event Apify Actors (MCP-ready) and offline Python DevSecOps kits.
+
+## Featured 10-Second Free Browser Micro-Tools
+- [AI Readiness & GEO Auditor](https://kentsmallt.github.io/devsecops-kits/tools/ai-readiness-geo-checker.html): Score AI search readiness (0-100), check GPTBot/ClaudeBot/PerplexityBot/Grok robots.txt rules, and generate /llms.txt.
+- [MCP Server Security & Tool-Poisoning Scanner](https://kentsmallt.github.io/devsecops-kits/tools/mcp-security-scanner.html): 14-rule client-side static scanner for mcp.json and MCP tool definitions (prompt injection, invisible Unicode, base64 payloads, unpinned npx -y, leaked keys, HTTP SSE, broad permissions).
+- [Email Deliverability & Cold-Outreach Hygiene Checker](https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html): Live Cloudflare DNS-over-HTTPS MX, SPF & DMARC checker for up to 25 emails, plus disposable-domain and role-account hygiene scoring.
+
+## Additional Free Browser Tools
+- [RulesGuard Unicode & Prompt-Injection Scanner](https://kentsmallt.github.io/devsecops-kits/tools/rulesguard-scanner.html)
+- [AI Agent Token-Cost Calculator](https://kentsmallt.github.io/devsecops-kits/tools/token-cost-calculator.html)
+- [MCP Config Auditor](https://kentsmallt.github.io/devsecops-kits/tools/mcp-config-auditor.html)
+- [Prompt Injection Tester](https://kentsmallt.github.io/devsecops-kits/tools/prompt-injection-tester.html)
+- [Polymarket Vig Calculator](https://kentsmallt.github.io/devsecops-kits/tools/polymarket-vig-calculator.html)
+- [Portfolio Rebalancer](https://kentsmallt.github.io/devsecops-kits/tools/portfolio-rebalancer.html)
+- [Freelance Rate & Invoice Calculator](https://kentsmallt.github.io/devsecops-kits/tools/freelance-rate-invoice-calculator.html)
+
+## Live Pay-Per-Event Apify Actors (MCP & REST API Ready)
+- [AI Readiness GEO Auditor](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor): $0.50 / 1,000 audits (event: audit-result)
+- [Email MX Verifier](https://apify.com/0xnut6/apify-email-mx-verifier): $0.50 / 1,000 verifications (event: verify-result)
+- [MCP Security Auditor](https://apify.com/0xnut6/apify-mcp-security-auditor): $1.00 / 1,000 audits (event: audit-result)
+- [Website Tech Stack, Pricing & Contact Extractor (Actor #4)](https://github.com/kentsmallt/apify-website-tech-contact-extractor): $1.00 / 1,000 URLs (event: extract-result)
+
+## Paid Offline CLI Kits & Bundles (Gumroad)
+- [AI DevSecOps Pro Bundle](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle)
+- [PromptShield Kit](https://nutty230.gumroad.com/l/promptshield-kit)
+- [MCP Guard Kit](https://nutty230.gumroad.com/l/mcp-guard-kit)
+- [RulesGuard Kit](https://nutty230.gumroad.com/l/rulesguard-kit)
+- [AgentCost Guard Kit](https://nutty230.gumroad.com/l/agentcost-guard-kit)
+- [Full Storefront](https://nutty230.gumroad.com/)

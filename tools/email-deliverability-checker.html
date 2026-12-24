@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Email Deliverability &amp; Cold-Outreach Hygiene Checker — Live MX, SPF, DMARC</title>
+  <meta name="description" content="Free 100% browser-based Email Deliverability &amp; Cold-Outreach Hygiene Checker. Check live MX records, SPF, DMARC via DNS-over-HTTPS, disposable domains, role accounts, and syntax for up to 25 emails in seconds." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html" />
+  <meta property="og:title" content="Free Email Deliverability &amp; Cold-Outreach Hygiene Checker (Live MX/SPF/DMARC)" />
+  <meta property="og:description" content="Verify up to 25 emails or a domain in 10 seconds with live Cloudflare DNS-over-HTTPS MX, SPF &amp; DMARC checks, disposable-domain filtering, and 0–100 deliverability score." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Email Deliverability & Cold-Outreach Hygiene Checker",
+        "url": "https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Client-side email deliverability and cold-outreach hygiene checker using live Cloudflare DNS-over-HTTPS for MX, SPF, and DMARC records, plus disposable domain, role account, typo, and syntax checks."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does this browser tool check live MX, SPF, and DMARC records without a backend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It queries Cloudflare's public DNS-over-HTTPS JSON API (cloudflare-dns.com/dns-query) directly from your browser to inspect real MX, TXT (SPF), and _dmarc TXT records. If DoH is blocked by a corporate firewall, it gracefully falls back to offline syntax, disposable-domain, and role-account checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I verify 10,000+ emails automatically via API or MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use our Pay-Per-Event Apify Actor (0xnut6/apify-email-mx-verifier, $0.50 per 1,000 verifications) via REST API, n8n, or Claude Code / Cursor via the Apify MCP Server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  <\/script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #b91c1c;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; color: var(--text); font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+    .theme-btn { border: 1px solid var(--border); background: var(--bg-card); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+    .hero { padding: 34px 0 18px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.18; }
+    .subtitle { color: var(--muted); max-width: 780px; margin: 0 0 16px; font-size: 1.02rem; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .preset-btn { border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+    .preset-btn:hover { border-color: var(--accent); }
+    label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+    textarea { width: 100%; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; min-height: 140px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; }
+    .btn-primary:hover { opacity: 0.94; text-decoration: none; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+    .score-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border); margin-bottom: 16px; }
+    .score-num { font-size: 2.8rem; font-weight: 900; line-height: 1; }
+    .grade-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; margin-left: 8px; vertical-align: middle; }
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .pillar { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .pillar h3 { margin: 0 0 6px; font-size: 0.92rem; }
+    .notice { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; background: color-mix(in srgb, var(--warn) 14%, var(--bg-elev)); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border)); display: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--bg-elev); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg-card); }
+    .pill { display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .pill-ok { background: color-mix(in srgb, var(--accent-2) 20%, transparent); color: var(--accent-2); }
+    .pill-warn { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+    .pill-bad { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
+    .code-box { background: #070b16; color: #dbeafe; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; overflow: auto; white-space: pre-wrap; margin: 10px 0 0; }
+    .result-cta { margin-top: 22px; padding: 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), color-mix(in srgb, var(--accent-3) 10%, var(--bg-elev))); }
+    .result-cta h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">&larr; DevSecOps &amp; AI Agent Kits</a>
+      <div class="nav-links">
+        <a href="ai-readiness-geo-checker.html">GEO Auditor</a>
+        <a href="mcp-security-scanner.html">MCP Security</a>
+        <a href="prompt-injection-tester.html">Prompt Injection</a>
+        <a href="https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github_pages&amp;utm_medium=nav&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">Apify Bulk API</a>
+        <button class="theme-btn" id="themeToggle" type="button">Light / Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Live DNS-over-HTTPS (MX / SPF / DMARC) &middot; Up to 25 Emails &middot; Zero Signup</span>
+      <h1>Free Email Deliverability &amp; Cold-Outreach Hygiene Checker</h1>
+      <p class="subtitle">Paste a domain or up to 25 emails to verify live <strong>MX</strong>, <strong>SPF</strong>, and <strong>DMARC</strong> records via Cloudflare DNS-over-HTTPS, flag disposable throwaway domains, role accounts (<code>info@</code>, <code>admin@</code>, <code>noreply@</code>), typo domains, and syntax errors.</p>
+    </section>
+
+    <section class="panel">
+      <div class="preset-row">
+        <span style="font-size:0.84rem;color:var(--muted);font-weight:700;">1-Click Samples:</span>
+        <button class="preset-btn" type="button" data-preset="b2b">Load Clean B2B Sample</button>
+        <button class="preset-btn" type="button" data-preset="risky">Load Risky Outreach List</button>
+        <button class="preset-btn" type="button" data-preset="domain">Load Single Domain (stripe.com)</button>
+        <button class="preset-btn" type="button" id="clearInput">Clear</button>
+      </div>
+
+      <label for="emailInput">Enter a domain (e.g. <code>stripe.com</code>) or paste up to 25 emails (one per line or comma-separated)</label>
+      <textarea id="emailInput" spellcheck="false" placeholder="founder@stripe.com&#10;info@github.com&#10;test@mailinator.com"></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="runCheck" type="button">Check Deliverability (Live DNS) &rarr;</button>
+        <button class="btn btn-secondary" id="copyCsv" type="button">Copy CSV Report</button>
+        <button class="btn btn-secondary" id="copyBadge" type="button">Copy X Score Badge</button>
+      </div>
+    </section>
+
+    <section class="panel" id="resultsPanel">
+      <div class="notice" id="dohNotice"></div>
+      <div class="score-banner">
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted);font-weight:700;text-transform:uppercase;">List Deliverability Hygiene Score</div>
+          <div>
+            <span class="score-num" id="scoreVal">--</span><span style="color:var(--muted);font-weight:700;"> / 100</span>
+            <span class="grade-pill" id="gradePill">READY</span>
+          </div>
+        </div>
+        <div style="max-width:460px;color:var(--muted);font-size:0.92rem;" id="scoreSummary">Click "Check Deliverability" or load a sample to run live MX, SPF, and DMARC checks.</div>
+      </div>
+
+      <div class="pillar-grid" id="summaryGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Input</th>
+              <th>Status</th>
+              <th>MX Record</th>
+              <th>SPF</th>
+              <th>DMARC</th>
+              <th>Hygiene Flags</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="6" style="color:var(--muted);">No checks run yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label for="csvPreview">Copyable CSV Output</label>
+        <pre class="code-box" id="csvPreview"></pre>
+      </div>
+
+      <aside class="result-cta" id="resultCta">
+        <h2>Verifying 10,000+ Cold-Outreach Leads? Automate via API or MCP</h2>
+        <p style="margin:0 0 12px;color:var(--muted);">This free browser checker handles up to 25 emails at a time. For bulk lead lists, CRM enrichment, or AI-agent workflows, use our live <strong>Email MX Verifier on Apify</strong> at <strong>$0.50 per 1,000 verifications</strong> (Pay-Per-Event, JSON/CSV export, n8n &amp; MCP ready).</p>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <a class="btn btn-primary" href="https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">Run Bulk Email MX Verifier on Apify ($0.50 / 1k) &rarr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/0xnut6?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">All Apify Actors (GEO + Email MX + MCP)</a>
+          <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        </div>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;">Copy-Paste Apify REST API &amp; Claude Code / Cursor MCP Snippet</summary>
+          <pre class="code-box" id="apiSnippetBox"># REST API (sync JSON response)
+curl -X POST "https://api.apify.com/v2/acts/0xnut6~apify-email-mx-verifier/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"emails": ["founder@stripe.com", "growth@cloudflare.com"]}'
+
+# Claude Code / Cursor MCP Config
+{
+  "mcpServers": {
+    "apify-email-verifier": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server@0.5.0", "--actors", "0xnut6/apify-email-mx-verifier"],
+      "env": { "APIFY_TOKEN": "${APIFY_TOKEN}" }
+    }
+  }
+}</pre>
+          <button class="btn btn-secondary" id="copySnippet" type="button" style="margin-top:8px;">Copy API / MCP Snippet</button>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot;
+      <a href="https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">Email MX Verifier on Apify</a> &middot;
+      <a href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=email-deliverability-checker" target="_blank" rel="noopener">Gumroad Storefront</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+      });
+    })();
+
+    (function () {
+      const DISPOSABLE = new Set([
+        "mailinator.com", "guerrillamail.com", "guerrillamail.net", "sharklasers.com", "10minutemail.com",
+        "tempmail.com", "temp-mail.org", "yopmail.com", "yopmail.fr", "trashmail.com", "dispostable.com",
+        "getnada.com", "nada.email", "maildrop.cc", "throwawaymail.com", "fakeinbox.com", "mintemail.com",
+        "mytemp.email", "mohmal.com", "emailondeck.com", "burnermail.io", "tempail.com", "tempr.email",
+        "discard.email", "spamgourmet.com", "mailnesia.com", "getairmail.com", "inboxbear.com",
+        "tmpmail.org", "tmpmail.net", "harakirimail.com", "mailcatch.com", "spambog.com", "tmail.ws",
+        "wegwerfmail.de", "trashmail.net", "trashmail.org", "crazymailing.com", "mailsac.com", "moakt.com"
+      ]);
+
+      const ROLE_PREFIXES = new Set([
+        "info", "admin", "administrator", "noreply", "no-reply", "donotreply", "support", "help",
+        "sales", "billing", "hello", "contact", "postmaster", "webmaster", "abuse", "security",
+        "privacy", "legal", "team", "office", "hr", "jobs", "careers", "marketing", "press"
+      ]);
+
+      const TYPO_DOMAINS = {
+        "gmial.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com",
+        "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "hotmial.com": "hotmail.com",
+        "outlok.com": "outlook.com", "icoud.com": "icloud.com", "protonmial.com": "protonmail.com"
+      };
+
+      const PRESETS = {
+        b2b: "alex@stripe.com\npriya@cloudflare.com\ndan@github.com\nsara@linear.app",
+        risky: "alex@stripe.com\ninfo@github.com\nnoreply@cloudflare.com\nlead@mailinator.com\nbroken@@example\njohn@gmial.com\nfounder@nonexistent-domain-991827.invalid",
+        domain: "stripe.com"
+      };
+
+      const els = {
+        input: document.getElementById("emailInput"),
+        runBtn: document.getElementById("runCheck"),
+        scoreVal: document.getElementById("scoreVal"),
+        gradePill: document.getElementById("gradePill"),
+        scoreSummary: document.getElementById("scoreSummary"),
+        summaryGrid: document.getElementById("summaryGrid"),
+        resultsBody: document.getElementById("resultsBody"),
+        csvPreview: document.getElementById("csvPreview"),
+        dohNotice: document.getElementById("dohNotice")
+      };
+
+      const dnsCache = new Map();
+      let lastCsv = "";
+      let lastBadge = "";
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function csvCell(s) {
+        const str = String(s == null ? "" : s);
+        return /[",\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
+      }
+
+      async function queryDoH(name, type) {
+        const key = type + ":" + name.toLowerCase();
+        if (dnsCache.has(key)) return dnsCache.get(key);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const url = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+          const resp = await fetch(url, {
+            headers: { Accept: "application/dns-json" },
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const data = await resp.json();
+          const out = { ok: true, status: data.Status, answers: Array.isArray(data.Answer) ? data.Answer : [] };
+          dnsCache.set(key, out);
+          return out;
+        } catch (err) {
+          clearTimeout(timer);
+          return { ok: false, error: err && err.message ? err.message : "Network/CORS blocked", answers: [] };
+        }
+      }
+
+      function detectProvider(mxHosts) {
+        const joined = mxHosts.join(" ").toLowerCase();
+        if (joined.includes("google") || joined.includes("aspmx")) return "Google Workspace";
+        if (joined.includes("outlook") || joined.includes("protection.outlook")) return "Microsoft 365";
+        if (joined.includes("protonmail")) return "Proton Mail";
+        if (joined.includes("messagingengine")) return "Fastmail";
+        if (joined.includes("zoho")) return "Zoho Mail";
+        if (joined.includes("mimecast")) return "Mimecast";
+        if (joined.includes("proofpoint") || joined.includes("pphosted")) return "Proofpoint";
+        return "Custom MX";
+      }
+
+      function parseEntry(raw) {
+        const trimmed = raw.trim().toLowerCase();
+        if (!trimmed) return null;
+        const isEmail = trimmed.includes("@");
+        if (isEmail) {
+          const emailRe = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+          const validSyntax = emailRe.test(trimmed);
+          const parts = trimmed.split("@");
+          const local = parts[0] || "";
+          const domain = parts.length === 2 ? parts[1] : "";
+          return { input: trimmed, kind: "email", local, domain, validSyntax };
+        } else {
+          const domRe = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+          const cleanDom = trimmed.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+          return { input: cleanDom, kind: "domain", local: "", domain: cleanDom, validSyntax: domRe.test(cleanDom) };
+        }
+      }
+
+      async function inspectDomain(domain) {
+        const [mxRes, txtRes, dmarcRes] = await Promise.all([
+          queryDoH(domain, "MX"),
+          queryDoH(domain, "TXT"),
+          queryDoH("_dmarc." + domain, "TXT")
+        ]);
+
+        const dohBlocked = !mxRes.ok && !txtRes.ok && !dmarcRes.ok;
+        const mxHosts = mxRes.answers
+          .filter(a => a.type === 15 && a.data)
+          .map(a => String(a.data).split(/\s+/).slice(-1)[0].replace(/\.$/, ""));
+        const spfRecords = txtRes.answers
+          .map(a => String(a.data || "").replace(/^"|"$/g, "").replace(/"\s*"/g, ""))
+          .filter(s => /^v=spf1\b/i.test(s));
+        const dmarcRecords = dmarcRes.answers
+          .map(a => String(a.data || "").replace(/^"|"$/g, "").replace(/"\s*"/g, ""))
+          .filter(s => /^v=DMARC1\b/i.test(s));
+
+        const spf = spfRecords[0] || "";
+        const dmarc = dmarcRecords[0] || "";
+        const dmarcPolicy = (dmarc.match(/\bp=(reject|quarantine|none)\b/i) || [])[1] || "";
+
+        return {
+          dohBlocked,
+          hasMx: mxHosts.length > 0,
+          mxHosts,
+          provider: mxHosts.length > 0 ? detectProvider(mxHosts) : "",
+          hasSpf: Boolean(spf),
+          spfStrict: /-all\b/i.test(spf),
+          hasDmarc: Boolean(dmarc),
+          dmarcPolicy: dmarcPolicy.toLowerCase()
+        };
+      }
+
+      function gradeFromScore(score) {
+        if (score >= 90) return { g: "A+", c: "var(--accent-2)" };
+        if (score >= 80) return { g: "A", c: "var(--accent-2)" };
+        if (score >= 68) return { g: "B", c: "var(--accent)" };
+        if (score >= 52) return { g: "C", c: "var(--warn)" };
+        if (score >= 35) return { g: "D", c: "var(--danger)" };
+        return { g: "F", c: "var(--danger)" };
+      }
+
+      async function runCheck() {
+        const raw = els.input.value.trim();
+        if (!raw) {
+          els.input.value = PRESETS.risky;
+        }
+        const tokens = els.input.value
+          .split(/[\r\n,;]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .slice(0, 25);
+
+        els.runBtn.disabled = true;
+        els.runBtn.textContent = "Checking Live DNS...";
+
+        const parsedList = tokens.map(parseEntry).filter(Boolean);
+        const uniqueDomains = [...new Set(parsedList.filter(p => p.validSyntax && p.domain).map(p => p.domain))];
+        const domainMap = new Map();
+
+        await Promise.all(uniqueDomains.map(async d => {
+          domainMap.set(d, await inspectDomain(d));
+        }));
+
+        let anyDohBlocked = false;
+        const rows = parsedList.map(item => {
+          const flags = [];
+          let itemScore = 100;
+          let status = "SAFE";
+          let mxText = "—";
+          let spfText = "—";
+          let dmarcText = "—";
+
+          if (!item.validSyntax) {
+            itemScore = 0;
+            status = "INVALID";
+            flags.push("Invalid syntax");
+          } else {
+            const isDisp = DISPOSABLE.has(item.domain);
+            const typoFix = TYPO_DOMAINS[item.domain];
+            const isRole = item.kind === "email" && ROLE_PREFIXES.has(item.local.split("+")[0]);
+            const dns = domainMap.get(item.domain);
+
+            if (isDisp) { flags.push("Disposable domain"); itemScore -= 65; }
+            if (typoFix) { flags.push("Possible typo -> " + typoFix); itemScore -= 55; }
+            if (isRole) { flags.push("Role account (" + item.local + "@)"); itemScore -= 20; }
+
+            if (dns && dns.dohBlocked) {
+              anyDohBlocked = true;
+              mxText = "DoH blocked";
+              spfText = "DoH blocked";
+              dmarcText = "DoH blocked";
+              flags.push("Live DNS unavailable (offline syntax check only)");
+            } else if (dns) {
+              if (dns.hasMx) {
+                mxText = dns.provider + " (" + dns.mxHosts[0] + ")";
+              } else {
+                mxText = "No MX";
+                flags.push("No MX record (will bounce)");
+                itemScore -= 70;
+              }
+              if (dns.hasSpf) {
+                spfText = dns.spfStrict ? "PASS (-all)" : "PASS (~all)";
+              } else {
+                spfText = "Missing";
+                flags.push("Missing SPF");
+                itemScore -= 10;
+              }
+              if (dns.hasDmarc) {
+                dmarcText = "PASS (p=" + (dns.dmarcPolicy || "set") + ")";
+              } else {
+                dmarcText = "Missing";
+                flags.push("Missing DMARC");
+                itemScore -= 10;
+              }
+            }
+
+            itemScore = Math.max(0, Math.min(100, itemScore));
+            if (itemScore >= 80) status = "SAFE";
+            else if (itemScore >= 45) status = "RISKY";
+            else status = "DO NOT SEND";
+          }
+
+          return { input: item.input, status, score: itemScore, mxText, spfText, dmarcText, flags };
+        });
+
+        els.dohNotice.style.display = anyDohBlocked ? "block" : "none";
+        if (anyDohBlocked) {
+          els.dohNotice.textContent = "Note: Cloudflare DNS-over-HTTPS (cloudflare-dns.com) was unreachable or blocked by your browser/network. Syntax, disposable-domain, typo, and role-account checks still ran locally. Use our Apify Email MX Verifier for server-side DNS checks.";
+        }
+
+        const avgScore = rows.length ? Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length) : 0;
+        const { g, c } = gradeFromScore(avgScore);
+        els.scoreVal.textContent = avgScore;
+        els.scoreVal.style.color = c;
+        els.gradePill.textContent = "GRADE " + g;
+        els.gradePill.style.background = "color-mix(in srgb, " + c + " 18%, transparent)";
+        els.gradePill.style.color = c;
+
+        const safeCnt = rows.filter(r => r.status === "SAFE").length;
+        const riskyCnt = rows.filter(r => r.status === "RISKY").length;
+        const badCnt = rows.filter(r => r.status === "DO NOT SEND" || r.status === "INVALID").length;
+
+        els.scoreSummary.textContent = "Checked " + rows.length + " target(s): " + safeCnt + " safe to send, " + riskyCnt + " risky/role accounts, and " + badCnt + " invalid or bounce-prone entries.";
+
+        els.summaryGrid.innerHTML =
+          '<div class="pillar"><h3>Checked</h3><div style="font-size:1.35rem;font-weight:800;">' + rows.length + ' / 25</div></div>' +
+          '<div class="pillar"><h3>Safe to Send</h3><div style="font-size:1.35rem;font-weight:800;color:var(--accent-2);">' + safeCnt + '</div></div>' +
+          '<div class="pillar"><h3>Risky / Role</h3><div style="font-size:1.35rem;font-weight:800;color:var(--warn);">' + riskyCnt + '</div></div>' +
+          '<div class="pillar"><h3>Bounce / Invalid</h3><div style="font-size:1.35rem;font-weight:800;color:var(--danger);">' + badCnt + '</div></div>';
+
+        els.resultsBody.innerHTML = rows.map(r => {
+          const pCls = r.status === "SAFE" ? "pill-ok" : r.status === "RISKY" ? "pill-warn" : "pill-bad";
+          return "<tr>" +
+            "<td><code>" + esc(r.input) + "</code></td>" +
+            '<td><span class="pill ' + pCls + '">' + esc(r.status) + " (" + r.score + ")</span></td>" +
+            "<td>" + esc(r.mxText) + "</td>" +
+            "<td>" + esc(r.spfText) + "</td>" +
+            "<td>" + esc(r.dmarcText) + "</td>" +
+            "<td>" + (r.flags.length ? esc(r.flags.join("; ")) : '<span style="color:var(--accent-2);">Clean</span>') + "</td>" +
+          "</tr>";
+        }).join("");
+
+        const csvLines = ["input,status,score,mx,spf,dmarc,flags"];
+        for (const r of rows) {
+          csvLines.push([r.input, r.status, r.score, r.mxText, r.spfText, r.dmarcText, r.flags.join("; ")].map(csvCell).join(","));
+        }
+        lastCsv = csvLines.join("\n");
+        els.csvPreview.textContent = lastCsv;
+        lastBadge = "My cold-outreach list scored " + avgScore + "/100 (Grade " + g + ") on the free live MX/SPF/DMARC Email Deliverability Checker: https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html";
+
+        els.runBtn.disabled = false;
+        els.runBtn.textContent = "Check Deliverability (Live DNS) \u2192";
+      }
+
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-preset");
+          els.input.value = PRESETS[k] || PRESETS.risky;
+          runCheck();
+        });
+      });
+
+      document.getElementById("clearInput").addEventListener("click", () => { els.input.value = ""; });
+      els.runBtn.addEventListener("click", runCheck);
+
+      function copyWithFeedback(btnId, getText) {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener("click", async () => {
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(getText());
+            btn.textContent = "Copied!";
+          } catch (_) {
+            btn.textContent = "Copy manually";
+          }
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+
+      copyWithFeedback("copyCsv", () => lastCsv);
+      copyWithFeedback("copyBadge", () => lastBadge);
+      copyWithFeedback("copySnippet", () => document.getElementById("apiSnippetBox").textContent);
+
+      els.input.value = PRESETS.risky;
+      runCheck();
+    })();
+  <\/script>
+</body>
+</html>
