@@ -45,3 +45,9 @@ canvas#preview{width:100%;height:auto;display:block;border-radius:18px;border:1p
 footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
 .faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
 .faq summary{cursor:pointer;font-weight:600}
+
+/* Red-Team QA Round 3: prevent CSS Grid mobile overflow on long table/code cells */
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+.card table{table-layout:fixed;width:100%;word-break:break-word}
+th,td{overflow-wrap:anywhere}
