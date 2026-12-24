@@ -14,9 +14,11 @@
 - [AI Readiness & GEO Auditor on Apify](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor): Bulk AI-readiness audits.
 - [MCP Security Auditor on Apify](https://apify.com/0xnut6/apify-mcp-security-auditor): Bulk MCP configuration and repository security audits.
 - [Shopify Store Intel on Apify](https://apify.com/0xnut6/apify-shopify-store-intel): Shopify competitor prices, catalogs and tech stacks.
+- [E-Commerce Profit & CRO Command Kit on Gumroad](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit): $19 — Shopify & DTC margin calculator and 40-point CRO scorecard.
+- [SecretSweep CI Kit on Gumroad](https://nutty230.gumroad.com/l/secretsweep-ci-kit): $29 Starter / $49 Pro — secret, API-key & PII leak scanner with Git history forensics.
 - [Pro bundles on Gumroad](https://nutty230.gumroad.com/): Kits and automation packs.
 
 ## Optional
 
-- [Source repository](https://github.com/kentsmallt/ai-creator-tools)
+- [Source repository](https://github.com/kentsmallt/devsecops-kits)
 - [Sitemap](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/sitemap.xml)

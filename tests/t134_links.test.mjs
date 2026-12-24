@@ -21,6 +21,9 @@ const LIVE = new Set([
   "pineedge-v6-trader-suite",
   "evalbench-kit",
   "webhookguard-kit",
+  // Round 3: verified live (HTTP 200) on 2026-12-25
+  "secretsweep-ci-kit",
+  "ecommerce-profit-cro-kit",
 ]);
 const TOOL_TARGET = {
   "rulesguard-scanner": "rulesguard-kit",

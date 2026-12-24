@@ -164,7 +164,7 @@
         <a href="rulesguard-scanner.html">RulesGuard Scanner</a>
         <a href="token-cost-calculator.html" style="color:var(--accent)">Token Cost Calc</a>
         <a href="mcp-config-auditor.html">MCP Auditor</a>
-        <a href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">AgentCost Guard Kit ($29)</a>
+        <a href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">AgentCost Guard Kit ($19)</a>
         <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </nav>
     </div>
@@ -245,7 +245,7 @@
         <p id="rcCostText">Cut and cap this context tax across every repo: AgentCost Guard Kit audits always-loaded rules and MCP schemas, sets CI token budgets and spend alerts.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">Get AgentCost Guard Kit ($29) &rarr;</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">Get AgentCost Guard Kit ($19) &rarr;</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/agentcost-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
       </div>
     </aside>
@@ -259,10 +259,10 @@
     <section class="cta-box">
       <div>
         <h2>Audit &amp; Cap Every Repo Automatically with AgentCost Guard</h2>
-        <p>Stop paying for duplicate instructions, stale MCP tool schemas, and runaway agent loops. Get the full <strong>AgentCost Guard Kit ($29)</strong> with CI token budgets, model pricing tables, and spend-alert hooks — or start with our free MIT CLI.</p>
+        <p>Stop paying for duplicate instructions, stale MCP tool schemas, and runaway agent loops. Get the full <strong>AgentCost Guard Kit ($19)</strong> with CI token budgets, model pricing tables, and spend-alert hooks — or start with our free MIT CLI.</p>
       </div>
       <div class="btn-row" style="margin-top:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">Get AgentCost Guard Kit ($29)</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">Get AgentCost Guard Kit ($19)</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/agentcost-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
         <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=token-cost-calculator" target="_blank" rel="noopener">RulesGuard Kit ($29)</a>
       </div>
@@ -358,7 +358,7 @@
       var ids = ["outMonthly","outAnnual","outSavings"];
       function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
       function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
-      function update() { try { var t = (function (v) { return "Your estimate: <strong>" + v("outMonthly") + "/month</strong> (" + v("outAnnual") + "/year) in always-loaded context tax; trimming 40% would save about <strong>" + v("outSavings") + "/year</strong>. Find the bloat per repo and enforce budgets with AgentCost Guard Kit ($29)."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      function update() { try { var t = (function (v) { return "Your estimate: <strong>" + v("outMonthly") + "/month</strong> (" + v("outAnnual") + "/year) in always-loaded context tax; trimming 40% would save about <strong>" + v("outSavings") + "/year</strong>. Find the bloat per repo and enforce budgets with AgentCost Guard Kit ($19)."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
       var mo = new MutationObserver(update);
       ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
       update();

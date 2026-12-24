@@ -7,8 +7,8 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 ## Live Paid Toolkits (Gumroad)
 | Toolkit | Category | Pricing | Store | MIT Lite Repo |
 |---|---|---|---|---|
-| **AgentCost Guard Kit** | LLM Cost & Eval | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [agentcost-guard-lite](https://github.com/kentsmallt/agentcost-guard-lite) |
-| **MCP Guard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [mcp-guard-lite](https://github.com/kentsmallt/mcp-guard-lite) |
+| **AgentCost Guard Kit** | LLM Cost & Eval | $19 / $39 | [Gumroad](https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [agentcost-guard-lite](https://github.com/kentsmallt/agentcost-guard-lite) |
+| **MCP Guard Kit** | AI Agent Security | $19 / $39 | [Gumroad](https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [mcp-guard-lite](https://github.com/kentsmallt/mcp-guard-lite) |
 | **RulesGuard Kit** | AI Agent Security | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [rulesguard-lite](https://github.com/kentsmallt/rulesguard-lite) |
 | **MTF Regime MACD+ADX Quant Suite** | Quant Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [adaptive-macd-adx-mtf](https://github.com/kentsmallt/adaptive-macd-adx-mtf) |
 | **Polymarket Edge Kit** | Prediction Markets | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/polymarket-edge-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [polymarket-edge-scanner-lite](https://github.com/kentsmallt/polymarket-edge-scanner-lite) |
@@ -17,7 +17,7 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 ## New Releases (Live on Gumroad)
 | Product | Category | Pricing | Store | Free / Preview |
 |---|---|---|---|---|
-| **$99 All-Access AI DevSecOps Pro Bundle** | 4 Pro Suites | $99 | [Gumroad](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | — |
+| **$79 All-Access AI DevSecOps Pro Bundle** | 7 Pro Kits | $79 | [Gumroad](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | — |
 | **PromptShield Kit** | AI Agent Security | $29 | [Gumroad](https://nutty230.gumroad.com/l/promptshield-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [promptshield-lite](https://github.com/kentsmallt/promptshield-lite) |
 | **EvalBench Kit** | LLM Cost & Eval | $29 | [Gumroad](https://nutty230.gumroad.com/l/evalbench-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [evalbench-lite](https://github.com/kentsmallt/evalbench-lite) |
 | **WebhookGuard Kit** | AppSec / Webhooks | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/webhookguard-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [webhookguard-lite](https://github.com/kentsmallt/webhookguard-lite) |
@@ -26,8 +26,10 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 | **FreelanceOS Pro** | Freelance Finance | $24 / $49 | [Gumroad](https://nutty230.gumroad.com/l/freelanceos-pro?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [preview](https://kentsmallt.github.io/devsecops-kits/packs/freelanceos-pro.html) |
 | **ViralMotion Pro** | Vertical Video Pack | $19 / $39 | [Gumroad](https://nutty230.gumroad.com/l/viralmotion-pro?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [preview](https://kentsmallt.github.io/devsecops-kits/packs/viralmotion-pro.html) |
 | **TactileOS Studio SFX** | Sound Effects | $9 / $19 | [Gumroad](https://nutty230.gumroad.com/l/tactileos-studio-sfx?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [preview](https://kentsmallt.github.io/devsecops-kits/packs/tactileos-sfx.html) |
+| **E-Commerce Profit & CRO Command Kit** | Shopify / DTC Profit & CRO | $19 | [Gumroad](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | [free margin calculator](https://kentsmallt.github.io/devsecops-kits/tools/ai-creator-tools/shopify-margin-calc/) |
+| **SecretSweep CI Kit** | DevSecOps CI | $29 / $49 | [Gumroad](https://nutty230.gumroad.com/l/secretsweep-ci-kit?utm_source=github&utm_medium=readme&utm_campaign=devsecops-kits) | — |
 
-Coming next: SecretSweep CI Kit ($29 / $49), ProLoop 30 Motion Pack ($19 / $39), PolyEdge Pro Chrome extension ($15).
+Coming next: ProLoop 30 Motion Pack ($19 / $39), PolyEdge Pro Chrome extension ($15).
 
 ## New MIT Open-Source Kits
 - [promptshield-lite](https://github.com/kentsmallt/promptshield-lite) — AI Agent tool-call firewall & OWASP LLM fuzzer

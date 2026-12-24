@@ -151,7 +151,7 @@
         <a href="rulesguard-scanner.html">RulesGuard Scanner</a>
         <a href="token-cost-calculator.html">Token Cost Calc</a>
         <a href="mcp-config-auditor.html" style="color:var(--accent)">MCP Auditor</a>
-        <a href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">MCP Guard Kit ($29)</a>
+        <a href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">MCP Guard Kit ($19)</a>
         <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </nav>
     </div>
@@ -203,7 +203,7 @@
         <p id="rcMcpText">Audit every MCP config and live tool manifest in CI: MCP Guard Kit detects tool-description poisoning, pins versions, and exports SARIF for GitHub Security.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($29) &rarr;</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($19) &rarr;</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/mcp-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
       </div>
     </aside>
@@ -212,10 +212,10 @@
     <section class="cta-box">
       <div>
         <h2>Full MCP Tool-Manifest Poisoning &amp; CI Gate with MCP Guard Kit</h2>
-        <p>Inspect live tool descriptions for shadow-prompt poisoning, pin SHA/semver versions, generate SARIF reports for GitHub Security, and enforce allowlists across teams with <strong>MCP Guard Kit ($29)</strong>.</p>
+        <p>Inspect live tool descriptions for shadow-prompt poisoning, pin SHA/semver versions, generate SARIF reports for GitHub Security, and enforce allowlists across teams with <strong>MCP Guard Kit ($19)</strong>.</p>
       </div>
       <div class="btn-row" style="margin-top:0;">
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($29)</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/mcp-guard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=mcp-config-auditor" target="_blank" rel="noopener">Get MCP Guard Kit ($19)</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/mcp-guard-lite" target="_blank" rel="noopener">Free MIT CLI</a>
       </div>
     </section>
@@ -350,7 +350,7 @@
       var ids = ["mScore","mServers","mTotal","mCrit"];
       function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
       function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
-      function update() { try { var t = (function (v, n) { var s = n(v("mServers")), t = n(v("mTotal")), c = n(v("mCrit")); if (!s) return "Paste an <code>mcp.json</code> and click Audit Config. MCP Guard Kit ($29) then scales this audit to every config and live tool manifest in CI, with SARIF output."; if (!t) return "Score " + v("mScore") + " across " + s + " server" + (s === 1 ? "" : "s") + " with no findings. Keep new MCP servers this clean: MCP Guard Kit ($29) gates configs and live tool manifests in CI."; return "<strong>Score " + v("mScore") + "</strong> &mdash; " + t + " finding" + (t === 1 ? "" : "s") + (c ? ", " + c + " critical/high" : "") + " across " + s + " server" + (s === 1 ? "" : "s") + ". Fix them once, then enforce the policy everywhere with MCP Guard Kit ($29): CI gate, tool-poisoning checks and SARIF."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      function update() { try { var t = (function (v, n) { var s = n(v("mServers")), t = n(v("mTotal")), c = n(v("mCrit")); if (!s) return "Paste an <code>mcp.json</code> and click Audit Config. MCP Guard Kit ($19) then scales this audit to every config and live tool manifest in CI, with SARIF output."; if (!t) return "Score " + v("mScore") + " across " + s + " server" + (s === 1 ? "" : "s") + " with no findings. Keep new MCP servers this clean: MCP Guard Kit ($19) gates configs and live tool manifests in CI."; return "<strong>Score " + v("mScore") + "</strong> &mdash; " + t + " finding" + (t === 1 ? "" : "s") + (c ? ", " + c + " critical/high" : "") + " across " + s + " server" + (s === 1 ? "" : "s") + ". Fix them once, then enforce the policy everywhere with MCP Guard Kit ($19): CI gate, tool-poisoning checks and SARIF."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
       var mo = new MutationObserver(update);
       ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
       update();
