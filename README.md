@@ -27,3 +27,11 @@ Zero-dependency, offline-first CLI suites for AI Agent Security, LLM Cost & Eval
 ## New Free MIT Tools (Just Built)
 - [webhookguard-lite](https://github.com/kentsmallt/webhookguard-lite) — Zero-dependency webhook signature verifier for Stripe, GitHub & Shopify
 - [rulesguard-vscode](https://github.com/kentsmallt/rulesguard-vscode) — VS Code linter for hidden Unicode, bidi overrides & prompt injection in AI rule files ([download .vsix v1.0.0](https://github.com/kentsmallt/rulesguard-vscode/releases/tag/v1.0.0))
+
+## Open-Source Apify Actors, Micro-APIs & Free n8n Templates
+| Project | What it does | Source (MIT) | Free n8n template |
+|---|---|---|---|
+| **AI-Readiness & GEO Auditor** | Bulk AI-readiness / GEO / llms.txt / hidden prompt-injection audit for websites | [apify-ai-readiness-geo-auditor](https://github.com/kentsmallt/apify-ai-readiness-geo-auditor) | [n8n workflow](https://github.com/kentsmallt/apify-ai-readiness-geo-auditor/blob/main/examples/n8n-workflow.json) |
+| **Bulk Email & MX Verifier** | MX / SPF / DMARC / disposable / typo / deliverability checks for emails and domains | [apify-email-mx-verifier](https://github.com/kentsmallt/apify-email-mx-verifier) | [n8n workflow](https://github.com/kentsmallt/apify-email-mx-verifier/blob/main/examples/n8n-workflow.json) |
+| **MCP Security Auditor** | Tool poisoning, leaked secrets (redacted), unpinned packages in MCP configs, repos and URLs | [apify-mcp-security-auditor](https://github.com/kentsmallt/apify-mcp-security-auditor) | [n8n workflow](https://github.com/kentsmallt/apify-mcp-security-auditor/blob/main/examples/n8n-workflow.json) |
+| **DevSecOps Micro-APIs** | All three engines as one FastAPI service with OpenAPI 3.1 for API.market / RapidAPI | [devsecops-micro-apis](https://github.com/kentsmallt/devsecops-micro-apis) | [openapi.json](https://github.com/kentsmallt/devsecops-micro-apis/blob/main/openapi.json) |
