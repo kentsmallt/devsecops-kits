@@ -203,11 +203,11 @@
     <aside class="result-cta" id="rcFree" data-result-cta aria-live="polite">
       <div>
         <span class="rc-kicker">Next step after this rate</span>
-        <p id="rcFreeText">Turn this rate into a client-ready quote and invoice with FreelanceOS Pro (offline 5-currency invoice studio + Excel finance workbook). Not listed yet &mdash; preview it, or browse all Pro kits on Gumroad.</p>
+        <p id="rcFreeText">Turn this rate into a client-ready quote and invoice with FreelanceOS Pro (offline 5-currency invoice studio + Excel finance workbook). Preview it, or get it directly on Gumroad.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="../packs/freelanceos-pro.html">Preview FreelanceOS Pro &rarr;</a>
-        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=freelance-rate-invoice-calculator" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/freelanceos-pro?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=freelance-rate-invoice-calculator" target="_blank" rel="noopener">Get FreelanceOS Pro ($24)</a>
       </div>
     </aside>
 
@@ -250,11 +250,11 @@
     <section class="cta-box">
       <div>
         <h2>Quoted the project? Send the invoice with FreelanceOS Pro</h2>
-        <p>FreelanceOS Pro pairs an offline 5-currency invoice &amp; quote PDF studio (USD, TWD, EUR, GBP, JPY) with a 5-tab Excel finance &amp; CRM workbook (310 live formulas) and, in Pro, 10 B2B proposal, SOW, change-order and late-invoice templates. Starter $24 &middot; Pro $49 &middot; launching on Gumroad.</p>
+        <p>FreelanceOS Pro pairs an offline 5-currency invoice &amp; quote PDF studio (USD, TWD, EUR, GBP, JPY) with a 5-tab Excel finance &amp; CRM workbook (310 live formulas) and, in Pro, 10 B2B proposal, SOW, change-order and late-invoice templates. Starter $24 &middot; Pro $49 &middot; live on Gumroad.</p>
       </div>
       <div class="btn-row" style="margin:0;">
         <a class="btn btn-primary" href="../packs/freelanceos-pro.html">See FreelanceOS Pro ($24 / $49) &rarr;</a>
-        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=freelance-rate-invoice-calculator" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/freelanceos-pro?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=freelance-rate-invoice-calculator" target="_blank" rel="noopener">Get FreelanceOS Pro ($24)</a>
       </div>
     </section>
 
@@ -470,7 +470,7 @@ function frConvert(amount, from, to, perUsd) {
       var ids = ["mHourly","mDay","mQuote"];
       function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
       function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
-      function update() { try { var t = (function (v) { return "Your numbers: <strong>" + v("mHourly") + "/hour</strong>, " + v("mDay") + "/day, project quote <strong>" + v("mQuote") + "</strong>. Send it as a branded quote and invoice with FreelanceOS Pro. Not listed yet &mdash; preview it, or browse all Pro kits on Gumroad."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      function update() { try { var t = (function (v) { return "Your numbers: <strong>" + v("mHourly") + "/hour</strong>, " + v("mDay") + "/day, project quote <strong>" + v("mQuote") + "</strong>. Send it as a branded quote and invoice with FreelanceOS Pro. Preview it, or get it directly on Gumroad."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
       var mo = new MutationObserver(update);
       ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
       update();

@@ -253,11 +253,11 @@
     <aside class="result-cta" id="rcRebal" data-result-cta aria-live="polite">
       <div>
         <span class="rc-kicker">Next step after this rebalance</span>
-        <p id="rcRebalText">Automate this rebalance from the command line with the free MIT AlphaBalance Lite CLI and offline dashboard. AlphaBalance Pro is not listed yet &mdash; browse all Pro kits on Gumroad.</p>
+        <p id="rcRebalText">Automate this rebalance from the command line with the free MIT AlphaBalance Lite CLI and offline dashboard. For the full 5-tab Excel workbook with tax lots and Monte Carlo, get AlphaBalance Pro.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT) &rarr;</a>
-        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/alphabalance-pro?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Get AlphaBalance Pro ($19)</a>
       </div>
     </aside>
 
@@ -265,11 +265,11 @@
     <section class="cta-box">
       <div>
         <h2>Need Python CLI Automation &amp; Tax-Lot Simulation?</h2>
-        <p>Clone the free MIT open-source <strong>AlphaBalance Lite</strong> (Python stdlib CLI + offline HTML5 dashboard). <strong>AlphaBalance Pro</strong> (5-tab Excel workbook with tax lots and DCA scenarios) is not listed yet &mdash; browse all Pro kits on Gumroad to see what is live on nutty230.gumroad.com today.</p>
+        <p>Clone the free MIT open-source <strong>AlphaBalance Lite</strong> (Python stdlib CLI + offline HTML5 dashboard). <strong>AlphaBalance Pro</strong> (5-tab Excel workbook with tax lots and DCA scenarios) is live on Gumroad.</p>
       </div>
       <div class="btn-row" style="margin:0;">
         <a class="btn btn-primary" href="https://github.com/kentsmallt/alphabalance-lite" target="_blank" rel="noopener">AlphaBalance Lite (MIT GitHub) &rarr;</a>
-        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/alphabalance-pro?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Get AlphaBalance Pro ($19)</a>
         <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/mtf-regime-macd-adx-quant-suite?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=portfolio-rebalancer" target="_blank" rel="noopener">Related: MTF MACD+ADX Quant Suite ($29)</a>
       </div>
     </section>
@@ -539,7 +539,7 @@
       var ids = ["mTotalBuy","mTotalSell","mMaxDrift","mcDd"];
       function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
       function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
-      function update() { try { var t = (function (v) { return "This plan: buys <strong>" + v("mTotalBuy") + "</strong>, sells <strong>" + v("mTotalSell") + "</strong>, max drift <strong>" + v("mMaxDrift") + "</strong>; simulated median/P95 max drawdown <strong>" + v("mcDd") + "</strong>. Repeat it across portfolios with the free MIT AlphaBalance Lite CLI. AlphaBalance Pro is not listed yet &mdash; browse all Pro kits on Gumroad."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      function update() { try { var t = (function (v) { return "This plan: buys <strong>" + v("mTotalBuy") + "</strong>, sells <strong>" + v("mTotalSell") + "</strong>, max drift <strong>" + v("mMaxDrift") + "</strong>; simulated median/P95 max drawdown <strong>" + v("mcDd") + "</strong>. Repeat it across portfolios with the free MIT AlphaBalance Lite CLI. For the full 5-tab Excel workbook with tax lots and Monte Carlo, get AlphaBalance Pro."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
       var mo = new MutationObserver(update);
       ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
       update();

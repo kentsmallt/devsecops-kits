@@ -11,15 +11,25 @@ const LIVE = new Set([
   "agentcost-guard-kit",
   "mcp-guard-kit",
   "rulesguard-kit",
+  // Batch 1 & 2 products verified live via /l/<slug>.json on 2026-12-25
+  "ai-devsecops-pro-bundle",
+  "freelanceos-pro",
+  "viralmotion-pro",
+  "alphabalance-pro",
+  "tactileos-studio-sfx",
+  "promptshield-kit",
+  "pineedge-v6-trader-suite",
+  "evalbench-kit",
+  "webhookguard-kit",
 ]);
 const TOOL_TARGET = {
   "rulesguard-scanner": "rulesguard-kit",
   "token-cost-calculator": "agentcost-guard-kit",
   "mcp-config-auditor": "mcp-guard-kit",
   "polymarket-vig-calculator": "polymarket-edge-kit",
-  "portfolio-rebalancer": null, // AlphaBalance Pro not live -> store root
-  "freelance-rate-invoice-calculator": null, // FreelanceOS Pro not live -> store root
-  "prompt-injection-tester": null, // PromptShield Pro not live -> store root
+  "portfolio-rebalancer": "alphabalance-pro", // live since 2026-12-24
+  "freelance-rate-invoice-calculator": "freelanceos-pro", // live since 2026-12-24
+  "prompt-injection-tester": "promptshield-kit", // live since 2026-12-24
   "ai-readiness-geo-checker": null, // Apify GEO Actor primary CTA + Gumroad store root
 };
 const PAGES = ["index.html", ...fs.readdirSync(path.join(ROOT, "tools")).filter((f) => f.endsWith(".html")).map((f) => "tools/" + f), ...fs.readdirSync(path.join(ROOT, "packs")).filter((f) => f.endsWith(".html")).map((f) => "packs/" + f)];
@@ -99,5 +109,34 @@ test("links: internal hrefs resolve to existing files", () => {
 test("scripts: every inline script on tool and pack pages parses", () => {
   for (const p of PAGES) {
     for (const m of read(p).matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) new Function(m[1]);
+  }
+});
+
+const NEW_RELEASES = ["ai-devsecops-pro-bundle","promptshield-kit","evalbench-kit","webhookguard-kit","pineedge-v6-trader-suite","alphabalance-pro","freelanceos-pro","viralmotion-pro","tactileos-studio-sfx"];
+test("links: new-releases section features all 9 Batch 1 & 2 Gumroad products", () => {
+  const h = read("index.html");
+  const sec = h.slice(h.indexOf('id="new-releases"'), h.indexOf('id="open-source-apis"'));
+  for (const slug of NEW_RELEASES) assert.ok(sec.includes("/l/" + slug + "?"), "new-releases missing " + slug);
+});
+
+test("links: Apify section links all 3 published Apify Store actors with API example", () => {
+  const h = read("index.html");
+  const a0 = h.indexOf('id="apify-actors"');
+  const sec = h.slice(a0, h.indexOf('id="tools"', a0));
+  for (const a of ["apify-ai-readiness-geo-auditor", "apify-email-mx-verifier", "apify-mcp-security-auditor"]) {
+    assert.ok(sec.includes('href="https://apify.com/0xnut6/' + a), "missing Apify Store link " + a);
+    assert.ok(sec.includes("https://api.apify.com/v2/acts/0xnut6~" + a + "/run-sync-get-dataset-items"), "missing API example " + a);
+  }
+  assert.ok(!sec.includes("apify.com/actor-badge"), "official actor badge 404s while listing is pending");
+});
+
+test("links: live Batch 1 & 2 products are no longer labelled as launching", () => {
+  const h = read("index.html");
+  for (const name of ["PromptShield Kit</h3>", "EvalBench Kit</h3>", "WebhookGuard Kit v1.0</h3>"]) {
+    const i = h.indexOf(name); const card = h.slice(h.lastIndexOf("<article", i), i);
+    assert.ok(!/pill launching/.test(card), name + " still says launching");
+  }
+  for (const pg of ["packs/freelanceos-pro.html", "packs/tactileos-sfx.html", "packs/viralmotion-pro.html"]) {
+    assert.ok(!/Launching on (our )?Gumroad/.test(read(pg)), pg + " still says launching");
   }
 });

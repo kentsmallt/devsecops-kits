@@ -201,12 +201,12 @@
     <aside class="result-cta" id="rcPi" data-result-cta aria-live="polite">
       <div>
         <span class="rc-kicker">Next step after this scan</span>
-        <p id="rcPiText">Defend agents at runtime with the free MIT PromptShield Lite tool-call firewall, or lint rule files in CI with RulesGuard Kit ($29). PromptShield Pro is not listed yet &mdash; browse all Pro kits on Gumroad.</p>
+        <p id="rcPiText">Defend agents at runtime with the free MIT PromptShield Lite tool-call firewall, or lint rule files in CI with RulesGuard Kit ($29). For the OWASP LLM regression suite and policy fuzzer, get PromptShield Kit.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-secondary" href="https://nutty230.gumroad.com/l/rulesguard-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=prompt-injection-tester" target="_blank" rel="noopener">Related: RulesGuard Kit ($29)</a>
         <a class="btn btn-secondary" href="https://github.com/kentsmallt/promptshield-lite" target="_blank" rel="noopener">PromptShield Lite (MIT)</a>
-        <a class="btn btn-primary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=prompt-injection-tester" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        <a class="btn btn-primary" href="https://nutty230.gumroad.com/l/promptshield-kit?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=prompt-injection-tester" target="_blank" rel="noopener">Get PromptShield Kit ($29)</a>
       </div>
     </aside>
 
@@ -437,7 +437,7 @@ function piHighlight(text, findings) {
       var ids = ["mScore"];
       function val(i) { var e = document.getElementById(i); return e ? (e.textContent || "").trim() : ""; }
       function num(s) { var n = parseFloat(String(s).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
-      function update() { try { var t = (function (v) { return "Risk score for this text: <strong>" + v("mScore") + "</strong>. Put the same checks in front of your agent&rsquo;s tool calls with the free MIT PromptShield Lite, and scan rule files in CI with RulesGuard Kit ($29). PromptShield Pro is not listed yet &mdash; browse all Pro kits on Gumroad."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
+      function update() { try { var t = (function (v) { return "Risk score for this text: <strong>" + v("mScore") + "</strong>. Put the same checks in front of your agent&rsquo;s tool calls with the free MIT PromptShield Lite, and scan rule files in CI with RulesGuard Kit ($29). For the OWASP LLM regression suite and policy fuzzer, get PromptShield Kit."; })(val, num); if (t && out.innerHTML !== t) out.innerHTML = t; } catch (e) {} }
       var mo = new MutationObserver(update);
       ids.forEach(function (i) { var e = document.getElementById(i); if (e) mo.observe(e, { childList: true, characterData: true, subtree: true }); });
       update();
