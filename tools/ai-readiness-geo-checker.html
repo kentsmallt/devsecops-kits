@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free AI Readiness &amp; GEO Auditor — llms.txt, AI Bots &amp; Schema Score</title>
+  <meta name="description" content="Free 100% client-side AI Readiness &amp; GEO Auditor. Paste your robots.txt, HTML head, or llms.txt to score ChatGPT, Perplexity, Claude &amp; Grok citation readiness (0–100) and auto-generate llms.txt." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/ai-readiness-geo-checker.html" />
+  <meta property="og:title" content="Free AI Readiness &amp; GEO Auditor — Check Your 0–100 AI Search Score" />
+  <meta property="og:description" content="Check if ChatGPT, Perplexity, Claude &amp; Grok can crawl and cite your site. Instant 0–100 GEO score, AI crawler check, JSON-LD audit, and 1-click llms.txt generator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/ai-readiness-geo-checker.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free AI Readiness & GEO Auditor",
+        "url": "https://kentsmallt.github.io/devsecops-kits/tools/ai-readiness-geo-checker.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Client-side Generative Engine Optimization (GEO) checker that audits AI crawler access (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot), llms.txt structure, JSON-LD Schema, and citation-ready metadata."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is AI Readiness / GEO (Generative Engine Optimization)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GEO measures how easily AI answer engines like ChatGPT Search, Perplexity, Claude, and Grok can crawl, parse, and cite your website. Key signals include allowing AI search bots in robots.txt, publishing an /llms.txt file, valid JSON-LD structured data, and concise answer-first metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I audit 1,000+ URLs or connect this to Claude Code / Cursor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use our Pay-Per-Event Apify Actor (0xnut6/apify-ai-readiness-geo-auditor, $0.50 per 1,000 audits) via REST API or the Apify MCP Server directly inside Claude Code, Cursor, or Hermes Agent."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #b91c1c;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); }
+    .brand-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-3)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.85rem; }
+    .theme-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .hero { padding: 34px 0 20px; }
+    .eyebrow { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3.6vw, 2.45rem); line-height: 1.18; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); max-width: 780px; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    textarea, input[type="text"] { width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.45; }
+    textarea { min-height: 150px; resize: vertical; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 15px; border-radius: 9px; font-weight: 700; font-size: 0.88rem; border: 1px solid transparent; cursor: pointer; text-decoration: none !important; }
+    .btn-primary { background: var(--accent); color: #041322; }
+    [data-theme="light"] .btn-primary { color: #fff; }
+    .btn-success { background: var(--accent-2); color: #052e16; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .score-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border); margin-bottom: 16px; }
+    .score-num { font-size: 2.8rem; font-weight: 900; line-height: 1; }
+    .grade-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; margin-left: 10px; vertical-align: middle; }
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .pillar { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .pillar h3 { margin: 0 0 6px; font-size: 0.92rem; color: var(--muted); }
+    .pillar .pts { font-size: 1.45rem; font-weight: 800; }
+    .finding { padding: 10px 12px; border-radius: 9px; margin-bottom: 8px; font-size: 0.9rem; border-left: 4px solid var(--accent); background: var(--bg-elev); }
+    .finding.pass { border-left-color: var(--accent-2); }
+    .finding.warn { border-left-color: var(--warn); }
+    .finding.fail { border-left-color: var(--danger); }
+    .result-cta { margin-top: 20px; padding: 20px; border-radius: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 14%, var(--bg-card))); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border)); }
+    .result-cta h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    pre.code-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 0.8rem; margin: 10px 0; }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html"><span class="brand-badge">DS</span><span>DevSecOps &amp; AI Agent Kits</span></a>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="../index.html#apify-actors" style="font-weight:600;font-size:0.9rem;">Apify MCP APIs</a>
+        <a href="../index.html#tools" style="font-weight:600;font-size:0.9rem;">All Free Tools</a>
+        <button class="theme-btn" id="themeToggle" type="button">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side &middot; Zero Signup &middot; Instant 0–100 GEO Score</span>
+      <h1>Free AI Readiness &amp; GEO Auditor (<code>llms.txt</code>, AI Bots &amp; Schema)</h1>
+      <p class="subtitle">Will ChatGPT Search, Perplexity, Claude, and Grok cite your website? Paste your <code>robots.txt</code>, HTML <code>&lt;head&gt;</code>, and optional <code>llms.txt</code> below — get your 0–100 GEO score, fix list, and auto-generated <code>llms.txt</code> in under 1 second.</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="presetGood" type="button">Load Preset: AI-Ready SaaS</button>
+        <button class="btn btn-secondary" id="presetAvg" type="button">Load Preset: Typical Startup</button>
+        <button class="btn btn-secondary" id="presetBlocked" type="button">Load Preset: AI-Blocked Site</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="margin-bottom:14px;">
+        <label for="siteUrl">Site URL (used for score badge &amp; generated <code>llms.txt</code>)</label>
+        <input id="siteUrl" type="text" value="https://example-saas.com" placeholder="https://yourdomain.com" />
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="robotsInput">1. <code>robots.txt</code> content</label>
+          <textarea id="robotsInput" placeholder="Paste your robots.txt..."></textarea>
+        </div>
+        <div>
+          <label for="htmlInput">2. HTML <code>&lt;head&gt;</code> &amp; opening markup (title, meta, JSON-LD, H1)</label>
+          <textarea id="htmlInput" placeholder="Paste your page HTML <head> and <h1>..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="llmsInput">3. <code>/llms.txt</code> content (leave blank if you don't have one yet)</label>
+        <textarea id="llmsInput" style="min-height:95px;" placeholder="# Site Name&#10;> One-line summary..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="runAudit" type="button">Run GEO Audit &rarr;</button>
+        <button class="btn btn-secondary" id="copyShare" type="button">Copy X Share Score Badge</button>
+        <button class="btn btn-secondary" id="copyLlms" type="button">Copy Auto-Generated llms.txt</button>
+      </div>
+    </section>
+
+    <section class="panel" id="resultsPanel">
+      <div class="score-banner">
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted);font-weight:700;text-transform:uppercase;">AI Search Readiness (GEO) Score</div>
+          <div>
+            <span class="score-num" id="scoreVal">--</span><span style="color:var(--muted);font-weight:700;"> / 100</span>
+            <span class="grade-pill" id="gradePill">READY</span>
+          </div>
+        </div>
+        <div style="max-width:440px;color:var(--muted);font-size:0.92rem;" id="scoreSummary">Click "Run GEO Audit" or load a preset to inspect your AI citation readiness.</div>
+      </div>
+
+      <div class="pillar-grid" id="pillarGrid"></div>
+      <div id="findingsList"></div>
+
+      <div style="margin-top:16px;">
+        <label for="generatedLlms">Auto-Generated <code>/llms.txt</code> Starter (ready to upload to your site root)</label>
+        <pre class="code-box" id="generatedLlms"></pre>
+      </div>
+
+      <aside class="result-cta" id="resultCta">
+        <h2>Need to Audit 1,000+ Live URLs Automatically (or Inside Claude Code / Cursor)?</h2>
+        <p style="margin:0 0 12px;color:var(--muted);">This browser checker audits one pasted snippet at a time. Our live <strong>Pay-Per-Event Apify Actor</strong> crawls real domains, fetches <code>robots.txt</code>, <code>/llms.txt</code>, live HTTP headers, Schema.org JSON-LD, and outputs structured JSON/CSV for <strong>$0.50 per 1,000 URLs</strong> — or connect it directly to your AI agent via Apify MCP Server.</p>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <a class="btn btn-primary" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=ai-readiness-geo-checker" target="_blank" rel="noopener">Run Bulk GEO Auditor on Apify ($0.50 / 1k) &rarr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/0xnut6?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=ai-readiness-geo-checker" target="_blank" rel="noopener">All 3 Apify Actors (GEO + Email MX + MCP)</a>
+          <a class="btn btn-secondary" href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=ai-readiness-geo-checker" target="_blank" rel="noopener">Browse all Pro kits on Gumroad</a>
+        </div>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;">Copy-Paste Claude Code / Cursor / Hermes MCP Config (All 3 Paid Apify Actors)</summary>
+          <pre class="code-box" id="mcpConfigBox">{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "0xnut6/apify-ai-readiness-geo-auditor,0xnut6/apify-email-mx-verifier,0xnut6/apify-mcp-security-auditor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  }
+}</pre>
+          <button class="btn btn-secondary" id="copyMcp" type="button">Copy MCP Config JSON</button>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Part of <a href="../index.html">DevSecOps &amp; AI Agent Kits</a> by <strong>kentsmallt</strong> &middot;
+      <a href="https://apify.com/0xnut6?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=ai-readiness-geo-checker" target="_blank" rel="noopener">Apify Store Profile</a> &middot;
+      <a href="https://nutty230.gumroad.com/?utm_source=github_pages&amp;utm_medium=tool_result&amp;utm_campaign=ai-readiness-geo-checker" target="_blank" rel="noopener">Gumroad Storefront</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("ds-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+      });
+    })();
+
+    (function () {
+      const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "Grok"];
+      const PRESETS = {
+        good: {
+          url: "https://acme-devtools.io",
+          robots: "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://acme-devtools.io/sitemap.xml",
+          html: "<title>Acme DevTools — Zero-Config CI Security Scanner</title>\n<meta name=\"description\" content=\"Acme DevTools scans GitHub repos for leaked secrets and MCP misconfigurations in under 5 seconds with zero cloud uploads.\" />\n<link rel=\"canonical\" href=\"https://acme-devtools.io/\" />\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Acme DevTools\"}<" + "/script>\n<h1>Zero-Config CI Security Scanner for AI Agent Teams</h1>",
+          llms: "# Acme DevTools\n> Offline-first CI security scanner for AI agent configs and secrets.\n\n## Core Docs\n- [Quickstart](https://acme-devtools.io/docs): Install in 30 seconds\n- [Pricing](https://acme-devtools.io/pricing): Free MIT CLI, $29 Pro Kit"
+        },
+        avg: {
+          url: "https://typical-startup.co",
+          robots: "User-agent: *\nAllow: /\nDisallow: /admin",
+          html: "<title>Typical Startup</title>\n<meta name=\"description\" content=\"Welcome to our platform.\" />\n<h1>Reimagining the Future of Synergy</h1>",
+          llms: ""
+        },
+        blocked: {
+          url: "https://locked-down-corp.com",
+          robots: "User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /",
+          html: "<title>Home</title>\n<meta name=\"robots\" content=\"noindex, nofollow\" />",
+          llms: ""
+        }
+      };
+
+      const els = {
+        url: document.getElementById("siteUrl"),
+        robots: document.getElementById("robotsInput"),
+        html: document.getElementById("htmlInput"),
+        llms: document.getElementById("llmsInput"),
+        scoreVal: document.getElementById("scoreVal"),
+        gradePill: document.getElementById("gradePill"),
+        scoreSummary: document.getElementById("scoreSummary"),
+        pillarGrid: document.getElementById("pillarGrid"),
+        findingsList: document.getElementById("findingsList"),
+        generatedLlms: document.getElementById("generatedLlms")
+      };
+
+      let lastScore = 0;
+      let lastGrade = "C";
+
+      function parseRobots(txt) {
+        const lines = txt.split(/\r?\n/).map(l => l.replace(/#.*$/, "").trim()).filter(Boolean);
+        let currentAgents = [];
+        const rules = {};
+        let hasSitemap = false;
+        for (const line of lines) {
+          const m = line.match(/^([a-zA-Z-]+)\s*:\s*(.*)$/);
+          if (!m) continue;
+          const key = m[1].toLowerCase();
+          const val = m[2].trim();
+          if (key === "sitemap" && val) hasSitemap = true;
+          if (key === "user-agent") {
+            currentAgents = [val.toLowerCase()];
+            if (!rules[val.toLowerCase()]) rules[val.toLowerCase()] = [];
+          } else if ((key === "disallow" || key === "allow") && currentAgents.length) {
+            for (const a of currentAgents) rules[a].push({ type: key, path: val });
+          }
+        }
+        return { rules, hasSitemap };
+      }
+
+      function isBotBlocked(rules, bot) {
+        const specific = rules[bot.toLowerCase()];
+        const star = rules["*"];
+        const list = specific && specific.length ? specific : (star || []);
+        let blocked = false;
+        for (const r of list) {
+          if (r.type === "disallow" && (r.path === "/" || r.path === "/*")) blocked = true;
+          if (r.type === "allow" && r.path === "/") blocked = false;
+        }
+        return blocked;
+      }
+
+      function runAudit() {
+        const url = (els.url.value || "https://yourdomain.com").trim();
+        const robotsTxt = els.robots.value || "";
+        const htmlTxt = els.html.value || "";
+        const llmsTxt = els.llms.value || "";
+        const findings = [];
+
+        // 1. AI Crawler Access (30 pts)
+        const { rules, hasSitemap } = parseRobots(robotsTxt);
+        const blockedBots = AI_BOTS.filter(b => isBotBlocked(rules, b));
+        let crawlerPts = 30;
+        if (!robotsTxt.trim()) {
+          crawlerPts = 18;
+          findings.push({ lvl: "warn", msg: "No robots.txt provided — AI bots default to crawl, but adding explicit Allow + Sitemap improves discovery." });
+        } else if (blockedBots.length > 0) {
+          crawlerPts = Math.max(0, 30 - blockedBots.length * 6);
+          findings.push({ lvl: "fail", msg: "Blocked AI search crawlers in robots.txt: " + blockedBots.join(", ") + ". These engines cannot cite your pages." });
+        } else {
+          findings.push({ lvl: "pass", msg: "All 6 major AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Grok) are allowed." });
+        }
+        if (hasSitemap) {
+          findings.push({ lvl: "pass", msg: "Sitemap directive found in robots.txt." });
+        } else {
+          crawlerPts = Math.max(0, crawlerPts - 4);
+          findings.push({ lvl: "warn", msg: "Missing Sitemap: URL in robots.txt — add one so AI crawlers index deep pages faster." });
+        }
+
+        // 2. llms.txt Presence & Structure (25 pts)
+        let llmsPts = 0;
+        if (!llmsTxt.trim()) {
+          findings.push({ lvl: "fail", msg: "No /llms.txt detected — publish the auto-generated llms.txt below to give AI agents a clean index of your product & docs." });
+        } else {
+          llmsPts += 10;
+          if (/^#\s+.+/m.test(llmsTxt)) llmsPts += 5;
+          if (/^>\s+.+/m.test(llmsTxt)) llmsPts += 5;
+          if (/\[.+?\]\(https?:\/\/.+?\)/.test(llmsTxt)) llmsPts += 5;
+          findings.push({ lvl: llmsPts >= 20 ? "pass" : "warn", msg: "/llms.txt detected (" + llmsPts + "/25 pts). Best practice: H1 title, > one-line summary, and Markdown links to key pages." });
+        }
+
+        // 3. Structured Data / JSON-LD (25 pts)
+        let schemaPts = 0;
+        const ldMatches = [...htmlTxt.matchAll(new RegExp("<script[^>]*application/ld\\+json[^>]*>([\\s\\S]*?)</scr" + "ipt>", "gi"))];
+        if (ldMatches.length === 0) {
+          findings.push({ lvl: "fail", msg: "No Schema.org JSON-LD found — add SoftwareApplication, Product, Organization, or FAQPage JSON-LD." });
+        } else {
+          let validJson = 0;
+          const types = [];
+          for (const m of ldMatches) {
+            try {
+              const obj = JSON.parse(m[1].trim());
+              validJson++;
+              if (obj["@type"]) types.push(obj["@type"]);
+              if (Array.isArray(obj["@graph"])) {
+                for (const g of obj["@graph"]) if (g["@type"]) types.push(g["@type"]);
+              }
+            } catch (e) {}
+          }
+          if (validJson > 0) {
+            schemaPts = Math.min(25, 18 + Math.min(7, types.length * 4));
+            findings.push({ lvl: "pass", msg: "Valid JSON-LD structured data detected (" + (types.join(", ") || "valid schema") + ")." });
+          } else {
+            schemaPts = 5;
+            findings.push({ lvl: "fail", msg: "JSON-LD script tag found, but JSON syntax failed to parse." });
+          }
+        }
+
+        // 4. Citation-Friendly Metadata & Answer Density (20 pts)
+        let metaPts = 0;
+        const titleM = htmlTxt.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        const descM = htmlTxt.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
+        const canonM = htmlTxt.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+        const h1M = htmlTxt.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+        const noindex = /<meta[^>]*name=["']robots["'][^>]*noindex/i.test(htmlTxt);
+
+        const titleText = titleM ? titleM[1].trim() : "";
+        const descText = descM ? descM[1].trim() : "";
+        const h1Text = h1M ? h1M[1].replace(/<[^>]+>/g, "").trim() : "";
+
+        if (titleText.length >= 15) metaPts += 5;
+        else findings.push({ lvl: "warn", msg: "Title tag is missing or too short (<15 chars)." });
+
+        if (descText.length >= 60) metaPts += 6;
+        else findings.push({ lvl: "warn", msg: "Meta description is missing or under 60 chars — AI engines use it for snippet grounding." });
+
+        if (canonM) metaPts += 4;
+        else findings.push({ lvl: "warn", msg: "Missing rel=canonical link tag." });
+
+        if (h1Text.length >= 10) metaPts += 5;
+        else findings.push({ lvl: "warn", msg: "Missing clear H1 heading describing the exact problem you solve." });
+
+        if (noindex) {
+          metaPts = 0;
+          findings.push({ lvl: "fail", msg: "CRITICAL: meta robots noindex detected — search & AI answer engines will drop this page." });
+        }
+
+        const total = Math.max(0, Math.min(100, crawlerPts + llmsPts + schemaPts + metaPts));
+        lastScore = total;
+        lastGrade = total >= 90 ? "S" : total >= 80 ? "A" : total >= 65 ? "B" : total >= 50 ? "C" : total >= 35 ? "D" : "F";
+        const gradeColor = total >= 80 ? "var(--accent-2)" : total >= 50 ? "var(--warn)" : "var(--danger)";
+
+        els.scoreVal.textContent = String(total);
+        els.scoreVal.style.color = gradeColor;
+        els.gradePill.textContent = "GRADE " + lastGrade;
+        els.gradePill.style.background = "color-mix(in srgb, " + gradeColor + " 20%, transparent)";
+        els.gradePill.style.color = gradeColor;
+
+        els.scoreSummary.textContent = total >= 80
+          ? "Strong AI citation readiness! ChatGPT, Perplexity, Claude & Grok can cleanly crawl and ground answers from this page."
+          : total >= 50
+            ? "Partially AI-ready. Fixing the yellow/red items below will significantly lift AI search citations."
+            : "Low AI visibility. AI answer engines are either blocked or lack structured metadata to cite your site.";
+
+        els.pillarGrid.innerHTML = [
+          { name: "AI Crawler Access", pts: crawlerPts, max: 30 },
+          { name: "llms.txt Index", pts: llmsPts, max: 25 },
+          { name: "JSON-LD Schema", pts: schemaPts, max: 25 },
+          { name: "Citation Metadata", pts: metaPts, max: 20 }
+        ].map(p => '<div class="pillar"><h3>' + p.name + '</h3><div class="pts">' + p.pts + ' / ' + p.max + '</div></div>').join("");
+
+        els.findingsList.innerHTML = findings.map(f => '<div class="finding ' + f.lvl + '"><strong>[' + f.lvl.toUpperCase() + ']</strong> ' + f.msg + '</div>').join("");
+
+        const siteName = titleText.split(/[—|-]/)[0].trim() || url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+        const summary = descText || h1Text || "Concise one-line description of what your product does and who it is for.";
+        const baseUrl = url.replace(/\/$/, "");
+        els.generatedLlms.textContent = [
+          "# " + siteName,
+          "> " + summary,
+          "",
+          "## Core Pages",
+          "- [Homepage](" + baseUrl + "/): Primary overview & value proposition",
+          "- [Documentation](" + baseUrl + "/docs): Quickstart, API reference & examples",
+          "- [Pricing](" + baseUrl + "/pricing): Plans, tiers & FAQ",
+          "",
+          "## AI Crawler Policy",
+          "- Allowed: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Grok",
+          "- Sitemap: " + baseUrl + "/sitemap.xml"
+        ].join("\n");
+      }
+
+      function loadPreset(key) {
+        const p = PRESETS[key];
+        els.url.value = p.url;
+        els.robots.value = p.robots;
+        els.html.value = p.html;
+        els.llms.value = p.llms;
+        runAudit();
+      }
+
+      document.getElementById("presetGood").addEventListener("click", () => loadPreset("good"));
+      document.getElementById("presetAvg").addEventListener("click", () => loadPreset("avg"));
+      document.getElementById("presetBlocked").addEventListener("click", () => loadPreset("blocked"));
+      document.getElementById("runAudit").addEventListener("click", runAudit);
+
+      document.getElementById("copyShare").addEventListener("click", () => {
+        const txt = "My site (" + (els.url.value || "my site") + ") just scored " + lastScore + "/100 (Grade " + lastGrade + ") on AI Search Readiness (GEO) — checking GPTBot, ClaudeBot, PerplexityBot, llms.txt & JSON-LD.\n\nTest yours free in 10s: https://kentsmallt.github.io/devsecops-kits/tools/ai-readiness-geo-checker.html";
+        navigator.clipboard?.writeText(txt);
+        document.getElementById("copyShare").textContent = "Copied Share Text!";
+        setTimeout(() => { document.getElementById("copyShare").textContent = "Copy X Share Score Badge"; }, 1800);
+      });
+
+      document.getElementById("copyLlms").addEventListener("click", () => {
+        navigator.clipboard?.writeText(els.generatedLlms.textContent || "");
+        document.getElementById("copyLlms").textContent = "Copied llms.txt!";
+        setTimeout(() => { document.getElementById("copyLlms").textContent = "Copy Auto-Generated llms.txt"; }, 1800);
+      });
+
+      document.getElementById("copyMcp").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("mcpConfigBox").textContent || "");
+        document.getElementById("copyMcp").textContent = "Copied MCP JSON!";
+        setTimeout(() => { document.getElementById("copyMcp").textContent = "Copy MCP Config JSON"; }, 1800);
+      });
+
+      loadPreset("good");
+    })();
+  </script>
+</body>
+</html>

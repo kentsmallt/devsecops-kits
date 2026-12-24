@@ -20,6 +20,7 @@ const TOOL_TARGET = {
   "portfolio-rebalancer": null, // AlphaBalance Pro not live -> store root
   "freelance-rate-invoice-calculator": null, // FreelanceOS Pro not live -> store root
   "prompt-injection-tester": null, // PromptShield Pro not live -> store root
+  "ai-readiness-geo-checker": null, // Apify GEO Actor primary CTA + Gumroad store root
 };
 const PAGES = ["index.html", ...fs.readdirSync(path.join(ROOT, "tools")).filter((f) => f.endsWith(".html")).map((f) => "tools/" + f), ...fs.readdirSync(path.join(ROOT, "packs")).filter((f) => f.endsWith(".html")).map((f) => "packs/" + f)];
 
