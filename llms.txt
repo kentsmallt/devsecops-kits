@@ -31,3 +31,18 @@
 - [SecretSweep CI Kit](https://nutty230.gumroad.com/l/secretsweep-ci-kit): $29 Starter / $49 Pro — zero-dependency secret, API-key & PII leak scanner with Git history forensics
 - [E-Commerce Profit & CRO Command Kit](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit): $19 — Shopify & DTC margin calculator and 40-point CRO scorecard
 - [Full Storefront](https://nutty230.gumroad.com/)
+
+## More Free Tools & Sister Hubs
+- [6 Business & Creator Calculators Hub](https://kentsmallt.github.io/devsecops-kits/kits/): Free client-side calculators for e-commerce profit & CRO, SaaS launch/churn, agency pricing, B2B outreach, creator monetization, and solopreneur AI stacks.
+- [AI Creator Tools Hub](https://kentsmallt.github.io/ai-creator-tools/): Standalone 4-in-1 micro-tools hub (llms.txt Generator, mcp.json Security Linter, Shorts 9:16 Safe-Zone & SRT Cleaner, Shopify Margin Calculator).
+- [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/): Local, MIT-licensed Python FFmpeg MCP server for Claude Desktop and Cursor vertical video workflows.
+- [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page pricing, positioning, and sales battlecard analyzer.
+
+## Verified Pro Kits (Gumroad)
+- [Gumroad Storefront](https://nutty230.gumroad.com/)
+- [E-Commerce Profit & CRO Command Kit ($19)](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit)
+- [SecretSweep CI Kit ($29 / $49)](https://nutty230.gumroad.com/l/secretsweep-ci-kit)
+- [MCP Guard Kit ($19 / $39)](https://nutty230.gumroad.com/l/mcp-guard-kit)
+- [AgentCost Guard Kit ($19 / $39)](https://nutty230.gumroad.com/l/agentcost-guard-kit)
+- [ViralMotion Pro ($19 / $39)](https://nutty230.gumroad.com/l/viralmotion-pro)
+- [AI DevSecOps Pro Bundle ($79)](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle)
