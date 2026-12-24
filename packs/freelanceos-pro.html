@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreelanceOS Pro v1.0 — Offline 5-Currency Invoice &amp; Quote PDF Studio + 5-Tab Excel Finance OS + 10 B2B Templates</title>
+  <meta name="description" content="Preview FreelanceOS Pro v1.0: a 100% offline single-file invoice and quote PDF studio for USD, TWD, EUR, GBP and JPY, a 5-tab Excel finance and CRM workbook with 310 live formulas, and 10 B2B proposal, SOW and follow-up templates. Starter $24, Pro $49, one-time." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/packs/freelanceos-pro.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FreelanceOS Pro v1.0 — Offline Invoice &amp; Quote PDF Studio + Excel Finance OS + 10 B2B Templates" />
+  <meta property="og:description" content="Try the interactive 5-currency invoice and quote preview, see the Excel dashboard, and browse the 10 B2B templates. Starter $24 / Pro $49." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/packs/freelanceos-pro.html" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/packs/media/freelanceos-cover.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FreelanceOS Pro v1.0",
+    "url": "https://kentsmallt.github.io/devsecops-kits/packs/freelanceos-pro.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (Browser, Microsoft Excel, LibreOffice, Google Sheets)",
+    "description": "Offline single-file invoice and quote PDF studio for USD, TWD, EUR, GBP and JPY, a 5-tab Excel finance and CRM workbook with 310 live formulas, and 10 B2B templates in the Pro edition.",
+    "offers": [
+      { "@type": "Offer", "name": "Starter Edition", "price": "24.00", "priceCurrency": "USD", "url": "https://nutty230.gumroad.com/", "availability": "https://schema.org/PreOrder" },
+      { "@type": "Offer", "name": "Pro Edition", "price": "49.00", "priceCurrency": "USD", "url": "https://nutty230.gumroad.com/", "availability": "https://schema.org/PreOrder" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does FreelanceOS need an internet connection or subscription?", "acceptedAnswer": { "@type": "Answer", "text": "No. The invoice and quote studio is a single HTML file that runs offline in any modern browser, and the workbook opens in Microsoft Excel, LibreOffice Calc or Google Sheets. It is a one-time purchase." } },
+      { "@type": "Question", "name": "What is the difference between Starter ($24) and Pro ($49)?", "acceptedAnswer": { "@type": "Answer", "text": "Starter includes the offline invoice and quote PDF studio, the 5-tab Excel workbook, the quickstart guide and the commercial license. Pro adds the 10 B2B templates as editable Markdown plus a compiled A4 PDF, and a sample invoice JSON preset." } },
+      { "@type": "Question", "name": "Which currencies does the invoice studio support?", "acceptedAnswer": { "@type": "Answer", "text": "USD, TWD, EUR, GBP and JPY, with currency-appropriate rounding (no decimals for TWD and JPY), A4 or US Letter PDF output, and wire, Wise, PayPal or crypto payment instructions." } }
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#0b1020;--bg-elev:#121a2e;--bg-card:#151f36;--border:#253352;--text:#eef3ff;--muted:#98a9cc;--accent:#38bdf8;--accent-2:#22c55e;--accent-3:#a855f7;--warn:#f59e0b;--shadow:0 12px 32px rgba(0,0,0,.35)}
+    [data-theme="light"]{--bg:#f6f8fc;--bg-elev:#fff;--bg-card:#fff;--border:#d9e2f2;--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent-2:#15803d;--accent-3:#7e22ce;--warn:#b45309;--shadow:0 8px 24px rgba(15,23,42,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.container{max-width:1180px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;color:var(--text)}
+    .brand-badge{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-3));display:grid;place-items:center;color:#fff;font-weight:900;font-size:.9rem}
+    .nav-links{display:flex;align-items:center;gap:18px;font-size:.92rem;flex-wrap:wrap}.nav-links a{color:var(--muted);font-weight:600}.nav-links a:hover{color:var(--text);text-decoration:none}
+    .theme-btn{background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85rem}
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:48px 0 30px}
+    @media(max-width:860px){.hero{grid-template-columns:1fr}}
+    .eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);margin-bottom:14px}
+    h1{margin:0 0 14px;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15;letter-spacing:-.02em}
+    .subtitle{color:var(--muted);font-size:1.06rem;margin:0 0 22px}
+    .hero img{width:100%;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow);display:block}
+    .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:18px}.stats strong{color:var(--text)}
+    section.block{margin:26px 0 44px}h2{font-size:1.5rem;margin:0 0 6px}.section-sub{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+    .card h3{margin:0 0 6px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
+    .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);margin:0 6px 6px 0}
+    .pill.hot{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:.8rem;padding:4px 9px;border-radius:7px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+    .player{display:flex;flex-direction:column;gap:10px}
+    .track{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .track.playing{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+    .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#041322;font-size:1.05rem;cursor:pointer;flex:none;display:grid;place-items:center}
+    .meta{flex:1;min-width:0}.meta strong{display:block}.meta span{color:var(--muted);font-size:.84rem}
+    canvas.wave{width:180px;height:40px;flex:none}@media(max-width:640px){canvas.wave{display:none}}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;text-decoration:none!important}
+    .btn-primary{background:var(--accent);color:#041322}.btn-secondary{background:var(--bg-elev);color:var(--text);border-color:var(--border)}
+    .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+    .tier{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px}.tier.pro{border-color:color-mix(in srgb,var(--accent-3) 60%,var(--border))}
+    .price{font-size:2.1rem;font-weight:900}.tier ul{margin:10px 0 16px;padding-left:18px;color:var(--muted)}.tier li{margin-bottom:4px}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--bg-elev)}
+    .loops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+    .loop{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}.loop video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover}
+    .loop div{padding:8px 10px;font-size:.82rem}.loop strong{display:block;font-size:.88rem}.loop span{color:var(--muted)}
+    .sheet{width:100%;max-width:720px;border-radius:14px;border:1px solid var(--border);display:block;margin:0 auto}
+    .cta{margin:30px 0 50px;padding:28px;border-radius:16px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--bg-card)),color-mix(in srgb,var(--accent-3) 14%,var(--bg-card)));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));box-shadow:var(--shadow)}
+    .cta h2{margin-bottom:8px}.cta p{color:var(--muted);margin:0 0 16px}.cta .btn-row{justify-content:center}
+    .note{font-size:.85rem;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:.9rem}
+
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:9px;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;text-decoration:none !important}
+    .preview-grid{display:grid;grid-template-columns:minmax(280px,.9fr) 1.3fr;gap:18px}
+    @media(max-width:900px){.preview-grid{grid-template-columns:1fr}}
+    .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px}
+    label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:8px 0 4px}
+    input,select{width:100%;background:var(--bg-elev);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:.86rem}
+    .f3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .item-row{display:grid;grid-template-columns:2.2fr .7fr 1fr .8fr;gap:6px;margin-bottom:6px}
+    @media(max-width:520px){.item-row{grid-template-columns:1fr 1fr}}
+    .paper{background:#fff;color:#0f172a;border-radius:12px;padding:22px;border:1px solid var(--border);box-shadow:var(--shadow);font-size:.88rem;overflow-x:auto}
+    .paper h3{margin:0;font-size:1.3rem;letter-spacing:.04em;color:#047857}
+    .paper .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #10b981;padding-bottom:10px;margin-bottom:12px}
+    .paper table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+    .paper th,.paper td{border:0;border-bottom:1px solid #e2e8f0;padding:7px 6px;text-align:left;background:transparent;color:#0f172a}
+    .paper th{font-size:.74rem;text-transform:uppercase;color:#475569}
+    .paper td:not(:first-child),.paper th:not(:first-child){text-align:right}
+    .paper .totals{margin-left:auto;width:min(100%,320px);margin-top:10px}
+    .paper .totals td{border-bottom:0;padding:4px 6px}
+    .paper .grand td{font-weight:800;border-top:1px solid #cbd5e1}
+    .paper .muted{color:#64748b}
+    .paper .pay{margin-top:14px;font-size:.8rem;color:#475569;border-top:1px dashed #cbd5e1;padding-top:8px}
+    .sheet{width:100%;border-radius:14px;border:1px solid var(--border);display:block}
+    .tpl{counter-reset:none}
+    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .tab{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .tab strong{display:block}.tab span{color:var(--muted);font-size:.86rem}.tab .n{font-size:1.5rem;font-weight:900;color:var(--accent-2)}
+  </style>
+</head>
+<body>
+  <header><div class="container nav"><a class="brand" href="../"><span class="brand-badge">DS</span><span>DevSecOps &amp; AI Kits</span></a><nav class="nav-links"><a href="../">Storefront Home</a><a href="../#creator-packs">Creator &amp; Finance Packs</a><a href="../tools/freelance-rate-invoice-calculator.html">Free Rate Calculator</a><a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad</a><button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light / Dark</button></nav></div></header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Finance Pack &middot; Freelancers &amp; Solo Agencies &middot; Preview</span>
+        <h1>FreelanceOS Pro v1.0 — Offline Invoice &amp; Quote PDF Studio + 5-Tab Excel Finance OS</h1>
+        <p class="subtitle">Run invoicing, quotes, receivables, tax reserve and client pipeline from files you own. A single-file offline HTML invoice studio for USD, TWD, EUR, GBP and JPY, a 5-tab Excel workbook with 310 live formulas, and 10 B2B templates in the Pro edition. One-time purchase, no subscription.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#preview">&#9654; Try the invoice preview</a>
+          <a class="btn btn-secondary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Launching on Gumroad</a>
+        </div>
+        <div class="stats"><span><strong>5</strong> currencies</span><span><strong>5</strong> Excel tabs</span><span><strong>310</strong> live formulas</span><span><strong>10</strong> B2B templates (Pro)</span><span><strong>$24 / $49</strong> one-time</span></div>
+      </div>
+      <img src="media/freelanceos-cover.webp" width="1280" height="720" alt="FreelanceOS Pro v1.0 cover" />
+    </section>
+
+    <section class="block" id="preview">
+      <h2>Interactive Preview — 5-Currency Invoice &amp; Quote Workflow</h2>
+      <p class="section-sub">Edit the sample line items, currency, discount, tax and payment terms. Totals use the same line-discount, invoice-discount, tax and balance-due rounding as the FreelanceOS invoice studio. The full studio adds your logo, dark/light themes, payment instructions, JSON/CSV import-export and 1-click A4/Letter PDF.</p>
+      <div class="preview-grid">
+        <div class="panel">
+          <div class="f3">
+            <div><label for="pvType">Document</label><select id="pvType"><option value="INVOICE">Invoice</option><option value="QUOTE">Quote / Estimate</option></select></div>
+            <div><label for="pvCurrency">Currency</label><select id="pvCurrency"><option>USD</option><option>TWD</option><option>EUR</option><option>GBP</option><option>JPY</option></select></div>
+            <div><label for="pvIssue">Issue date</label><input id="pvIssue" type="date" value="2026-12-24" /></div>
+            <div><label for="pvTerms">Payment terms</label><select id="pvTerms"><option value="0">Due on receipt</option><option value="7">Net 7</option><option value="15" selected>Net 15</option><option value="30">Net 30</option></select></div>
+          </div>
+          <label>Line items (description, qty, rate, line discount %)</label>
+          <div class="item-row"><input id="d1" type="text" value="Monthly Design Systems Retainer" aria-label="Item 1 description" /><input id="q1" type="number" min="0" value="1" aria-label="Item 1 qty" /><input id="r1" type="number" min="0" value="4000" aria-label="Item 1 rate" /><input id="p1" type="number" min="0" max="100" value="0" aria-label="Item 1 discount" /></div>
+          <div class="item-row"><input id="d2" type="text" value="Conversion Rate Audit &amp; Walkthrough" aria-label="Item 2 description" /><input id="q2" type="number" min="0" value="1" aria-label="Item 2 qty" /><input id="r2" type="number" min="0" value="1200" aria-label="Item 2 rate" /><input id="p2" type="number" min="0" max="100" value="10" aria-label="Item 2 discount" /></div>
+          <div class="item-row"><input id="d3" type="text" value="Additional revision hours" aria-label="Item 3 description" /><input id="q3" type="number" min="0" value="0" aria-label="Item 3 qty" /><input id="r3" type="number" min="0" value="95" aria-label="Item 3 rate" /><input id="p3" type="number" min="0" max="100" value="0" aria-label="Item 3 discount" /></div>
+          <div class="f3">
+            <div><label for="pvDiscType">Invoice discount type</label><select id="pvDiscType"><option value="percent">Percent</option><option value="fixed">Fixed amount</option></select></div>
+            <div><label for="pvDisc">Invoice discount value</label><input id="pvDisc" type="number" min="0" value="0" /></div>
+            <div><label for="pvTax">Tax rate (%)</label><input id="pvTax" type="number" min="0" value="0" /></div>
+            <div><label for="pvPaid">Amount already paid</label><input id="pvPaid" type="number" min="0" value="0" /></div>
+          </div>
+        </div>
+        <div class="paper" id="pvPaper" data-cur="USD">
+          <div class="top">
+            <div><h3 id="pvDocLabel">INVOICE</h3><div class="muted">Northstar Digital Studio (sample)</div><div class="muted">Q1 Product Design Retainer</div></div>
+            <div style="text-align:right"><div><strong id="pvDocNo">INV-2026-021</strong></div><div class="muted">Issued <span id="pvIssueOut">2026-12-24</span></div><div class="muted"><span id="pvDueLabel">Due (Net 15)</span>: <span id="pvDue"></span></div><div class="muted">Bill to: Apex Cloud Systems Inc. (sample)</div></div>
+          </div>
+          <table><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody id="pvLines"></tbody></table>
+          <table class="totals"><tbody id="pvTotals"></tbody></table>
+          <div class="pay">Payment options in the full studio: Wire &middot; Wise &middot; PayPal &middot; Crypto (USDC) &middot; optional late-fee note (e.g. 1.5%/month after grace period).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="excel">
+      <h2>5-Tab Excel Finance &amp; CRM Workbook — 310 Live Formulas</h2>
+      <p class="section-sub">Formula count verified by re-counting every formula cell in <code>Freelance_Finance_OS_v1.0.xlsx</code> and recalculating in LibreOffice with 0 formula errors. Works in Microsoft Excel, LibreOffice Calc and Google Sheets.</p>
+      <div class="tabs">
+        <div class="tab"><div class="n">18</div><strong>Dashboard</strong><span>KPIs: YTD revenue, net profit, margin, effective hourly rate, unpaid &amp; overdue AR, weighted pipeline, tax reserve, cash runway; 2 native charts; 4 editable assumptions.</span></div>
+        <div class="tab"><div class="n">20</div><strong>Client_CRM_Pipeline</strong><span>Leads and deals with stage weighting for a weighted pipeline value.</span></div>
+        <div class="tab"><div class="n">87</div><strong>Invoices_AR_Tracker</strong><span>Invoice status, automatic OVERDUE alerts and days-overdue tracking.</span></div>
+        <div class="tab"><div class="n">78</div><strong>Expenses_Tax_Reserve</strong><span>Expense log by category and quarterly tax reserve calculation.</span></div>
+        <div class="tab"><div class="n">107</div><strong>Monthly_PL_Cashflow</strong><span>Monthly revenue, expenses, net profit and running cash balance.</span></div>
+      </div>
+      <a href="media/freelanceos-dashboard.webp" target="_blank" rel="noopener" style="display:block;margin-top:16px"><img class="sheet" src="media/freelanceos-dashboard.webp" width="1754" height="1241" loading="lazy" alt="FreelanceOS Excel Dashboard tab preview with KPI cards and charts" /></a>
+    </section>
+
+    <section class="block" id="templates">
+      <h2>10 B2B Contract, Proposal &amp; Client Templates (Pro Edition)</h2>
+      <p class="section-sub">Each template ships as editable Markdown plus a compiled print-ready A4 PDF. Templates are business documents, not legal advice.</p>
+      <div class="grid">
+        <article class="card"><div><span class="pill hot">01</span><h3>Project Proposal</h3><p>Scope, deliverables, timeline and pricing structure for new client pitches.</p></div></article>
+        <article class="card"><div><span class="pill hot">02</span><h3>Statement of Work (SOW)</h3><p>Detailed scope, milestones, acceptance criteria and payment schedule.</p></div></article>
+        <article class="card"><div><span class="pill hot">03</span><h3>Monthly Retainer Agreement Checklist</h3><p>Checklist to review before signing recurring retainers.</p></div></article>
+        <article class="card"><div><span class="pill hot">04</span><h3>Change Order Form</h3><p>Document out-of-scope requests with cost and timeline impact.</p></div></article>
+        <article class="card"><div><span class="pill hot">05</span><h3>Client Onboarding Questionnaire</h3><p>Collect access, brand assets and stakeholders right after the deposit.</p></div></article>
+        <article class="card"><div><span class="pill hot">06</span><h3>Project Kickoff Brief</h3><p>45-minute kickoff agenda and alignment brief.</p></div></article>
+        <article class="card"><div><span class="pill hot">07</span><h3>Weekly Status Report</h3><p>Short Friday update format for progress, blockers and next steps.</p></div></article>
+        <article class="card"><div><span class="pill hot">08</span><h3>Scope-Creep Response Scripts</h3><p>Diplomatic replies that route extra work to a change order.</p></div></article>
+        <article class="card"><div><span class="pill hot">09</span><h3>Late-Invoice Follow-Up Sequence</h3><p>4-stage polite reminder playbook for overdue invoices.</p></div></article>
+        <article class="card"><div><span class="pill hot">10</span><h3>Handoff &amp; Testimonial Request</h3><p>Project handoff checklist and testimonial request.</p></div></article>
+      </div>
+    </section>
+
+    <section class="block" id="tiers">
+      <h2>Editions &amp; License</h2>
+      <div class="tiers">
+        <div class="tier"><span class="pill">Starter</span><div class="price">$24</div><ul><li>Single-file offline invoice &amp; quote PDF studio (USD / TWD / EUR / GBP / JPY, A4/Letter)</li><li>5-tab Excel workbook with 310 live formulas</li><li>Quickstart guide + single-business commercial license</li></ul><a class="btn btn-secondary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Launching on Gumroad</a></div>
+        <div class="tier pro"><span class="pill hot">Pro &middot; Best value</span><div class="price">$49</div><ul><li>Everything in Starter</li><li>10 B2B templates (editable Markdown + A4 PDF)</li><li>Sample invoice JSON preset for instant import</li></ul><a class="btn btn-primary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Launching on Gumroad</a></div>
+      </div>
+      <p class="note" style="margin-top:12px">License: unlimited use for your own freelance practice or single business; resale or redistribution of the raw files is not permitted. Tax reserve estimates are for operational convenience and are not tax advice. Not yet listed: both editions are launching on our Gumroad storefront.</p>
+    </section>
+
+    <section class="cta">
+      <h2>FreelanceOS Pro — Launching on Gumroad</h2>
+      <p>Visit the storefront to see all live kits, or try the free freelance rate &amp; project quote calculator first.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Launching on Gumroad &rarr;</a><a class="btn btn-secondary" href="../tools/freelance-rate-invoice-calculator.html">Free rate &amp; quote calculator</a><a class="btn btn-secondary" href="../">Back to storefront</a></div>
+    </section>
+  </main>
+
+  <footer><div class="container"><p>Built by <strong>Kent (kentsmallt)</strong> &middot; <a href="../">DevSecOps &amp; AI Kits</a> &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a></p></div></footer>
+
+  <script>
+/* FO-INVOICE-ENGINE-START (same math as FreelanceOS invoice_studio.html calculateInvoice) */
+var FO_CURRENCIES = {
+  USD: { symbol: "$", decimals: 2 },
+  TWD: { symbol: "NT$", decimals: 0 },
+  EUR: { symbol: "\u20ac", decimals: 2 },
+  GBP: { symbol: "\u00a3", decimals: 2 },
+  JPY: { symbol: "\u00a5", decimals: 2 - 2 }
+};
+FO_CURRENCIES.JPY.decimals = 0; /* JPY has no minor unit */
+function foRound(v, dec) { var f = Math.pow(10, dec); return Math.round((Number(v) + Number.EPSILON) * f) / f; }
+function foMoney(amount, cur) {
+  var c = FO_CURRENCIES[cur] || FO_CURRENCIES.USD;
+  var r = foRound(Number.isFinite(Number(amount)) ? Number(amount) : 0, c.decimals);
+  var s = Math.abs(r).toLocaleString("en-US", { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals });
+  return (r < 0 ? "-" : "") + c.symbol + s;
+}
+function foCalculateInvoice(state) {
+  var cfg = FO_CURRENCIES[state.currency] || FO_CURRENCIES.USD;
+  var dec = cfg.decimals;
+  var items = (state.items || []).map(function (item) {
+    var qty = Math.max(0, Number(item.qty) || 0);
+    var rate = Math.max(0, Number(item.rate) || 0);
+    var discPct = Math.min(100, Math.max(0, Number(item.discountPct) || 0));
+    var net = foRound(qty * rate * (1 - discPct / 100), dec);
+    return { description: item.description, qty: qty, rate: rate, discountPct: discPct, lineTotal: net };
+  });
+  var subtotal = foRound(items.reduce(function (a, it) { return a + it.lineTotal; }, 0), dec);
+  var discVal = Math.max(0, Number(state.discountValue) || 0);
+  var invoiceDiscount = state.discountType === "fixed" ? foRound(Math.min(subtotal, discVal), dec) : foRound(subtotal * (Math.min(100, discVal) / 100), dec);
+  var taxableBase = foRound(Math.max(0, subtotal - invoiceDiscount), dec);
+  var taxRate = Math.max(0, Number(state.taxRate) || 0);
+  var taxAmount = foRound(taxableBase * (taxRate / 100), dec);
+  var grandTotal = foRound(taxableBase + taxAmount, dec);
+  var amountPaid = foRound(Math.max(0, Number(state.amountPaid) || 0), dec);
+  var balanceDue = foRound(Math.max(0, grandTotal - amountPaid), dec);
+  return { items: items, subtotal: subtotal, invoiceDiscount: invoiceDiscount, taxableBase: taxableBase, taxRate: taxRate, taxAmount: taxAmount, grandTotal: grandTotal, amountPaid: amountPaid, balanceDue: balanceDue };
+}
+function foDueDate(issue, netDays) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(issue || "")) return "";
+  var p = issue.split("-").map(Number);
+  var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  dt.setUTCDate(dt.getUTCDate() + Math.max(0, Number(netDays) || 0));
+  return dt.toISOString().slice(0, 10);
+}
+/* FO-INVOICE-ENGINE-END */
+
+(function () {
+  var root = document.documentElement;
+  var s = localStorage.getItem("ds-theme");
+  if (s === "light" || s === "dark") root.setAttribute("data-theme", s);
+  document.getElementById("themeToggle").addEventListener("click", function () { var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); localStorage.setItem("ds-theme", n); });
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  function render() {
+    var cur = $("pvCurrency").value, type = $("pvType").value;
+    var items = [1, 2, 3].map(function (n) { return { description: $("d" + n).value, qty: $("q" + n).value, rate: $("r" + n).value, discountPct: $("p" + n).value }; }).filter(function (it) { return (Number(it.qty) || 0) > 0; });
+    var st = { currency: cur, items: items, discountType: $("pvDiscType").value, discountValue: $("pvDisc").value, taxRate: $("pvTax").value, amountPaid: $("pvPaid").value };
+    var r = foCalculateInvoice(st);
+    var terms = Number($("pvTerms").value) || 0;
+    $("pvDocLabel").textContent = type === "QUOTE" ? "QUOTE / ESTIMATE" : "INVOICE";
+    $("pvDocNo").textContent = type === "QUOTE" ? "QTE-2026-014" : "INV-2026-021";
+    $("pvDueLabel").textContent = type === "QUOTE" ? "Valid until" : (terms === 0 ? "Due" : "Due (Net " + terms + ")");
+    $("pvDue").textContent = terms === 0 && type !== "QUOTE" ? "On receipt" : foDueDate($("pvIssue").value, terms);
+    $("pvIssueOut").textContent = $("pvIssue").value;
+    $("pvLines").innerHTML = r.items.map(function (it) { return "<tr><td>" + esc(it.description || "Item") + (it.discountPct ? ' <span class="muted">(−' + it.discountPct + "%)</span>" : "") + "</td><td>" + it.qty + "</td><td>" + foMoney(it.rate, cur) + "</td><td>" + foMoney(it.lineTotal, cur) + "</td></tr>"; }).join("");
+    var t = "<tr><td>Subtotal</td><td>" + foMoney(r.subtotal, cur) + "</td></tr>";
+    if (r.invoiceDiscount > 0) t += "<tr><td>Discount</td><td>−" + foMoney(r.invoiceDiscount, cur) + "</td></tr>";
+    if (r.taxAmount > 0) t += "<tr><td>Tax (" + r.taxRate + "%)</td><td>" + foMoney(r.taxAmount, cur) + "</td></tr>";
+    t += '<tr class="grand"><td>Total</td><td>' + foMoney(r.grandTotal, cur) + "</td></tr>";
+    if (r.amountPaid > 0) t += "<tr><td>Amount paid</td><td>−" + foMoney(r.amountPaid, cur) + "</td></tr>";
+    t += '<tr class="grand"><td>' + (type === "QUOTE" ? "Quoted amount" : "Balance due") + "</td><td>" + foMoney(type === "QUOTE" ? r.grandTotal : r.balanceDue, cur) + "</td></tr>";
+    $("pvTotals").innerHTML = t;
+    $("pvPaper").setAttribute("data-cur", cur);
+  }
+  ["pvCurrency","pvType","pvDiscType","pvDisc","pvTax","pvPaid","pvTerms","pvIssue","d1","q1","r1","p1","d2","q2","r2","p2","d3","q3","r3","p3"].forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  render();
+})();
+</script>
+</body>
+</html>

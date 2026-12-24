@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Freelance Hourly Rate Calculator &amp; Project Quote Generator (USD, EUR, GBP, TWD, JPY)</title>
+  <meta name="description" content="Calculate your freelance hourly rate, day rate and project quote from your target take-home income, billable-hour utilization, effective tax rate and overhead buffer. Multi-currency net income view for USD, EUR, GBP, TWD and JPY — free, 100% in your browser." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/tools/freelance-rate-invoice-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Freelance Hourly Rate Calculator &amp; Project Quote Generator" />
+  <meta property="og:description" content="Target income, billable utilization, tax and overhead buffer to a recommended hourly rate, day rate and copyable project quote, with a USD/EUR/GBP/TWD/JPY view." />
+  <meta property="og:url" content="https://kentsmallt.github.io/devsecops-kits/tools/freelance-rate-invoice-calculator.html" />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Hourly Rate, Project Quote & Multi-Currency Net Income Calculator",
+    "url": "https://kentsmallt.github.io/devsecops-kits/tools/freelance-rate-invoice-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Browser)",
+    "description": "Free client-side calculator that turns a target annual take-home income, billable utilization, effective tax rate and overhead into a recommended hourly rate, day rate and project quote, with USD, EUR, GBP, TWD and JPY views.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does this freelance hourly rate calculator work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It grosses up your target annual take-home income by your effective tax rate, adds your annual business overhead, applies an optional buffer for dry spells and late payments, and divides the resulting target revenue by your annual billable hours (working weeks × hours per week × billable utilization)." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is billable utilization and why does it matter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Billable utilization is the share of your working hours that clients actually pay for. Sales calls, admin, proposals and marketing are unpaid, so a lower utilization means fewer billable hours and therefore a higher hourly rate is needed to reach the same take-home income." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the multi-currency view use live exchange rates?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The USD, EUR, GBP, TWD and JPY conversion uses editable reference rates that you type in yourself, so you can match your bank or payment provider. Nothing is fetched from an external service." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this tax advice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The effective tax rate is a single percentage you choose as a planning estimate. Tax rules differ by country and situation, so confirm actual obligations with a qualified tax professional." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg-elev: #121a2e; --bg-card: #151f36; --border: #253352;
+      --text: #eef3ff; --muted: #98a9cc; --accent: #38bdf8; --accent-2: #22c55e;
+      --accent-3: #a855f7; --warn: #f59e0b; --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc; --bg-elev: #ffffff; --bg-card: #ffffff; --border: #d9e2f2;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #15803d;
+      --accent-3: #7e22ce; --warn: #b45309; --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+    .brand-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-3)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.85rem; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    .hero { padding: 36px 0 20px; }
+    .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent); margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.45rem); line-height: 1.18; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 800px; font-size: 1.01rem; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); margin: 20px 0; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+    .metric { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric-label { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.45rem; font-weight: 900; margin-top: 4px; }
+    .metric-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .good { color: var(--accent-2); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--danger); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.86rem; border: 1px solid transparent; cursor: pointer; text-decoration: none !important; }
+    .btn-primary { background: var(--accent); color: #041322; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; min-width: 720px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .pill-buy { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+    .pill-sell { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+    .pill-hold { background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--muted); }
+    .chart-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; }
+    .cta-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-card)), color-mix(in srgb, var(--accent-3) 12%, var(--bg-card)));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 14px; padding: 22px; margin: 26px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-box h2 { margin: 0 0 6px; font-size: 1.24rem; }
+    .cta-box p { margin: 0; color: var(--muted); max-width: 640px; font-size: 0.94rem; }
+    details { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 0.93rem; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 36px; color: var(--muted); font-size: 0.88rem; }
+  
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    textarea { width: 100%; min-height: 260px; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; }
+    table.compact { min-width: 420px; }
+    .note { font-size: 0.84rem; color: var(--muted); margin-top: 10px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html"><span class="brand-badge">FR</span><span>DevSecOps &amp; Finance Kits</span></a>
+      <nav class="nav-links">
+        <a href="../index.html#tools">All Free Tools</a>
+        <a href="prompt-injection-tester.html">Prompt Injection Tester</a>
+        <a href="../packs/freelanceos-pro.html">FreelanceOS Pro</a>
+        <button id="themeToggle" class="theme-btn" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side &middot; Free &middot; USD &middot; EUR &middot; GBP &middot; TWD &middot; JPY</span>
+      <h1>Freelance Hourly Rate, Project Quote &amp; Net Income Calculator</h1>
+      <p class="subtitle">Turn your target take-home income, billable-hour utilization, effective tax rate and overhead buffer into a recommended hourly rate, day rate and a copyable project quote &mdash; with a multi-currency net income view. Nothing you type leaves your browser.</p>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>1. Income Goal, Tax &amp; Utilization</span>
+        <span class="btn-row" style="margin:0;">
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="us">USD example</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="eu">EUR example</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-preset="tw">TWD example</button>
+        </span>
+      </h2>
+      <div class="grid-4">
+        <div><label for="currency">Working currency</label>
+          <select id="currency"><option value="USD">USD ($)</option><option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option><option value="TWD">TWD (NT$)</option><option value="JPY">JPY (&yen;)</option></select></div>
+        <div><label for="targetNetAnnual">Target annual take-home, after tax</label><input id="targetNetAnnual" type="number" min="0" step="500" value="80000" /></div>
+        <div><label for="annualOverhead">Annual business overhead</label><input id="annualOverhead" type="number" min="0" step="100" value="9000" /></div>
+        <div><label for="effectiveTaxPct">Effective tax rate on profit (%)</label><input id="effectiveTaxPct" type="number" min="0" max="95" step="0.5" value="30" /></div>
+        <div><label for="bufferPct">Dry-spell / late-payment buffer (%)</label><input id="bufferPct" type="number" min="0" max="300" step="1" value="10" /></div>
+        <div><label for="weeksPerYear">Working weeks per year</label><input id="weeksPerYear" type="number" min="1" max="52" step="1" value="46" /></div>
+        <div><label for="hoursPerWeek">Working hours per week</label><input id="hoursPerWeek" type="number" min="1" max="100" step="1" value="40" /></div>
+        <div><label for="hoursPerDay">Billable hours per day (day rate)</label><input id="hoursPerDay" type="number" min="1" max="24" step="0.5" value="8" /></div>
+      </div>
+      <div style="margin-top:16px;">
+        <label for="utilizationPct">Billable utilization: <strong id="utilOut" style="color:var(--text)">60%</strong> of working hours are paid client work</label>
+        <input id="utilizationPct" type="range" min="10" max="100" step="1" value="60" />
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Recommended Hourly Rate</div><div class="metric-val good" id="mHourly">&mdash;</div><div class="metric-sub" id="mHourlySub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Recommended Day Rate</div><div class="metric-val" id="mDay">&mdash;</div><div class="metric-sub" id="mDaySub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Billable Hours / Year</div><div class="metric-val" id="mBillable">&mdash;</div><div class="metric-sub" id="mBillableSub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Target Annual Revenue</div><div class="metric-val" id="mRevenue">&mdash;</div><div class="metric-sub" id="mRevenueSub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Annual Tax Set-Aside</div><div class="metric-val warn" id="mTax">&mdash;</div><div class="metric-sub" id="mTaxSub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Projected Annual Net</div><div class="metric-val good" id="mNet">&mdash;</div><div class="metric-sub" id="mNetSub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Net per Worked Hour</div><div class="metric-val" id="mEffNet">&mdash;</div><div class="metric-sub">After overhead &amp; tax, all hours</div></div>
+      </div>
+      <p class="note">Formula: target revenue = (target net &divide; (1 &minus; tax rate) + overhead) &times; (1 + buffer); hourly rate = target revenue &divide; billable hours. Planning estimate only, not tax advice.</p>
+    </section>
+
+    <section class="panel">
+      <h2><span>2. Project Quote Generator</span></h2>
+      <div class="grid-4">
+        <div><label for="projectHours">Estimated project hours</label><input id="projectHours" type="number" min="0" step="1" value="40" /></div>
+        <div><label for="contingencyPct">Scope contingency (%)</label><input id="contingencyPct" type="number" min="0" max="200" step="1" value="15" /></div>
+        <div><label for="rushPct">Rush / priority fee (%)</label><input id="rushPct" type="number" min="0" max="300" step="1" value="0" /></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Project Quote</div><div class="metric-val good" id="mQuote">&mdash;</div><div class="metric-sub" id="mQuoteSub">&mdash;</div></div>
+        <div class="metric"><div class="metric-label">Project Tax Set-Aside</div><div class="metric-val warn" id="mProjTax">&mdash;</div><div class="metric-sub">On quote minus overhead share</div></div>
+        <div class="metric"><div class="metric-label">Estimated Project Net</div><div class="metric-val" id="mProjNet">&mdash;</div><div class="metric-sub">After overhead share &amp; tax</div></div>
+      </div>
+      <div class="table-wrap"><table class="compact"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody id="quoteBody"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2><span>3. Multi-Currency Net Income View</span></h2>
+      <p class="note" style="margin-top:0">Reference rates are <strong>units per 1 USD</strong> and fully editable. Defaults are placeholders, not live market rates &mdash; enter your bank or payment provider's rate.</p>
+      <div class="grid-4" style="margin-top:10px">
+        <div><label for="fxUSD">USD per USD</label><input id="fxUSD" type="number" min="0" step="0.0001" value="1" /></div>
+        <div><label for="fxEUR">EUR per USD</label><input id="fxEUR" type="number" min="0" step="0.0001" value="0.92" /></div>
+        <div><label for="fxGBP">GBP per USD</label><input id="fxGBP" type="number" min="0" step="0.0001" value="0.79" /></div>
+        <div><label for="fxTWD">TWD per USD</label><input id="fxTWD" type="number" min="0" step="0.01" value="32" /></div>
+        <div><label for="fxJPY">JPY per USD</label><input id="fxJPY" type="number" min="0" step="0.01" value="150" /></div>
+      </div>
+      <div class="table-wrap"><table class="compact"><thead><tr><th>Currency</th><th>Hourly rate</th><th>Day rate</th><th>Project quote</th><th>Annual net</th></tr></thead><tbody id="fxBody"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2><span>4. Copyable Breakdown</span><button id="copyBtn" class="btn btn-primary btn-sm" type="button">Copy breakdown</button></h2>
+      <textarea id="breakdownText" readonly aria-label="Copyable rate and quote breakdown"></textarea>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Quoted the project? Send the invoice with FreelanceOS Pro</h2>
+        <p>FreelanceOS Pro pairs an offline 5-currency invoice &amp; quote PDF studio (USD, TWD, EUR, GBP, JPY) with a 5-tab Excel finance &amp; CRM workbook (310 live formulas) and, in Pro, 10 B2B proposal, SOW, change-order and late-invoice templates. Starter $24 &middot; Pro $49 &middot; launching on Gumroad.</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a class="btn btn-primary" href="../packs/freelanceos-pro.html">See FreelanceOS Pro ($24 / $49) &rarr;</a>
+      </div>
+    </section>
+
+    <section style="margin:24px 0;">
+      <details><summary>How does this freelance hourly rate calculator work?</summary><p>It grosses up your target annual take-home income by your effective tax rate, adds your annual business overhead, applies an optional buffer for dry spells and late payments, and divides the resulting target revenue by your annual billable hours (working weeks &times; hours per week &times; billable utilization).</p></details>
+      <details><summary>What is billable utilization and why does it matter?</summary><p>Billable utilization is the share of your working hours that clients actually pay for. Sales calls, admin, proposals and marketing are unpaid, so a lower utilization means fewer billable hours and therefore a higher hourly rate is needed to reach the same take-home income.</p></details>
+      <details><summary>Does the multi-currency view use live exchange rates?</summary><p>No. The USD, EUR, GBP, TWD and JPY conversion uses editable reference rates that you type in yourself, so you can match your bank or payment provider. Nothing is fetched from an external service.</p></details>
+      <details><summary>Is this tax advice?</summary><p>No. The effective tax rate is a single percentage you choose as a planning estimate. Tax rules differ by country and situation, so confirm actual obligations with a qualified tax professional.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by <strong>Kent (kentsmallt)</strong> &middot; 100% client-side, zero telemetry &middot; <a href="../index.html">Back to All Kits</a> &middot; <a href="../packs/freelanceos-pro.html">FreelanceOS Pro</a></p>
+    </div>
+  </footer>
+
+  <script>
+/* FREELANCE-RATE-ENGINE-START */
+var FR_CURRENCIES = {
+  USD: { symbol: "$", decimals: 2 },
+  EUR: { symbol: "\u20ac", decimals: 2 },
+  GBP: { symbol: "\u00a3", decimals: 2 },
+  TWD: { symbol: "NT$", decimals: 0 },
+  JPY: { symbol: "\u00a5", decimals: 0 }
+};
+function frNum(v, d) { var n = Number(v); return Number.isFinite(n) ? n : (d || 0); }
+function frClamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+function frRound(v, dec) { var f = Math.pow(10, dec); return Math.round((Number(v) + Number.EPSILON) * f) / f; }
+function frMoney(v, cur) {
+  var c = FR_CURRENCIES[cur] || FR_CURRENCIES.USD;
+  var r = frRound(frNum(v), c.decimals);
+  var s = Math.abs(r).toLocaleString("en-US", { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals });
+  return (r < 0 ? "-" : "") + c.symbol + s;
+}
+/*
+ * Model (all amounts in the chosen working currency):
+ *  billableHours   = weeksPerYear * hoursPerWeek * utilizationPct/100
+ *  grossForNet     = targetNetAnnual / (1 - effectiveTaxPct/100)        (tax applied to profit)
+ *  requiredRevenue = grossForNet + annualOverhead
+ *  targetRevenue   = requiredRevenue * (1 + bufferPct/100)              (dry-spell / late-payment buffer)
+ *  hourlyRate      = targetRevenue / billableHours
+ *  dayRate         = hourlyRate * hoursPerDay
+ *  netIncome       = (targetRevenue - annualOverhead) * (1 - effectiveTaxPct/100)
+ *  taxSetAside     = (targetRevenue - annualOverhead) * effectiveTaxPct/100
+ *  effectiveNetPerWorkedHour = netIncome / (weeksPerYear * hoursPerWeek)
+ * Project quote:
+ *  labor = projectHours * hourlyRate ; contingency = labor * contingencyPct/100
+ *  rush = (labor + contingency) * rushPct/100 ; quote = labor + contingency + rush
+ *  minimumViableQuote = projectHours * (requiredRevenue / billableHours)   (no buffer)
+ *  overheadShare = projectHours / billableHours * annualOverhead
+ *  projectTax = max(0, quote - overheadShare) * effectiveTaxPct/100
+ *  projectNet = quote - overheadShare - projectTax
+ * Currency conversion: rates are "units of currency per 1 USD" (user-editable, NOT live FX).
+ *  convert(amount, from, to) = amount / perUsd[from] * perUsd[to]
+ */
+function frComputeRate(i) {
+  var weeks = frClamp(frNum(i.weeksPerYear, 48), 1, 52);
+  var hpw = frClamp(frNum(i.hoursPerWeek, 40), 1, 100);
+  var util = frClamp(frNum(i.utilizationPct, 60), 1, 100);
+  var tax = frClamp(frNum(i.effectiveTaxPct, 30), 0, 95);
+  var buffer = frClamp(frNum(i.bufferPct, 10), 0, 300);
+  var hpd = frClamp(frNum(i.hoursPerDay, 8), 1, 24);
+  var targetNet = Math.max(0, frNum(i.targetNetAnnual));
+  var overhead = Math.max(0, frNum(i.annualOverhead));
+  var billableHours = weeks * hpw * util / 100;
+  var workedHours = weeks * hpw;
+  var grossForNet = targetNet / (1 - tax / 100);
+  var requiredRevenue = grossForNet + overhead;
+  var targetRevenue = requiredRevenue * (1 + buffer / 100);
+  var hourlyRate = billableHours > 0 ? targetRevenue / billableHours : 0;
+  var minHourlyRate = billableHours > 0 ? requiredRevenue / billableHours : 0;
+  var profit = Math.max(0, targetRevenue - overhead);
+  var taxSetAside = profit * tax / 100;
+  var netIncome = profit * (1 - tax / 100);
+  return {
+    weeks: weeks, hoursPerWeek: hpw, utilizationPct: util, effectiveTaxPct: tax, bufferPct: buffer, hoursPerDay: hpd,
+    targetNet: targetNet, annualOverhead: overhead,
+    billableHours: billableHours, workedHours: workedHours,
+    grossForNet: grossForNet, requiredRevenue: requiredRevenue, targetRevenue: targetRevenue,
+    hourlyRate: hourlyRate, minHourlyRate: minHourlyRate, dayRate: hourlyRate * hpd,
+    taxSetAside: taxSetAside, netIncome: netIncome,
+    effectiveNetPerWorkedHour: workedHours > 0 ? netIncome / workedHours : 0
+  };
+}
+function frComputeProject(i, rate) {
+  var hours = Math.max(0, frNum(i.projectHours));
+  var contingency = frClamp(frNum(i.contingencyPct), 0, 200);
+  var rush = frClamp(frNum(i.rushPct), 0, 300);
+  var labor = hours * rate.hourlyRate;
+  var contingencyAmt = labor * contingency / 100;
+  var rushAmt = (labor + contingencyAmt) * rush / 100;
+  var quote = labor + contingencyAmt + rushAmt;
+  var minQuote = hours * rate.minHourlyRate;
+  var overheadShare = rate.billableHours > 0 ? hours / rate.billableHours * rate.annualOverhead : 0;
+  var taxable = Math.max(0, quote - overheadShare);
+  var projectTax = taxable * rate.effectiveTaxPct / 100;
+  var projectNet = quote - overheadShare - projectTax;
+  return { projectHours: hours, contingencyPct: contingency, rushPct: rush, labor: labor, contingencyAmt: contingencyAmt, rushAmt: rushAmt, quote: quote, minQuote: minQuote, overheadShare: overheadShare, projectTax: projectTax, projectNet: projectNet };
+}
+function frConvert(amount, from, to, perUsd) {
+  var a = frNum(perUsd && perUsd[from], 0), b = frNum(perUsd && perUsd[to], 0);
+  if (a <= 0 || b <= 0) return NaN;
+  return frNum(amount) / a * b;
+}
+/* FREELANCE-RATE-ENGINE-END */
+
+(function () {
+  var root = document.documentElement;
+  var saved = localStorage.getItem("ds-theme");
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); localStorage.setItem("ds-theme", next);
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["currency","targetNetAnnual","annualOverhead","effectiveTaxPct","bufferPct","weeksPerYear","hoursPerWeek","utilizationPct","hoursPerDay","projectHours","contingencyPct","rushPct","fxUSD","fxEUR","fxGBP","fxTWD","fxJPY"];
+  var last = null;
+  function readInputs() {
+    var o = {}; ids.forEach(function (id) { o[id] = $(id).value; }); return o;
+  }
+  function render() {
+    var v = readInputs();
+    var cur = FR_CURRENCIES[v.currency] ? v.currency : "USD";
+    $("utilOut").textContent = frClamp(frNum(v.utilizationPct, 60), 1, 100) + "%";
+    var r = frComputeRate(v);
+    var p = frComputeProject(v, r);
+    var perUsd = { USD: frNum(v.fxUSD), EUR: frNum(v.fxEUR), GBP: frNum(v.fxGBP), TWD: frNum(v.fxTWD), JPY: frNum(v.fxJPY) };
+    $("mHourly").textContent = frMoney(r.hourlyRate, cur);
+    $("mHourlySub").textContent = "Minimum viable (no buffer): " + frMoney(r.minHourlyRate, cur);
+    $("mDay").textContent = frMoney(r.dayRate, cur);
+    $("mDaySub").textContent = r.hoursPerDay + " billable hours per day";
+    $("mBillable").textContent = Math.round(r.billableHours).toLocaleString("en-US") + " h";
+    $("mBillableSub").textContent = "of " + Math.round(r.workedHours).toLocaleString("en-US") + " worked hours/yr (" + r.utilizationPct + "% billable)";
+    $("mRevenue").textContent = frMoney(r.targetRevenue, cur);
+    $("mRevenueSub").textContent = "Break-even revenue: " + frMoney(r.requiredRevenue, cur);
+    $("mTax").textContent = frMoney(r.taxSetAside, cur);
+    $("mTaxSub").textContent = r.effectiveTaxPct + "% effective rate on profit";
+    $("mNet").textContent = frMoney(r.netIncome, cur);
+    $("mNetSub").textContent = "Target: " + frMoney(r.targetNet, cur) + " (+" + r.bufferPct + "% buffer)";
+    $("mEffNet").textContent = frMoney(r.effectiveNetPerWorkedHour, cur);
+    $("mQuote").textContent = frMoney(p.quote, cur);
+    $("mQuoteSub").textContent = "Floor quote: " + frMoney(p.minQuote, cur);
+    $("mProjNet").textContent = frMoney(p.projectNet, cur);
+    $("mProjTax").textContent = frMoney(p.projectTax, cur);
+
+    var rows = [
+      ["Labor: " + p.projectHours + " h \u00d7 " + frMoney(r.hourlyRate, cur), frMoney(p.labor, cur)],
+      ["Scope contingency (" + p.contingencyPct + "%)", frMoney(p.contingencyAmt, cur)],
+      ["Rush / priority fee (" + p.rushPct + "%)", frMoney(p.rushAmt, cur)],
+      ["Project quote (client-facing)", frMoney(p.quote, cur)],
+      ["Allocated overhead share", "\u2212" + frMoney(p.overheadShare, cur)],
+      ["Tax set-aside (" + r.effectiveTaxPct + "%)", "\u2212" + frMoney(p.projectTax, cur)],
+      ["Estimated net income from project", frMoney(p.projectNet, cur)]
+    ];
+    $("quoteBody").innerHTML = rows.map(function (x, idx) {
+      return "<tr" + (idx === 3 || idx === 6 ? ' style="font-weight:800"' : "") + "><td>" + x[0] + "</td><td>" + x[1] + "</td></tr>";
+    }).join("");
+
+    var fxBody = "";
+    var fxText = [];
+    ["USD","EUR","GBP","TWD","JPY"].forEach(function (c) {
+      var h = frConvert(r.hourlyRate, cur, c, perUsd), d = frConvert(r.dayRate, cur, c, perUsd), q = frConvert(p.quote, cur, c, perUsd), n = frConvert(r.netIncome, cur, c, perUsd);
+      var f = function (x) { return Number.isFinite(x) ? frMoney(x, c) : "\u2014"; };
+      fxBody += "<tr" + (c === cur ? ' style="font-weight:800"' : "") + "><td>" + c + (c === cur ? " (working)" : "") + "</td><td>" + f(h) + "</td><td>" + f(d) + "</td><td>" + f(q) + "</td><td>" + f(n) + "</td></tr>";
+      fxText.push(c + ": hourly " + f(h) + " | day " + f(d) + " | quote " + f(q) + " | annual net " + f(n));
+    });
+    $("fxBody").innerHTML = fxBody;
+
+    var lines = [
+      "FREELANCE RATE & PROJECT QUOTE BREAKDOWN (" + cur + ")",
+      "",
+      "Annual target take-home (net): " + frMoney(r.targetNet, cur),
+      "Annual overhead: " + frMoney(r.annualOverhead, cur),
+      "Effective tax rate: " + r.effectiveTaxPct + "%  |  Buffer: " + r.bufferPct + "%",
+      "Billable hours/yr: " + Math.round(r.billableHours) + " (" + r.weeks + " wks \u00d7 " + r.hoursPerWeek + " h \u00d7 " + r.utilizationPct + "% utilization)",
+      "Target annual revenue: " + frMoney(r.targetRevenue, cur),
+      "Recommended hourly rate: " + frMoney(r.hourlyRate, cur),
+      "Recommended day rate (" + r.hoursPerDay + " h): " + frMoney(r.dayRate, cur),
+      "",
+      "PROJECT QUOTE"
+    ];
+    rows.forEach(function (x) { lines.push("- " + x[0] + ": " + x[1]); });
+    lines.push("", "MULTI-CURRENCY VIEW (user-entered reference rates, not live FX)");
+    fxText.forEach(function (x) { lines.push("- " + x); });
+    last = lines.join("\n");
+    $("breakdownText").value = last;
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  $("copyBtn").addEventListener("click", function () {
+    var btn = $("copyBtn"); var done = function () { btn.textContent = "Copied \u2713"; setTimeout(function () { btn.textContent = "Copy breakdown"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(last || "").then(done, function () { $("breakdownText").select(); document.execCommand("copy"); done(); }); }
+    else { $("breakdownText").select(); document.execCommand("copy"); done(); }
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.preset;
+      if (p === "tw") { $("currency").value = "TWD"; $("targetNetAnnual").value = 1200000; $("annualOverhead").value = 120000; $("effectiveTaxPct").value = 15; }
+      else if (p === "eu") { $("currency").value = "EUR"; $("targetNetAnnual").value = 48000; $("annualOverhead").value = 6000; $("effectiveTaxPct").value = 35; }
+      else { $("currency").value = "USD"; $("targetNetAnnual").value = 80000; $("annualOverhead").value = 9000; $("effectiveTaxPct").value = 30; }
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
