@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TactileOS Studio — 100 Mastered UI, Game &amp; Ambient SFX | Preview &amp; Audition</title>
+  <meta name="description" content="Audition TactileOS Studio: 100 procedurally synthesized, studio-mastered UI, notification, whoosh, game and seamless ambient sound effects in 48kHz/24-bit WAV + 320kbps MP3 with a royalty-free commercial license." />
+  <link rel="canonical" href="https://kentsmallt.github.io/devsecops-kits/packs/tactileos-sfx.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TactileOS Studio — 100 Mastered UI, Game &amp; Ambient SFX" />
+  <meta property="og:description" content="Preview 5 sample sounds in your browser. 100 original DSP-synthesized SFX, 48kHz/24-bit WAV + 320k MP3, royalty-free commercial license." />
+  <meta property="og:image" content="https://kentsmallt.github.io/devsecops-kits/packs/media/tactileos-cover.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root{--bg:#0b1020;--bg-elev:#121a2e;--bg-card:#151f36;--border:#253352;--text:#eef3ff;--muted:#98a9cc;--accent:#38bdf8;--accent-2:#22c55e;--accent-3:#a855f7;--warn:#f59e0b;--shadow:0 12px 32px rgba(0,0,0,.35)}
+    [data-theme="light"]{--bg:#f6f8fc;--bg-elev:#fff;--bg-card:#fff;--border:#d9e2f2;--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent-2:#15803d;--accent-3:#7e22ce;--warn:#b45309;--shadow:0 8px 24px rgba(15,23,42,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.container{max-width:1180px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;color:var(--text)}
+    .brand-badge{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-3));display:grid;place-items:center;color:#fff;font-weight:900;font-size:.9rem}
+    .nav-links{display:flex;align-items:center;gap:18px;font-size:.92rem;flex-wrap:wrap}.nav-links a{color:var(--muted);font-weight:600}.nav-links a:hover{color:var(--text);text-decoration:none}
+    .theme-btn{background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85rem}
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:48px 0 30px}
+    @media(max-width:860px){.hero{grid-template-columns:1fr}}
+    .eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);margin-bottom:14px}
+    h1{margin:0 0 14px;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15;letter-spacing:-.02em}
+    .subtitle{color:var(--muted);font-size:1.06rem;margin:0 0 22px}
+    .hero img{width:100%;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow);display:block}
+    .stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:18px}.stats strong{color:var(--text)}
+    section.block{margin:26px 0 44px}h2{font-size:1.5rem;margin:0 0 6px}.section-sub{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+    .card h3{margin:0 0 6px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
+    .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);margin:0 6px 6px 0}
+    .pill.hot{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:.8rem;padding:4px 9px;border-radius:7px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+    .player{display:flex;flex-direction:column;gap:10px}
+    .track{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .track.playing{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+    .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#041322;font-size:1.05rem;cursor:pointer;flex:none;display:grid;place-items:center}
+    .meta{flex:1;min-width:0}.meta strong{display:block}.meta span{color:var(--muted);font-size:.84rem}
+    canvas.wave{width:180px;height:40px;flex:none}@media(max-width:640px){canvas.wave{display:none}}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;text-decoration:none!important}
+    .btn-primary{background:var(--accent);color:#041322}.btn-secondary{background:var(--bg-elev);color:var(--text);border-color:var(--border)}
+    .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+    .tier{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px}.tier.pro{border-color:color-mix(in srgb,var(--accent-3) 60%,var(--border))}
+    .price{font-size:2.1rem;font-weight:900}.tier ul{margin:10px 0 16px;padding-left:18px;color:var(--muted)}.tier li{margin-bottom:4px}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--bg-elev)}
+    .loops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+    .loop{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}.loop video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover}
+    .loop div{padding:8px 10px;font-size:.82rem}.loop strong{display:block;font-size:.88rem}.loop span{color:var(--muted)}
+    .sheet{width:100%;max-width:720px;border-radius:14px;border:1px solid var(--border);display:block;margin:0 auto}
+    .cta{margin:30px 0 50px;padding:28px;border-radius:16px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--bg-card)),color-mix(in srgb,var(--accent-3) 14%,var(--bg-card)));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));box-shadow:var(--shadow)}
+    .cta h2{margin-bottom:8px}.cta p{color:var(--muted);margin:0 0 16px}.cta .btn-row{justify-content:center}
+    .note{font-size:.85rem;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+  <header><div class="container nav"><a class="brand" href="../"><span class="brand-badge">DS</span><span>DevSecOps &amp; AI Kits</span></a><nav class="nav-links"><a href="../">Storefront Home</a><a href="../#creator-packs">Creator &amp; Finance Packs</a><a href="../#tools">Free Tools</a><a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad</a><button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light / Dark</button></nav></div></header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Creator Pack &middot; Sound Effects &middot; Preview</span>
+        <h1>TactileOS Studio — 100 Mastered UI, Game &amp; Ambient SFX</h1>
+        <p class="subtitle">100 procedurally synthesized, studio-mastered sound effects for apps, games, motion graphics and video. Delivered as 48kHz/24-bit stereo WAV plus 320kbps MP3, with an offline HTML5 audition player and a perpetual royalty-free commercial license.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#audition">&#9654; Audition samples</a>
+          <a class="btn btn-secondary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a>
+        </div>
+        <div class="stats"><span><strong>100</strong> SFX</span><span><strong>6</strong> categories</span><span><strong>48kHz / 24-bit</strong> WAV</span><span><strong>100%</strong> original DSP</span></div>
+      </div>
+      <img src="media/tactileos-cover.webp" width="1280" height="720" alt="TactileOS Studio UI, Game and Ambient SFX Pack cover" />
+    </section>
+
+    <section class="block" id="audition">
+      <h2>Audition 5 Free Samples</h2>
+      <p class="section-sub">Plays directly in your browser &mdash; one sample from each of five categories. Waveforms are decoded locally with the Web Audio API.</p>
+      <div class="btn-row" style="margin-bottom:12px"><button class="btn btn-secondary" id="playAll" type="button">&#9654; Play all samples</button></div>
+      <div class="player">
+        <div class="track" data-src="media/tactileos-ui-glass-tap.mp3" data-title="Crisp Glass UI Tap"><button class="play" type="button" aria-label="Play Crisp Glass UI Tap">&#9654;</button><div class="meta"><strong>Crisp Glass UI Tap</strong><span>UI Clicks &amp; Taps &middot; 0.14 s</span></div><canvas class="wave" aria-hidden="true"></canvas></div>
+        <div class="track" data-src="media/tactileos-payment-success-chime.mp3" data-title="Fintech Payment Success Chime"><button class="play" type="button" aria-label="Play Fintech Payment Success Chime">&#9654;</button><div class="meta"><strong>Fintech Payment Success Chime</strong><span>Notifications &amp; Feedback &middot; 0.85 s</span></div><canvas class="wave" aria-hidden="true"></canvas></div>
+        <div class="track" data-src="media/tactileos-air-whoosh.mp3" data-title="Clean Air Whoosh Medium"><button class="play" type="button" aria-label="Play Clean Air Whoosh Medium">&#9654;</button><div class="meta"><strong>Clean Air Whoosh Medium</strong><span>Whooshes &amp; Transitions &middot; 0.58 s</span></div><canvas class="wave" aria-hidden="true"></canvas></div>
+        <div class="track" data-src="media/tactileos-crystal-coin.mp3" data-title="Crystal Coin Pickup"><button class="play" type="button" aria-label="Play Crystal Coin Pickup">&#9654;</button><div class="meta"><strong>Crystal Coin Pickup</strong><span>Game &amp; Arcade Rewards &middot; 0.58 s</span></div><canvas class="wave" aria-hidden="true"></canvas></div>
+        <div class="track" data-src="media/tactileos-hud-radar-lock.mp3" data-title="HUD Radar Lock-On"><button class="play" type="button" aria-label="Play HUD Radar Lock-On">&#9654;</button><div class="meta"><strong>HUD Radar Lock-On</strong><span>Sci-Fi HUD &amp; Cyber &middot; 0.46 s</span></div><canvas class="wave" aria-hidden="true"></canvas></div>
+      </div>
+      <p class="note" style="margin-top:10px">Preview MP3s are 320kbps masters from the pack. The full Pro edition adds the 10 seamless ambient loops and 48kHz/24-bit WAV versions.</p>
+    </section>
+
+    <section class="block" id="categories">
+      <h2>Full 100-SFX Category Breakdown</h2>
+      <p class="section-sub">Every sound is mastered to broadcast-safe peaks (&le; &minus;1.8 dBFS true peak, negligible DC offset); ambient beds are zero-click seamless loops.</p>
+      <div class="grid">
+        <article class="card"><div><span class="pill hot">20 SFX</span><h3>01 &middot; UI Clicks &amp; Taps</h3><p>Buttons, toggles, tabs, modals and navigation feedback for iOS, Android and web apps.</p><div class="chips"><span class="chip">Crisp Glass UI Tap</span><span class="chip">Soft Frosted Glass Tap</span><span class="chip">Mechanical Keyboard Switch Thock</span><span class="chip">Toggle Switch On / Off</span><span class="chip">Fresh Bubble Pop</span><span class="chip">Deep Tactile Pop</span><span class="chip">Micro Hover Tick</span><span class="chip">Slider Detent Click</span><span class="chip">Warm Wood Block UI Tap</span><span class="chip">Crisp Checkbox Tick</span><span class="chip">Modal Dialog Open / Close</span><span class="chip">Tab Switch Snap</span><span class="chip">Pull-to-Refresh Pluck</span><span class="chip">Digital Camera Shutter</span><span class="chip">Card Flip Crisp</span><span class="chip">Soft Laptop Key Press</span><span class="chip">Fintech PIN Keypad Tone</span><span class="chip">Back Navigation Click</span></div></div></article>
+        <article class="card"><div><span class="pill hot">20 SFX</span><h3>02 &middot; Notifications &amp; Feedback</h3><p>Success, error, warning, messaging and status cues for fintech, SaaS and productivity apps.</p><div class="chips"><span class="chip">Fintech Payment Success Chime</span><span class="chip">Clean Success Ding</span><span class="chip">Soft Error Thud</span><span class="chip">Minimal Error Buzz</span><span class="chip">Double Warning Pulse</span><span class="chip">Message Sent Swoosh Pop</span><span class="chip">Message Received Ping</span><span class="chip">Unlock Sparkle Arpeggio</span><span class="chip">Subtle Glass Ping</span><span class="chip">Calendar Reminder Bell</span><span class="chip">Upload Complete Chime</span><span class="chip">Download Ready Pluck</span><span class="chip">Device Sync Connected</span><span class="chip">Device Disconnected</span><span class="chip">Focus Timer Complete</span><span class="chip">Social Like / Follower Pop</span><span class="chip">AI Generation Ready</span><span class="chip">Low Battery Dip</span><span class="chip">Copied to Clipboard</span><span class="chip">Bookmark Saved Chime</span></div></div></article>
+        <article class="card"><div><span class="pill hot">15 SFX</span><h3>03 &middot; Whooshes &amp; Transitions</h3><p>Swipes, zooms, reveals and risers for motion graphics, app transitions and video edits.</p><div class="chips"><span class="chip">Silky Fast UI Swipe</span><span class="chip">Clean Air Whoosh Medium</span><span class="chip">Deep Cinema Pass-By</span><span class="chip">Shimmering Logo Reveal</span><span class="chip">Tight Zoom In Sweep</span><span class="chip">Soft Zoom Out Sweep</span><span class="chip">Crisp Page Turn</span><span class="chip">Panel Slide In</span><span class="chip">Sharp Whip Pan</span><span class="chip">Ethereal Wind Sweep</span><span class="chip">Digital Glitch Swipe</span><span class="chip">Short Tension Riser</span><span class="chip">Reverse Air Swell</span><span class="chip">Soft Transition Thump</span><span class="chip">Magic Sparkle Pass</span></div></div></article>
+        <article class="card"><div><span class="pill hot">20 SFX</span><h3>04 &middot; Game &amp; Arcade Rewards</h3><p>Pickups, level-ups, combat, countdowns and achievements for indie and commercial games.</p><div class="chips"><span class="chip">Crystal Coin Pickup</span><span class="chip">Gold Coin Burst</span><span class="chip">Level Up Fanfare</span><span class="chip">Arcade Power-Up Sweep</span><span class="chip">Retro 8-Bit Jump</span><span class="chip">Sci-Fi Laser Zap</span><span class="chip">Energy Shield Impact</span><span class="chip">Treasure Chest Open</span><span class="chip">Combo Streak Hit</span><span class="chip">Arcade Game Over</span><span class="chip">Sparkling Gem Collect</span><span class="chip">Arcade Hit Punch</span><span class="chip">Race Countdown Beep</span><span class="chip">Race Countdown GO!</span><span class="chip">Magic Spell Cast</span><span class="chip">Health Restore Chime</span><span class="chip">Inventory Equip Click</span><span class="chip">Portal Warp Teleport</span><span class="chip">Puzzle Piece Lock Snap</span><span class="chip">Achievement Unlocked Badge</span></div></div></article>
+        <article class="card"><div><span class="pill hot">15 SFX</span><h3>05 &middot; Sci-Fi HUD &amp; Cyber</h3><p>Holographic interfaces, scanners, biometrics and telemetry for HUDs, dashboards and trailers.</p><div class="chips"><span class="chip">HUD Radar Lock-On</span><span class="chip">Holographic Interface Boot</span><span class="chip">Biometric Access Granted</span><span class="chip">Biometric Access Denied</span><span class="chip">Telemetry Data Bleep</span><span class="chip">Cyber Scanner Sweep</span><span class="chip">Cyber HUD Sharp Click</span><span class="chip">System Power Down</span><span class="chip">AI Assistant Wake Ping</span><span class="chip">Encryption Handshake Chirp</span><span class="chip">Sub Reactor Pulse</span><span class="chip">Micro Servo Whir</span><span class="chip">Tactical Alert Pulse</span><span class="chip">Short Digital Glitch</span><span class="chip">Deep Space Satellite Ping</span></div></div></article>
+        <article class="card"><div><span class="pill hot">10 Seamless Loops</span><h3>06 &middot; Seamless Ambient Loops</h3><p>Loopable beds for focus apps, games, podcasts and background ambience.</p><div class="chips"><span class="chip">Warm Focus Pad</span><span class="chip">Ethereal Space Drone</span><span class="chip">Soft Rain Texture</span><span class="chip">Warm Vinyl Room Tone</span><span class="chip">Deep Cinema Sub Bed</span><span class="chip">Gentle Ocean Swell</span><span class="chip">Soft Alpine Wind</span><span class="chip">Sci-Fi Server Room Hum</span><span class="chip">Clean Studio Room Tone</span><span class="chip">Zen 528Hz Harmonic Bed</span></div></div></article>
+      </div>
+      <img src="media/tactileos-waveforms.webp" width="1600" height="900" loading="lazy" alt="TactileOS Studio waveform showcase" style="width:100%;margin-top:20px;border-radius:14px;border:1px solid var(--border)" />
+    </section>
+
+    <section class="block" id="license">
+      <h2>Commercial License</h2>
+      <p class="section-sub">Perpetual, worldwide, non-exclusive, royalty-free license for one individual or organization.</p>
+      <div class="grid">
+        <article class="card"><div><h3>&#10003; Allowed</h3><p>Unlimited personal and commercial projects: mobile and web apps, SaaS, browser extensions, indie and commercial games (Unity, Unreal, Godot, HTML5, Steam, console), YouTube, TikTok, Reels, podcasts, client commercials, films and motion graphics. No attribution required.</p></div></article>
+        <article class="card"><div><h3>&#10003; 100% Original</h3><p>Every asset was procedurally synthesized with pure DSP mathematics. No third-party samples, copyrighted recordings or generative AI audio models were used.</p></div></article>
+        <article class="card"><div><h3>&#10007; Not Allowed</h3><p>Reselling, redistributing, repackaging or uploading the standalone raw audio files as part of another sound effects pack, stock audio library or sample pack.</p></div></article>
+      </div>
+    </section>
+
+    <section class="block" id="tiers">
+      <h2>Editions</h2>
+      <div class="tiers">
+        <div class="tier"><span class="pill">Starter</span><div class="price">$9</div><ul><li>30 curated flagship SFX (WAV + MP3)</li><li>Interactive offline HTML5 audition player</li><li>Commercial royalty-free license</li></ul></div>
+        <div class="tier pro"><span class="pill hot">Pro Studio</span><div class="price">$19</div><ul><li>All 100 mastered SFX across 6 categories (200 files)</li><li>48kHz/24-bit WAV + 320kbps MP3</li><li>Offline HTML5 audition player + catalog JSON/CSV</li><li>Perpetual commercial license</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Get TactileOS Studio</h2>
+      <p>Launching on our Gumroad storefront. Visit the store to see all live kits, or browse the rest of the creator packs.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Storefront &rarr;</a><a class="btn btn-secondary" href="viralmotion-pro.html">ViralMotion Pro preview</a><a class="btn btn-secondary" href="../">Back to storefront</a></div>
+    </section>
+  </main>
+  <footer><div class="container"><p>Built by <strong>Kent (kentsmallt)</strong> &middot; <a href="../">DevSecOps &amp; AI Kits</a> &middot; <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a></p></div></footer>
+  <script>
+  (function(){const root=document.documentElement;const t=document.getElementById("themeToggle");const s=localStorage.getItem("ds-theme");if(s==="light"||s==="dark")root.setAttribute("data-theme",s);
+  t.addEventListener("click",()=>{const n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);localStorage.setItem("ds-theme",n);});})();
+
+  (function(){
+    const tracks=[...document.querySelectorAll(".track")];let current=null,currentEl=null;
+    async function draw(c,src){try{const buf=await (await fetch(src)).arrayBuffer();const ctx=new (window.AudioContext||window.webkitAudioContext)();const audio=await ctx.decodeAudioData(buf);const d=audio.getChannelData(0);const W=c.width=360,H=c.height=80;const g=c.getContext("2d");g.clearRect(0,0,W,H);g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#38bdf8";const step=Math.max(1,Math.floor(d.length/W));for(let x=0;x<W;x++){let mn=1,mx=-1;for(let i=0;i<step;i++){const v=d[x*step+i]||0;if(v<mn)mn=v;if(v>mx)mx=v;}const y1=(1+mn)*H/2,y2=(1+mx)*H/2;g.fillRect(x,Math.min(y1,y2),1,Math.max(1.5,Math.abs(y2-y1)));}ctx.close();}catch(e){c.style.display="none";}}
+    tracks.forEach(tr=>{const src=tr.dataset.src;const c=tr.querySelector("canvas");if(c)draw(c,src);const btn=tr.querySelector(".play");const a=new Audio();a.preload="none";a.src=src;
+      a.addEventListener("ended",()=>{tr.classList.remove("playing");btn.innerHTML="&#9654;";});
+      btn.addEventListener("click",()=>{if(current&&current!==a){current.pause();current.currentTime=0;currentEl.classList.remove("playing");currentEl.querySelector(".play").innerHTML="&#9654;";}
+        if(a.paused){a.play().then(()=>{tr.classList.add("playing");btn.innerHTML="&#10074;&#10074;";}).catch(()=>{});current=a;currentEl=tr;}else{a.pause();tr.classList.remove("playing");btn.innerHTML="&#9654;";}});
+    });
+    const all=document.getElementById("playAll");if(all){let i=0,seq=null;all.addEventListener("click",()=>{if(seq){seq.pause();seq=null;all.innerHTML="&#9654; Play all samples";tracks.forEach(t=>t.classList.remove("playing"));return;}i=0;all.innerHTML="&#9632; Stop";
+      const next=()=>{if(i>=tracks.length){all.innerHTML="&#9654; Play all samples";seq=null;tracks.forEach(t=>t.classList.remove("playing"));return;}const tr=tracks[i++];if(current){current.pause();}tracks.forEach(t=>t.classList.remove("playing"));seq=new Audio(tr.dataset.src);current=seq;currentEl=tr;tr.classList.add("playing");seq.onended=next;seq.play().catch(next);};next();});}
+  })();
+</script>
+</body>
+</html>
