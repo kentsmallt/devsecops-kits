@@ -63,3 +63,6 @@
 - [ShopSpy Shopify Inspector Pro ($19)](https://nutty230.gumroad.com/l/shopspy-shopify-pro): 1-click Shopify store pricing, theme & app stack lifetime license.
 - [CleanClip Markdown & Notion Clipper Pro ($15)](https://nutty230.gumroad.com/l/cleanclip-notion-pro): Clean web-to-Markdown & Notion clipper lifetime license.
 - [ProLoop 30 Commercial Motion Pack ($19 / $39)](https://nutty230.gumroad.com/l/proloop-30-motion-pack): 30 seamless 1080p commercial motion backgrounds.
+
+## Fixed-Price Done-For-You Services (MarginLumen)
+- https://marginlumen.com/services/ — $79 n8n Workflow Fix/2-App Setup (24h), $99 1,000-Lead Email DNS/MX/SPF/DMARC Hygiene Audit (24h), $149 Shopify True Net Margin + 3-Competitor Pricing Snapshot (48h).
