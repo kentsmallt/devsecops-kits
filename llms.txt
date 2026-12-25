@@ -53,3 +53,13 @@
 - [AgentCost Guard Kit ($19 / $39)](https://nutty230.gumroad.com/l/agentcost-guard-kit)
 - [ViralMotion Pro ($19 / $39)](https://nutty230.gumroad.com/l/viralmotion-pro)
 - [AI DevSecOps Pro Bundle ($79)](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle)
+
+## Flagship AI-Agent Platform & Newly Launched Gumroad Kits
+
+- [MarginLumen Official Platform](https://marginlumen.com/): Agent-first merchant, tariff & security posture platform.
+- [MarginLumen agent.json](https://marginlumen.com/.well-known/agent.json): Canonical AI-Agent discovery manifest.
+- [MarginLumen openapi.json](https://marginlumen.com/openapi.json): OpenAPI 3.1.0 specification.
+- [DevSecOps Kits agent.json](https://kentsmallt.github.io/devsecops-kits/agent.json): Hub machine-readable manifest.
+- [ShopSpy Shopify Inspector Pro ($19)](https://nutty230.gumroad.com/l/shopspy-shopify-pro): 1-click Shopify store pricing, theme & app stack lifetime license.
+- [CleanClip Markdown & Notion Clipper Pro ($15)](https://nutty230.gumroad.com/l/cleanclip-notion-pro): Clean web-to-Markdown & Notion clipper lifetime license.
+- [ProLoop 30 Commercial Motion Pack ($19 / $39)](https://nutty230.gumroad.com/l/proloop-30-motion-pack): 30 seamless 1080p commercial motion backgrounds.
